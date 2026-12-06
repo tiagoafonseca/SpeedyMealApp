@@ -32,8 +32,8 @@ export default function AuthScreen({ route, navigation }: Props) {
   const [loading, setLoading] = useState(false);
   const [tabBarWidth, setTabBarWidth] = useState(0);
 
-  const passwordRef = useRef<TextInput>(null);
-  const confirmRef = useRef<TextInput>(null);
+  const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const confirmRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const tabAnim = useRef(new Animated.Value(mode === 'login' ? 0 : 1)).current;
   const confirmOpacity = useRef(new Animated.Value(mode === 'signup' ? 1 : 0)).current;
   const confirmHeight = useRef(new Animated.Value(mode === 'signup' ? 1 : 0)).current;
@@ -256,7 +256,7 @@ interface FieldProps {
   onSubmitEditing?: () => void;
 }
 
-const Field = React.forwardRef<TextInput, FieldProps>(
+const Field = React.forwardRef<React.ComponentRef<typeof TextInput>, FieldProps>(
   ({ label, placeholder, value, onChangeText, secureTextEntry, keyboardType, returnKeyType, onSubmitEditing }, ref) => (
     <View style={fieldStyles.wrap}>
       <Text style={fieldStyles.label}>{label}</Text>

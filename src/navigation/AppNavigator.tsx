@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { NavigationContainer, useFocusEffect, useNavigationContainerRef } from '@react-navigation/native';
+import { NavigationContainer, useFocusEffect, useNavigationContainerRef, type ParamListBase } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React, { useCallback, useRef, useState } from 'react';
 import {
@@ -229,7 +229,7 @@ const fabStyles = StyleSheet.create({
 // ── Root ───────────────────────────────────────────────────────────────────────
 export default function RootNavigator() {
   const { session, isLoading } = useAuth();
-  const navigationRef = useNavigationContainerRef();
+  const navigationRef = useNavigationContainerRef<ParamListBase>();
   const [currentRoute, setCurrentRoute] = useState<string | undefined>();
 
   if (isLoading) {
