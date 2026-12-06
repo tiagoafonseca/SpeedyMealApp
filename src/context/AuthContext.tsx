@@ -1,5 +1,6 @@
 import { Session, User } from '@supabase/supabase-js';
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { isEmailNotConfirmed } from '../lib/signupCode';
 import { supabase } from '../lib/supabase';
 
 interface AuthState {
@@ -9,7 +10,7 @@ interface AuthState {
 }
 
 interface AuthActions {
-  signIn: (email: string, password: string) => Promise<string | null>;
+  signIn: (email: string, password: string) => Promise<{ error: string | null; needsConfirmation: boolean }>;
   signUp: (email: string, password: string) => Promise<{ error: string | null; needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
 }
@@ -38,9 +39,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  async function signIn(email: string, password: string): Promise<string | null> {
+  async function signIn(
+    email: string,
+    password: string,
+  ): Promise<{ error: string | null; needsConfirmation: boolean }> {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return error ? error.message : null;
+    return { error: error?.message ?? null, needsConfirmation: isEmailNotConfirmed(error) };
   }
 
   async function signUp(

@@ -23,6 +23,7 @@ import HomeScreen from '../screens/HomeScreen';
 import OnboardingScreen from '../screens/OnboardingScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import ResultsScreen from '../screens/ResultsScreen';
+import VerifyCodeScreen from '../screens/VerifyCodeScreen';
 import {
   AuthStackParamList,
   FavouritesStackParamList,
@@ -38,6 +39,7 @@ function AuthNavigator() {
     <AuthStack.Navigator screenOptions={{ headerShown: false }}>
       <AuthStack.Screen name="Onboarding" component={OnboardingScreen} />
       <AuthStack.Screen name="Auth" component={AuthScreen} />
+      <AuthStack.Screen name="VerifyCode" component={VerifyCodeScreen} />
       <AuthStack.Screen
         name="ForgotPassword"
         component={ForgotPasswordScreen}

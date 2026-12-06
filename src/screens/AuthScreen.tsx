@@ -28,7 +28,6 @@ export default function AuthScreen({ route, navigation }: Props) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [tabBarWidth, setTabBarWidth] = useState(0);
 
@@ -42,7 +41,6 @@ export default function AuthScreen({ route, navigation }: Props) {
 
   useEffect(() => {
     setError(null);
-    setInfo(null);
     Animated.parallel([
       Animated.spring(tabAnim, {
         toValue: mode === 'login' ? 0 : 1,
@@ -75,20 +73,22 @@ export default function AuthScreen({ route, navigation }: Props) {
     if (validationError) { setError(validationError); return; }
 
     setError(null);
-    setInfo(null);
     setLoading(true);
 
     if (mode === 'login') {
-      const err = await signIn(email.trim(), password);
-      if (err) setError(err);
+      const { error: err, needsConfirmation } = await signIn(email.trim(), password);
+      if (needsConfirmation) {
+        navigation.navigate('VerifyCode', { email: email.trim(), sendOnOpen: true });
+      } else if (err) {
+        setError(err);
+      }
       // On success AuthContext updates session → navigator switches to AppStack automatically
     } else {
       const { error: err, needsConfirmation } = await signUp(email.trim(), password);
       if (err) {
         setError(err);
       } else if (needsConfirmation) {
-        setInfo('Check your email to confirm your account, then log in.');
-        setMode('login');
+        navigation.navigate('VerifyCode', { email: email.trim() });
       }
     }
 
@@ -159,11 +159,6 @@ export default function AuthScreen({ route, navigation }: Props) {
           {error ? (
             <View style={styles.errorBanner}>
               <Text style={styles.errorTxt}>{error}</Text>
-            </View>
-          ) : null}
-          {info ? (
-            <View style={styles.infoBanner}>
-              <Text style={styles.infoTxt}>{info}</Text>
             </View>
           ) : null}
 
@@ -341,11 +336,6 @@ const styles = StyleSheet.create({
     padding: 12, marginBottom: 16,
   },
   errorTxt: { fontSize: 13, color: '#DC2626' },
-  infoBanner: {
-    backgroundColor: '#DCFCE7', borderRadius: Radius.sm,
-    padding: 12, marginBottom: 16,
-  },
-  infoTxt: { fontSize: 13, color: '#16A34A' },
 
   fields: { marginBottom: 4 },
 
