@@ -1,5 +1,5 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -12,16 +12,24 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import RecipeCard from '../components/RecipeCard';
 import SearchBar from '../components/SearchBar';
+import SpeedyChip from '../components/SpeedyChip';
 import { Colors, Radius } from '../constants/theme';
 import { useRecipes } from '../context/RecipeContext';
+import { curatedRecipes } from '../data/curatedRecipes';
 import { categoriaNome } from '../data/translations';
+import { filterRecipes } from '../lib/recipeMeta';
 import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Results'>;
 
 export default function ResultsScreen({ route, navigation }: Props) {
   const { query: routeQuery } = route.params;
-  const { query, setQuery, results, search, isLoading } = useRecipes();
+  const { query, setQuery, results: allResults, search, isLoading, speedy, setSpeedy } = useRecipes();
+  // Speedy: the API results that are curated and take 20 minutes or less (spec 5.2).
+  const results = useMemo(
+    () => (speedy ? filterRecipes(allResults, curatedRecipes, { speedy: true }) : allResults),
+    [allResults, speedy],
+  );
 
   useEffect(() => {
     setQuery(routeQuery);
@@ -52,19 +60,26 @@ export default function ResultsScreen({ route, navigation }: Props) {
         </View>
       </View>
 
-      {/* Count */}
-      {!isLoading && (
-        <Text style={styles.count}>
-          {results.length} {results.length === 1 ? 'receita encontrada' : 'receitas encontradas'}
-        </Text>
-      )}
+      {/* Speedy + count */}
+      <View style={styles.filterRow}>
+        <SpeedyChip active={speedy} onPress={() => setSpeedy(!speedy)} />
+        {!isLoading && (
+          <Text style={styles.count}>
+            {results.length} {results.length === 1 ? 'receita encontrada' : 'receitas encontradas'}
+          </Text>
+        )}
+      </View>
 
       {isLoading ? (
         <ActivityIndicator color={Colors.accent} style={{ marginTop: 40 }} />
       ) : results.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>Nenhuma receita encontrada</Text>
-          <Text style={styles.emptySubtitle}>Experimenta outro ingrediente ou nome de prato</Text>
+          <Text style={styles.emptySubtitle}>
+            {speedy && allResults.length > 0
+              ? `Há ${allResults.length} ${allResults.length === 1 ? 'receita' : 'receitas'} sem o Speedy. Desliga-o para as veres.`
+              : 'Experimenta outro ingrediente ou nome de prato'}
+          </Text>
         </View>
       ) : (
         <FlatList
@@ -104,9 +119,13 @@ const styles = StyleSheet.create({
   backBtn: { justifyContent: 'center' },
   backArrow: { fontSize: 22, color: Colors.t1 },
   searchWrap: { flex: 1 },
-  count: {
+  filterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 24,
     marginBottom: 12,
+  },
+  count: {
     fontSize: 13,
     color: Colors.t2,
   },

@@ -20,15 +20,18 @@ import DetailScreen from '../screens/DetailScreen';
 import FavouritesScreen from '../screens/FavouritesScreen';
 import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import HomeScreen from '../screens/HomeScreen';
+import MealPrepScreen from '../screens/MealPrepScreen';
 import OnboardingScreen from '../screens/OnboardingScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import RapidasScreen from '../screens/RapidasScreen';
 import ResultsScreen from '../screens/ResultsScreen';
 import VerifyCodeScreen from '../screens/VerifyCodeScreen';
 import {
   AuthStackParamList,
   FavouritesStackParamList,
   HomeStackParamList,
-  ProfileStackParamList,
+  MealPrepStackParamList,
+  RapidasStackParamList,
   TabParamList,
 } from './types';
 
@@ -61,7 +64,37 @@ function HomeNavigator() {
         component={DetailScreen}
         options={{ animation: 'slide_from_right' }}
       />
+      <HomeStack.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{ animation: 'slide_from_right' }}
+      />
     </HomeStack.Navigator>
+  );
+}
+
+// ── Rápidas Stack ──────────────────────────────────────────────────────────────
+const RapidasStack = createNativeStackNavigator<RapidasStackParamList>();
+function RapidasNavigator() {
+  return (
+    <RapidasStack.Navigator screenOptions={{ headerShown: false }}>
+      <RapidasStack.Screen name="Rapidas" component={RapidasScreen} />
+      <RapidasStack.Screen
+        name="Detail"
+        component={DetailScreen}
+        options={{ animation: 'slide_from_right' }}
+      />
+    </RapidasStack.Navigator>
+  );
+}
+
+// ── Meal Prep Stack ────────────────────────────────────────────────────────────
+const MealPrepStack = createNativeStackNavigator<MealPrepStackParamList>();
+function MealPrepNavigator() {
+  return (
+    <MealPrepStack.Navigator screenOptions={{ headerShown: false }}>
+      <MealPrepStack.Screen name="MealPrep" component={MealPrepScreen} />
+    </MealPrepStack.Navigator>
   );
 }
 
@@ -77,16 +110,6 @@ function FavouritesNavigator() {
         options={{ animation: 'slide_from_right' }}
       />
     </FavStack.Navigator>
-  );
-}
-
-// ── Profile Stack ──────────────────────────────────────────────────────────────
-const ProfileStack = createNativeStackNavigator<ProfileStackParamList>();
-function ProfileNavigator() {
-  return (
-    <ProfileStack.Navigator screenOptions={{ headerShown: false }}>
-      <ProfileStack.Screen name="Profile" component={ProfileScreen} />
-    </ProfileStack.Navigator>
   );
 }
 
@@ -137,23 +160,27 @@ function TabNavigator() {
           marginTop: 2,
         },
         tabBarIcon: ({ color, size }) => {
-          const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
+          const icons: Record<keyof TabParamList, keyof typeof Ionicons.glyphMap> = {
+            HomeTab: 'home',
+            RapidasTab: 'flash',
+            MealPrepTab: 'calendar',
             FavouritesTab: 'heart',
-            HomeTab: 'search',
-            ProfileTab: 'person',
           };
           return <Ionicons name={icons[route.name]} size={size} color={color} />;
         },
       })}
     >
-      <Tab.Screen name="FavouritesTab" options={{ tabBarLabel: 'Favoritos' }}>
-        {() => <FadeScreen><FavouritesNavigator /></FadeScreen>}
-      </Tab.Screen>
-      <Tab.Screen name="HomeTab" options={{ tabBarLabel: 'Descobrir' }}>
+      <Tab.Screen name="HomeTab" options={{ tabBarLabel: 'Início' }}>
         {() => <FadeScreen><HomeNavigator /></FadeScreen>}
       </Tab.Screen>
-      <Tab.Screen name="ProfileTab" options={{ tabBarLabel: 'Perfil' }}>
-        {() => <FadeScreen><ProfileNavigator /></FadeScreen>}
+      <Tab.Screen name="RapidasTab" options={{ tabBarLabel: 'Rápidas' }}>
+        {() => <FadeScreen><RapidasNavigator /></FadeScreen>}
+      </Tab.Screen>
+      <Tab.Screen name="MealPrepTab" options={{ tabBarLabel: 'Meal Prep' }}>
+        {() => <FadeScreen><MealPrepNavigator /></FadeScreen>}
+      </Tab.Screen>
+      <Tab.Screen name="FavouritesTab" options={{ tabBarLabel: 'Favoritos' }}>
+        {() => <FadeScreen><FavouritesNavigator /></FadeScreen>}
       </Tab.Screen>
     </Tab.Navigator>
   );

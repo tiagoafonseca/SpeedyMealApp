@@ -23,9 +23,12 @@ export interface RecipeMeta {
   conservacao: Conservacao[];
 }
 
-/** Reviewed entries by idMeal; unreviewed ones behave as recipes without meta. */
-export function curate(entries: RecipeMeta[]): Map<string, RecipeMeta> {
-  return new Map(entries.filter((e) => e.revisto).map((e) => [e.idMeal, e]));
+/**
+ * Reviewed entries by idMeal; unreviewed ones behave as recipes without meta.
+ * `rascunhos` also keeps drafts, so the screens can be tried before the review.
+ */
+export function curate(entries: RecipeMeta[], { rascunhos = false } = {}): Map<string, RecipeMeta> {
+  return new Map(entries.filter((e) => rascunhos || e.revisto).map((e) => [e.idMeal, e]));
 }
 
 /** Tags the curated file may use (PT-PT, no accents as in spec 5.1), so filters group them. */

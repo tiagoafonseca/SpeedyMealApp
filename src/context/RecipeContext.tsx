@@ -1,22 +1,13 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
-import { getSearchVocabulary } from '../data/searchVocabulary';
-import { parseQuery, runSearch } from '../lib/ptSearch';
-import { createSearchApi } from '../lib/searchApi';
 import {
   Category,
   Meal,
   MealSummary,
   getCategories,
-  getMealsByArea,
   getMealsByCategory,
-  getMealsByIngredient,
   getRandomMeal,
-  searchMeals,
 } from '../services/mealdb';
-
-// Portuguese search (spec 5.2): each term becomes TheMealDB requests by name,
-// ingredient, category or cuisine; recipes matching more terms come first.
-const searchApi = createSearchApi({ searchMeals, getMealsByIngredient, getMealsByCategory, getMealsByArea });
+import { searchRecipes } from '../services/search';
 
 interface RecipeState {
   query: string;
@@ -25,6 +16,8 @@ interface RecipeState {
   activeCategory: string;
   isLoading: boolean;
   error: string | null;
+  /** Speedy chip (spec 5.2): only curated recipes of at most 20 minutes. */
+  speedy: boolean;
 }
 
 interface RecipeActions {
@@ -34,6 +27,7 @@ interface RecipeActions {
   fetchCategories: () => Promise<void>;
   surprise: () => Promise<Meal | null>;
   clearResults: () => void;
+  setSpeedy: (on: boolean) => void;
 }
 
 const RecipeContext = createContext<(RecipeState & RecipeActions) | null>(null);
@@ -45,6 +39,7 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [speedy, setSpeedy] = useState(false);
 
   const withLoading = useCallback(async (fn: () => Promise<void>) => {
     setIsLoading(true);
@@ -60,8 +55,7 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
 
   const search = useCallback(async (q: string) => {
     await withLoading(async () => {
-      const meals = await runSearch(parseQuery(q, getSearchVocabulary()), searchApi);
-      setResults(meals);
+      setResults(await searchRecipes(q));
     });
   }, [withLoading]);
 
@@ -120,8 +114,8 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
     <RecipeContext.Provider
       value={{
         query, results, categories, activeCategory,
-        isLoading, error,
-        search, setQuery, selectCategory, fetchCategories, surprise, clearResults,
+        isLoading, error, speedy,
+        search, setQuery, selectCategory, fetchCategories, surprise, clearResults, setSpeedy,
       }}
     >
       {children}

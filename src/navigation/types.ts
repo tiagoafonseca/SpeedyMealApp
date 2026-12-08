@@ -5,10 +5,21 @@ export type AuthStackParamList = {
   VerifyCode: { email: string; sendOnOpen?: boolean };
 };
 
+// Profile has no tab: it opens from the icon in the Home header (spec 5.2).
 export type HomeStackParamList = {
   Home: undefined;
   Results: { query: string };
   Detail: { id: string; title: string };
+  Profile: undefined;
+};
+
+export type RapidasStackParamList = {
+  Rapidas: undefined;
+  Detail: { id: string; title: string };
+};
+
+export type MealPrepStackParamList = {
+  MealPrep: undefined;
 };
 
 export type FavouritesStackParamList = {
@@ -16,14 +27,11 @@ export type FavouritesStackParamList = {
   Detail: { id: string; title: string };
 };
 
-export type ProfileStackParamList = {
-  Profile: undefined;
-};
-
 export type TabParamList = {
-  FavouritesTab: undefined;
   HomeTab: undefined;
-  ProfileTab: undefined;
+  RapidasTab: undefined;
+  MealPrepTab: undefined;
+  FavouritesTab: undefined;
 };
 
 // Backwards compat alias used inside screens

@@ -1,3 +1,4 @@
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
@@ -13,8 +14,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Radius } from '../constants/theme';
 import { useAuth } from '../context/AuthContext';
 import { useFavourites } from '../context/FavouritesContext';
+import { HomeStackParamList } from '../navigation/types';
 
-export default function ProfileScreen() {
+type Props = NativeStackScreenProps<HomeStackParamList, 'Profile'>;
+
+export default function ProfileScreen({ navigation }: Props) {
   const { user, signOut } = useAuth();
   const { favourites } = useFavourites();
   const [signingOut, setSigningOut] = useState(false);
@@ -45,6 +49,16 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <StatusBar barStyle="dark-content" />
+      {/* Opened from the Home header (spec 5.2), so it needs a way back */}
+      <Pressable
+        onPress={() => navigation.goBack()}
+        style={styles.backBtn}
+        hitSlop={12}
+        accessibilityRole="button"
+        accessibilityLabel="Voltar"
+      >
+        <Text style={styles.backArrow}>←</Text>
+      </Pressable>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Avatar + name */}
@@ -55,7 +69,7 @@ export default function ProfileScreen() {
             </Text>
           </View>
           <Text style={styles.emailTxt}>{email}</Text>
-          <Text style={styles.memberTxt}>Member since {memberSince}</Text>
+          <Text style={styles.memberTxt}>Membro desde {memberSince}</Text>
         </View>
 
         {/* Stats */}
@@ -123,6 +137,8 @@ function MenuItem({ label, value }: { label: string; value: string }) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.bg },
+  backBtn: { paddingHorizontal: 24, paddingTop: 8, alignSelf: 'flex-start' },
+  backArrow: { fontSize: 22, color: Colors.t1 },
   scroll: { paddingHorizontal: 24, paddingBottom: 48 },
 
   avatarWrap: { alignItems: 'center', paddingTop: 32, paddingBottom: 24 },

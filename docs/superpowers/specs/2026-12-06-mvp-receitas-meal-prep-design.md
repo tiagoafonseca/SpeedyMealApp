@@ -528,6 +528,16 @@ o autor aceitar.
 - Perfil passa a ícone no cabeçalho do Início.
 - Plano em semanas de segunda a domingo, com navegação entre semanas.
 - Nome e passos das receitas da TheMealDB ficam em inglês no MVP.
+- Com o chip Speedy ativo e a categoria "Todas", o feed do Início mostra todas
+  as receitas Speedy curadas (o feed variado tem só 12 receitas e a interseção
+  ficaria quase vazia). Numa categoria, ou na pesquisa, é a interseção.
+- A pesquisa da tab Rápidas usa a mesma pesquisa em português sobre toda a API e
+  fica só com as receitas da lista Rápidas, pela ordem da pesquisa. Filtros:
+  "Até 10 min", "Até 15 min", dificuldade e as tags que a lista usa.
+- Até à fase 5, a tab Meal Prep mostra um ecrã "Em breve".
+- Em desenvolvimento, `EXPO_PUBLIC_MOSTRAR_RASCUNHOS=1` (em `.env.local`) mostra
+  também as receitas com `revisto: false`, para testar os ecrãs antes da revisão.
+  Não tem efeito em builds de produção (`__DEV__`).
 - (Decisão do autor) Ingredientes e medidas aparecem em PT-PT; o nome do
   ingrediente vem de um dicionário curado que cobre toda a lista da TheMealDB.
 - (Decisão do autor) Medidas sem conversão de unidades: escalam e somam só na
