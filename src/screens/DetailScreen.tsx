@@ -13,6 +13,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Radius } from '../constants/theme';
 import { useFavourites } from '../context/FavouritesContext';
+import { getRecipeMeta } from '../data/curatedRecipes';
+import { categoriaNome, cozinhaNome, ingredientInfo } from '../data/translations';
+import { translateMeasure } from '../lib/quantities';
+import { conservacaoText, dificuldadeLabel, formatTempo, tagLabel } from '../lib/recipeLabels';
 import { Meal, getIngredients, getMealById } from '../services/mealdb';
 import { HomeStackParamList } from '../navigation/types';
 
@@ -58,12 +62,13 @@ export default function DetailScreen({ route, navigation }: Props) {
   if (!meal) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorText}>Recipe not found.</Text>
+        <Text style={styles.errorText}>Receita não encontrada.</Text>
       </View>
     );
   }
 
   const saved = isFavourite(meal.idMeal);
+  const meta = getRecipeMeta(meal.idMeal);
   const ingredients = getIngredients(meal);
   const steps = parseSteps(meal.strInstructions);
 
@@ -98,29 +103,59 @@ export default function DetailScreen({ route, navigation }: Props) {
         {/* Title + meta */}
         <Text style={styles.title}>{meal.strMeal}</Text>
         <View style={styles.metaRow}>
-          {meal.strCategory ? <MetaChip label={`🍽 ${meal.strCategory}`} /> : null}
-          {meal.strArea ? <MetaChip label={`🌍 ${meal.strArea}`} /> : null}
-          <MetaChip label={`${ingredients.length} ingredients`} />
+          {meta ? <MetaChip label={`⏱ ${formatTempo(meta.tempoMin)}`} strong /> : null}
+          {meta ? <MetaChip label={dificuldadeLabel(meta.dificuldade)} strong /> : null}
+          {meal.strCategory ? <MetaChip label={`🍽 ${categoriaNome(meal.strCategory)}`} /> : null}
+          {meal.strArea ? <MetaChip label={`🌍 ${cozinhaNome(meal.strArea)}`} /> : null}
+          <MetaChip label={`${ingredients.length} ${ingredients.length === 1 ? 'ingrediente' : 'ingredientes'}`} />
         </View>
+        {meta && meta.tags.length > 0 ? (
+          <View style={[styles.metaRow, styles.tagRow]}>
+            {meta.tags.map((tag) => <MetaChip key={tag} label={tagLabel(tag)} />)}
+          </View>
+        ) : null}
 
         <View style={styles.divider} />
 
-        {/* Ingredients */}
-        <Text style={styles.sectionTitle}>Ingredients</Text>
+        {/* Ingredients, in PT-PT (spec 5.4); measures keep their unit (5.3) */}
+        <Text style={styles.sectionTitle}>Ingredientes</Text>
+        {meta ? (
+          <Text style={styles.sectionNote}>
+            Quantidades para {meta.porcoesBase} {meta.porcoesBase === 1 ? 'porção' : 'porções'}
+          </Text>
+        ) : null}
         {ingredients.map(({ ingredient, measure }, i) => (
           <View key={i} style={styles.ingredientRow}>
             <View style={styles.dot} />
             <Text style={styles.ingredientText}>
-              <Text style={styles.measure}>{measure} </Text>
-              {ingredient}
+              {measure ? <Text style={styles.measure}>{translateMeasure(measure)} </Text> : null}
+              {ingredientInfo(ingredient).nome}
             </Text>
           </View>
         ))}
 
+        {meta ? (
+          <>
+            <View style={styles.divider} />
+            <Text style={styles.sectionTitle}>Conservação</Text>
+            <View style={styles.storageBox}>
+              {meta.conservacao.map((c) => (
+                <Text key={c.local} style={styles.storageText}>
+                  {c.local === 'frigorifico' ? '🧊 ' : '❄️ '}
+                  {conservacaoText(c)}
+                </Text>
+              ))}
+              {meta.boaParaMealPrep ? (
+                <Text style={styles.storageNote}>Boa para meal prep: aguenta bem de um dia para o outro.</Text>
+              ) : null}
+            </View>
+          </>
+        ) : null}
+
         <View style={styles.divider} />
 
-        {/* Steps */}
-        <Text style={styles.sectionTitle}>Steps</Text>
+        {/* Steps stay in English in the MVP (spec 5.4) */}
+        <Text style={styles.sectionTitle}>Passos</Text>
         {steps.map((step, i) => (
           <View key={i} style={styles.stepRow}>
             <View style={styles.stepNum}>
@@ -135,17 +170,17 @@ export default function DetailScreen({ route, navigation }: Props) {
           style={({ pressed }) => [styles.ctaBtn, pressed && { opacity: 0.85 }]}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.ctaTxt}>Back to recipes</Text>
+          <Text style={styles.ctaTxt}>Voltar às receitas</Text>
         </Pressable>
       </ScrollView>
     </View>
   );
 }
 
-function MetaChip({ label }: { label: string }) {
+function MetaChip({ label, strong }: { label: string; strong?: boolean }) {
   return (
-    <View style={styles.metaChip}>
-      <Text style={styles.metaChipTxt}>{label}</Text>
+    <View style={[styles.metaChip, strong && styles.metaChipStrong]}>
+      <Text style={[styles.metaChipTxt, strong && styles.metaChipTxtStrong]}>{label}</Text>
     </View>
   );
 }
@@ -183,6 +218,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 6,
   },
   metaChipTxt: { fontSize: 12, fontWeight: '500', color: Colors.t2 },
+  metaChipStrong: { backgroundColor: Colors.accent },
+  metaChipTxtStrong: { color: Colors.white, fontWeight: '600' },
+  tagRow: { marginTop: 8 },
+
+  sectionNote: { fontSize: 12, color: Colors.t2, marginTop: -8, marginBottom: 14 },
+
+  storageBox: { backgroundColor: '#F5F5F5', borderRadius: Radius.lg, padding: 14, gap: 6 },
+  storageText: { fontSize: 14, color: Colors.t1 },
+  storageNote: { fontSize: 12, color: Colors.t2, marginTop: 4 },
 
   divider: { height: 1, backgroundColor: Colors.divider, marginVertical: 20 },
 

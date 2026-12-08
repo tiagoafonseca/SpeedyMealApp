@@ -113,32 +113,59 @@ test('describeChanges lists every new entry with its proposed name', () => {
   }
 });
 
-test('readApiLists reads the three TheMealDB lists, one request at a time', async () => {
+test('readApiLists reads ingredients and categories from the lists, one request at a time', async () => {
   const responses = {
     'list.php?i=list': { meals: [{ strIngredient: 'Chicken' }, { strIngredient: 'Quince' }] },
     'list.php?c=list': { meals: [{ strCategory: 'Beef' }] },
-    'list.php?a=list': { meals: [{ strArea: 'Italian' }, { strArea: 'Unknown' }] },
+    'search.php?f=a': { meals: [{ strArea: 'Italian' }] },
   };
+  const asked = [];
   let open = 0;
   const getJson = async (path) => {
     open++;
     assert.equal(open, 1, 'requests must not overlap (TheMealDB answers 429)');
     await new Promise((r) => setTimeout(r, 1));
     open--;
-    return responses[path];
+    asked.push(path);
+    return responses[path] ?? { meals: null };
   };
 
-  assert.deepEqual(await readApiLists(getJson), {
-    ingredientes: ['Chicken', 'Quince'],
-    categorias: ['Beef'],
-    areas: ['Italian'],
-  });
+  const lists = await readApiLists(getJson);
+
+  assert.deepEqual(lists.ingredientes, ['Chicken', 'Quince']);
+  assert.deepEqual(lists.categorias, ['Beef']);
+  assert.equal(asked.includes('list.php?a=list'), false);
+});
+
+// The area list says "American" and "Norwegian", but recipes (and filter.php?a=) use
+// "United States" and "Norway": only the names on the recipes find anything.
+test('readApiLists takes the cuisines from the recipes themselves, once each', async () => {
+  const responses = {
+    'list.php?i=list': { meals: [{ strIngredient: 'Chicken' }] },
+    'list.php?c=list': { meals: [{ strCategory: 'Beef' }] },
+    'search.php?f=a': { meals: [{ strArea: 'Italian' }, { strArea: 'Norway' }, { strArea: '' }] },
+    'search.php?f=z': { meals: [{ strArea: 'Italian' }, { strArea: 'Unknown' }, { strArea: null }] },
+  };
+  const asked = [];
+  const getJson = async (path) => (asked.push(path), responses[path] ?? { meals: null });
+
+  const { areas } = await readApiLists(getJson);
+
+  assert.deepEqual(areas, ['Italian', 'Norway']);
+  assert.equal(asked.filter((p) => p.startsWith('search.php?f=')).length, 26);
 });
 
 test('readApiLists refuses an empty list instead of treating it as "nothing new"', async () => {
   const getJson = async (path) => (path === 'list.php?c=list' ? { meals: null } : { meals: [{ strIngredient: 'X', strArea: 'Y' }] });
 
   await assert.rejects(readApiLists(getJson), /list\.php\?c=list/);
+});
+
+test('readApiLists refuses when no recipe has a cuisine', async () => {
+  const getJson = async (path) =>
+    path.startsWith('search.php') ? { meals: null } : { meals: [{ strIngredient: 'X', strCategory: 'Y' }] };
+
+  await assert.rejects(readApiLists(getJson), /search\.php/);
 });
 
 test('proposalsFromItems turns the structured answer into a lookup by English name', () => {
@@ -194,25 +221,4 @@ test('formatDataFile rewrites the current data files byte for byte, so the PR sh
     const text = await readFile(new URL(`../src/data/${file}.json`, import.meta.url), 'utf8');
     assert.equal(formatDataFile(kind, JSON.parse(text)), text, file);
   }
-});
-
-test('syncMealDb adds a new cuisine only when TheMealDB has recipes for it', async () => {
-  const translator = fakeTranslator({ areas: { Peruvian: ['Peruana', 'Peruano'] } });
-  const checked = [];
-  const temReceitas = async (area) => {
-    checked.push(area);
-    return area === 'Peruvian';
-  };
-
-  const { data, novos } = await syncMealDb(
-    current(),
-    { ingredientes: [], categorias: [], areas: ['Italian', 'Afghan', 'Peruvian', 'Andorran'] },
-    translator,
-    temReceitas,
-  );
-
-  assert.deepEqual(checked, ['Afghan', 'Peruvian', 'Andorran']);
-  assert.deepEqual(novos.areas, ['Peruvian']);
-  assert.deepEqual(translator.asked, [['areas', ['Peruvian']]]);
-  assert.deepEqual(Object.keys(data.areas), ['Italian', 'Peruvian']);
 });

@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Radius } from '../constants/theme';
+import { authMessage } from '../lib/authMessages';
 import { supabase } from '../lib/supabase';
 import { AuthStackParamList } from '../navigation/types';
 
@@ -40,8 +41,8 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
   }, []);
 
   async function handleSend() {
-    if (!email.trim()) { setError('Please enter your email address.'); return; }
-    if (!/\S+@\S+\.\S+/.test(email)) { setError('Enter a valid email address.'); return; }
+    if (!email.trim()) { setError('Indica o teu email.'); return; }
+    if (!/\S+@\S+\.\S+/.test(email)) { setError('Indica um email válido.'); return; }
 
     setError(null);
     setLoading(true);
@@ -49,7 +50,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
     setLoading(false);
 
     if (err) {
-      setError(err.message);
+      setError(authMessage(err, 'Não foi possível enviar o email. Tenta de novo.'));
     } else {
       setSent(true);
       Animated.parallel([
@@ -87,24 +88,24 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
               <Animated.View style={[styles.successIcon, { transform: [{ translateY: iconTranslateY }] }]}>
                 <Text style={styles.successIconTxt}>✉️</Text>
               </Animated.View>
-              <Text style={styles.successTitle}>Check your inbox</Text>
+              <Text style={styles.successTitle}>Vê o teu email</Text>
               <Text style={styles.successSub}>
-                We sent a reset link to{'\n'}
+                Enviámos um link para recuperares a password para{'\n'}
                 <Text style={styles.successEmail}>{email}</Text>
               </Text>
               <Pressable
                 style={({ pressed }) => [styles.primaryBtn, styles.primaryBtnFull, pressed && { opacity: 0.85 }]}
                 onPress={() => navigation.navigate('Auth', { mode: 'login' })}
               >
-                <Text style={styles.primaryBtnTxt}>Back to Log In</Text>
+                <Text style={styles.primaryBtnTxt}>Voltar a entrar</Text>
               </Pressable>
             </Animated.View>
           ) : (
             <Animated.View style={{ transform: [{ translateY: formTranslateY }] }}>
               <View style={styles.header}>
-                <Text style={styles.title}>Forgot password?</Text>
+                <Text style={styles.title}>Esqueceste-te da password?</Text>
                 <Text style={styles.subtitle}>
-                  Enter the email linked to your account and we'll send you a reset link.
+                  Indica o email da tua conta e enviamos-te um link para criares uma nova password.
                 </Text>
               </View>
 
@@ -143,7 +144,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
                 {loading ? (
                   <ActivityIndicator color={Colors.white} />
                 ) : (
-                  <Text style={styles.primaryBtnTxt}>Send Reset Link</Text>
+                  <Text style={styles.primaryBtnTxt}>Enviar link</Text>
                 )}
               </Pressable>
             </Animated.View>

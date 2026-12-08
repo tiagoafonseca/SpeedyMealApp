@@ -37,7 +37,7 @@ test('verifySignupCode rejects a short code without calling the server', async (
 
   const error = await verifySignupCode(auth, 'ana@example.com', '123');
 
-  assert.equal(error, 'Enter the 6-digit code.');
+  assert.equal(error, 'Introduz o código de 6 dígitos.');
   assert.deepEqual(auth.calls, []);
 });
 
@@ -46,7 +46,7 @@ test('verifySignupCode explains a wrong or expired code', async () => {
 
   const error = await verifySignupCode(auth, 'ana@example.com', '000000');
 
-  assert.equal(error, 'That code is wrong or has expired.');
+  assert.equal(error, 'O código está errado ou expirou.');
 });
 
 test('resendSignupCode asks for a new signup email', async () => {
@@ -63,19 +63,27 @@ test('resendSignupCode explains the send rate limit', async () => {
 
   const error = await resendSignupCode(auth, 'ana@example.com');
 
-  assert.equal(error, 'Too many emails. Wait a minute and try again.');
+  assert.equal(error, 'Demasiados emails. Espera um minuto e tenta de novo.');
 });
 
-test('resendSignupCode passes through other server errors', async () => {
+test('resendSignupCode shows a PT-PT message for other server errors', async () => {
   const auth = fakeAuth({ message: 'Error sending confirmation email' });
 
   const error = await resendSignupCode(auth, 'ana@example.com');
 
-  assert.equal(error, 'Error sending confirmation email');
+  assert.equal(error, 'Não foi possível enviar o código. Tenta de novo.');
 });
 
 test('isEmailNotConfirmed recognises only the unconfirmed-email error', () => {
   assert.equal(isEmailNotConfirmed({ code: 'email_not_confirmed', message: 'x' }), true);
   assert.equal(isEmailNotConfirmed({ code: 'invalid_credentials', message: 'x' }), false);
   assert.equal(isEmailNotConfirmed(null), false);
+});
+
+test('verifySignupCode shows a PT-PT message for other server errors', async () => {
+  const auth = fakeAuth({ message: 'Database error saving new user' });
+
+  const error = await verifySignupCode(auth, 'ana@example.com', '123456');
+
+  assert.equal(error, 'Não foi possível confirmar o código. Tenta de novo.');
 });

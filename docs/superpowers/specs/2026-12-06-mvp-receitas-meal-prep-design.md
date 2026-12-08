@@ -455,11 +455,14 @@ o autor aceitar.
 
 - **Quando:** todos os dias às 05:00 UTC, e à mão (`workflow_dispatch`).
   Localmente: `npm run sync:mealdb`.
-- **O que compara:** a lista de ingredientes, de categorias e de cozinhas da
-  API com `ingredientes.json`, `categorias.json` e `cozinhas.json`. Uma
-  cozinha só conta se a API tiver receitas dela (a lista da API traz ~190
-  países, quase todos vazios). Ingredientes comparam-se como em 5.3
-  (maiúsculas e plural simples não contam como novos).
+- **O que compara:** as listas de ingredientes e de categorias da API
+  (`list.php?i=list`, `list.php?c=list`) e as cozinhas que aparecem nas
+  receitas (`strArea` de `search.php?f=a` a `z`, sem `Unknown`) com
+  `ingredientes.json`, `categorias.json` e `cozinhas.json` (37 cozinhas em
+  dezembro de 2026). A lista de cozinhas da API (`list.php?a=list`) não
+  serve: traz adjetivos ("American") e as receitas usam o país ("United
+  States"). Ingredientes comparam-se como em 5.3 (maiúsculas e plural
+  simples não contam como novos).
 - **Rascunho da tradução:** pedido ao Claude (`claude-opus-5-5`, resposta em
   JSON validado): nome PT-PT e categoria de supermercado para ingredientes;
   nome e sinónimos para categorias; feminino e masculino para cozinhas.

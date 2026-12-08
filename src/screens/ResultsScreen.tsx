@@ -14,6 +14,7 @@ import RecipeCard from '../components/RecipeCard';
 import SearchBar from '../components/SearchBar';
 import { Colors, Radius } from '../constants/theme';
 import { useRecipes } from '../context/RecipeContext';
+import { categoriaNome } from '../data/translations';
 import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Results'>;
@@ -54,7 +55,7 @@ export default function ResultsScreen({ route, navigation }: Props) {
       {/* Count */}
       {!isLoading && (
         <Text style={styles.count}>
-          {results.length} recipe{results.length !== 1 ? 's' : ''} found
+          {results.length} {results.length === 1 ? 'receita encontrada' : 'receitas encontradas'}
         </Text>
       )}
 
@@ -62,8 +63,8 @@ export default function ResultsScreen({ route, navigation }: Props) {
         <ActivityIndicator color={Colors.accent} style={{ marginTop: 40 }} />
       ) : results.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>No recipes found</Text>
-          <Text style={styles.emptySubtitle}>Try a different ingredient or dish name</Text>
+          <Text style={styles.emptyTitle}>Nenhuma receita encontrada</Text>
+          <Text style={styles.emptySubtitle}>Experimenta outro ingrediente ou nome de prato</Text>
         </View>
       ) : (
         <FlatList
@@ -78,7 +79,7 @@ export default function ResultsScreen({ route, navigation }: Props) {
               id={item.idMeal}
               title={item.strMeal}
               thumb={item.strMealThumb}
-              category={item.strCategory}
+              category={item.strCategory && categoriaNome(item.strCategory)}
               onPress={() =>
                 navigation.navigate('Detail', { id: item.idMeal, title: item.strMeal })
               }

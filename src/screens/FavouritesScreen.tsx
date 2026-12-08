@@ -25,18 +25,18 @@ export default function FavouritesScreen() {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.header}>
-        <Text style={styles.title}>Favourites</Text>
+        <Text style={styles.title}>Favoritos</Text>
         {favourites.length > 0 && (
-          <Text style={styles.count}>{favourites.length} saved</Text>
+          <Text style={styles.count}>{favourites.length} {favourites.length === 1 ? 'guardada' : 'guardadas'}</Text>
         )}
       </View>
 
       {favourites.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyIcon}>♡</Text>
-          <Text style={styles.emptyTitle}>No favourites yet</Text>
+          <Text style={styles.emptyTitle}>Ainda não tens favoritos</Text>
           <Text style={styles.emptySubtitle}>
-            Tap the heart on any recipe to save it here.
+            Toca no coração de uma receita para a guardares aqui.
           </Text>
         </View>
       ) : (

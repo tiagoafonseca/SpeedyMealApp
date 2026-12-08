@@ -43,6 +43,15 @@ test('real Portuguese searches reach the right API queries', () => {
     ['grão-de-bico', ['ingrediente Chickpeas']],
     ['sobremesas', ['categoria Dessert']],
     ['comida portuguesa', ['area Portuguese']],
+    // Recipes use country names for these (filter.php?a=American finds nothing).
+    ['comida americana', ['area United States']],
+    ['cozinha francesa', ['area France']],
+    ['caril indiano', ['area India', 'nome curry']],
+    ['receita norueguesa', ['area Norway']],
+    ['comida holandesa', ['area Netherlands']],
+    ['empanadas argentinas', ['area Argentina']],
+    ['comida venezuelana', ['area Venezuela']],
+    ['cozinha eslovaca', ['area Slovakia']],
     ['sopa de lentilhas', ['nome soup', 'ingrediente Lentils']],
     ['massa com cogumelos', ['categoria Pasta', 'ingrediente Mushrooms']],
   ];

@@ -21,17 +21,17 @@ export default function ProfileScreen() {
 
   const email = user?.email ?? '—';
   const memberSince = user?.created_at
-    ? new Date(user.created_at).toLocaleDateString('en-GB', {
+    ? new Date(user.created_at).toLocaleDateString('pt-PT', {
         month: 'long',
         year: 'numeric',
       })
     : '—';
 
   function confirmSignOut() {
-    Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert('Terminar sessão', 'Tens a certeza que queres sair?', [
+      { text: 'Cancelar', style: 'cancel' },
       {
-        text: 'Sign Out',
+        text: 'Sair',
         style: 'destructive',
         onPress: async () => {
           setSigningOut(true);
@@ -60,17 +60,17 @@ export default function ProfileScreen() {
 
         {/* Stats */}
         <View style={styles.statsRow}>
-          <StatCard value={favourites.length} label="Favourites" />
+          <StatCard value={favourites.length} label="Favoritos" />
         </View>
 
         <View style={styles.divider} />
 
         {/* Account section */}
-        <Text style={styles.sectionLabel}>Account</Text>
+        <Text style={styles.sectionLabel}>Conta</Text>
         <View style={styles.menuCard}>
-          <MenuItem label="Email address" value={email} />
+          <MenuItem label="Email" value={email} />
           <View style={styles.menuDivider} />
-          <MenuItem label="Member since" value={memberSince} />
+          <MenuItem label="Membro desde" value={memberSince} />
         </View>
 
         <View style={styles.divider} />
@@ -78,9 +78,9 @@ export default function ProfileScreen() {
         {/* App section */}
         <Text style={styles.sectionLabel}>App</Text>
         <View style={styles.menuCard}>
-          <MenuItem label="Version" value="1.0.0" />
+          <MenuItem label="Versão" value="1.0.0" />
           <View style={styles.menuDivider} />
-          <MenuItem label="Data" value="Powered by TheMealDB" />
+          <MenuItem label="Dados" value="Receitas da TheMealDB" />
         </View>
 
         <View style={styles.divider} />
@@ -94,7 +94,7 @@ export default function ProfileScreen() {
           {signingOut ? (
             <ActivityIndicator color={Colors.accent} />
           ) : (
-            <Text style={styles.signOutTxt}>Sign Out</Text>
+            <Text style={styles.signOutTxt}>Terminar sessão</Text>
           )}
         </Pressable>
 

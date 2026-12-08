@@ -65,17 +65,11 @@ export async function syncMealDb(
   current: SearchData,
   api: ApiLists,
   translator: Translator,
-  // TheMealDB lists ~190 countries but has recipes for few: only those become cuisines.
-  temReceitas: (area: string) => Promise<boolean> = async () => true,
 ): Promise<{ data: SearchData; novos: Novos }> {
-  const areas: string[] = [];
-  for (const area of missing(api.areas, current.areas, exact)) {
-    if (await temReceitas(area)) areas.push(area);
-  }
   const novos: Novos = {
     ingredientes: missing(api.ingredientes, current.ingredientes, ingredientKey),
     categorias: missing(api.categorias, current.categorias, exact),
-    areas,
+    areas: missing(api.areas, current.areas, exact),
   };
 
   const ingredientes = { ...current.ingredientes };
@@ -130,21 +124,35 @@ const NOT_A_CUISINE = new Set(['Unknown']);
 const LISTS = [
   ['ingredientes', 'list.php?i=list', 'strIngredient'],
   ['categorias', 'list.php?c=list', 'strCategory'],
-  ['areas', 'list.php?a=list', 'strArea'],
 ] as const;
 
-/** Reads the lists one request at a time. An empty list is an error: syncing it would hide a broken API. */
+function names(body: any, field: string): string[] {
+  return (Array.isArray(body?.meals) ? body.meals : [])
+    .map((row: Record<string, unknown>) => row?.[field])
+    .filter((name: unknown): name is string => typeof name === 'string' && name.trim() !== '')
+    .map((name: string) => name.trim());
+}
+
+/**
+ * Reads everything one request at a time. An empty list is an error: syncing it would hide a broken API.
+ * Cuisines come from the recipes, not from list.php?a=list: that list says "American" or "Norwegian",
+ * but recipes and filter.php?a= use "United States" or "Norway".
+ */
 export async function readApiLists(getJson: GetJson): Promise<ApiLists> {
   const lists: ApiLists = { ingredientes: [], categorias: [], areas: [] };
   for (const [kind, path, field] of LISTS) {
-    const body = await getJson(path);
-    const names: string[] = (Array.isArray(body?.meals) ? body.meals : [])
-      .map((row: Record<string, unknown>) => row?.[field])
-      .filter((name: unknown): name is string => typeof name === 'string' && name.trim() !== '')
-      .map((name: string) => name.trim());
-    if (names.length === 0) throw new Error(`TheMealDB devolveu uma lista vazia em ${path}`);
-    lists[kind] = kind === 'areas' ? names.filter((name) => !NOT_A_CUISINE.has(name)) : names;
+    lists[kind] = names(await getJson(path), field);
+    if (lists[kind].length === 0) throw new Error(`TheMealDB devolveu uma lista vazia em ${path}`);
   }
+
+  const areas = new Set<string>();
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+    for (const area of names(await getJson(`search.php?f=${letter}`), 'strArea')) {
+      if (!NOT_A_CUISINE.has(area)) areas.add(area);
+    }
+  }
+  if (areas.size === 0) throw new Error('TheMealDB não devolveu cozinhas nas receitas (search.php?f=a…z)');
+  lists.areas = [...areas];
   return lists;
 }
 

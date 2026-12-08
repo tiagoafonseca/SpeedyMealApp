@@ -146,13 +146,13 @@ function TabNavigator() {
         },
       })}
     >
-      <Tab.Screen name="FavouritesTab" options={{ tabBarLabel: 'Favourites' }}>
+      <Tab.Screen name="FavouritesTab" options={{ tabBarLabel: 'Favoritos' }}>
         {() => <FadeScreen><FavouritesNavigator /></FadeScreen>}
       </Tab.Screen>
-      <Tab.Screen name="HomeTab" options={{ tabBarLabel: 'Discover' }}>
+      <Tab.Screen name="HomeTab" options={{ tabBarLabel: 'Descobrir' }}>
         {() => <FadeScreen><HomeNavigator /></FadeScreen>}
       </Tab.Screen>
-      <Tab.Screen name="ProfileTab" options={{ tabBarLabel: 'Profile' }}>
+      <Tab.Screen name="ProfileTab" options={{ tabBarLabel: 'Perfil' }}>
         {() => <FadeScreen><ProfileNavigator /></FadeScreen>}
       </Tab.Screen>
     </Tab.Navigator>

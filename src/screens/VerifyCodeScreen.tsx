@@ -47,7 +47,7 @@ export default function VerifyCodeScreen({ route, navigation }: Props) {
     setWait(RESEND_WAIT_SECONDS);
     const err = await resendSignupCode(supabase.auth, email);
     if (err) setError(err);
-    else setInfo('We sent you a new code.');
+    else setInfo('Enviámos-te um novo código.');
   }
 
   async function confirm(value: string) {
@@ -80,9 +80,9 @@ export default function VerifyCodeScreen({ route, navigation }: Props) {
           <Text style={styles.backTxt}>←</Text>
         </Pressable>
 
-        <Text style={styles.title}>Enter your code</Text>
+        <Text style={styles.title}>Introduz o código</Text>
         <Text style={styles.subtitle}>
-          We sent a {CODE_LENGTH}-digit code to <Text style={styles.email}>{email}</Text>
+          Enviámos um código de {CODE_LENGTH} dígitos para <Text style={styles.email}>{email}</Text>
         </Text>
 
         {error ? (
@@ -116,13 +116,13 @@ export default function VerifyCodeScreen({ route, navigation }: Props) {
           {loading ? (
             <ActivityIndicator color={Colors.white} />
           ) : (
-            <Text style={styles.primaryBtnTxt}>Confirm</Text>
+            <Text style={styles.primaryBtnTxt}>Confirmar</Text>
           )}
         </Pressable>
 
         <Pressable onPress={sendCode} disabled={wait > 0} hitSlop={8} style={styles.resend}>
           <Text style={[styles.resendTxt, wait > 0 && styles.resendTxtDisabled]}>
-            {wait > 0 ? `Resend code in ${wait}s` : 'Resend code'}
+            {wait > 0 ? `Reenviar código daqui a ${wait} s` : 'Reenviar código'}
           </Text>
         </Pressable>
       </KeyboardAvoidingView>

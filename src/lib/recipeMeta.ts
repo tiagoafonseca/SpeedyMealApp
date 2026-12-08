@@ -28,6 +28,21 @@ export function curate(entries: RecipeMeta[]): Map<string, RecipeMeta> {
   return new Map(entries.filter((e) => e.revisto).map((e) => [e.idMeal, e]));
 }
 
+/** Tags the curated file may use (PT-PT, no accents as in spec 5.1), so filters group them. */
+export const TAGS = [
+  'vegetariano',
+  'vegano',
+  'sem gluten',
+  'alto em proteina',
+  'picante',
+  'sopa',
+  'salada',
+  'massa',
+  'arroz',
+  'peixe',
+  'marisco',
+] as const;
+
 /** Rápidas and the Speedy chip: curated recipes of at most this many minutes. */
 export const SPEEDY_MAX_MIN = 20;
 

@@ -52,7 +52,7 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
     try {
       await fn();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong');
+      setError('Não foi possível carregar as receitas. Verifica a ligação e tenta de novo.');
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +104,7 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
     try {
       return await getRandomMeal();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong');
+      setError('Não foi possível carregar as receitas. Verifica a ligação e tenta de novo.');
       return null;
     } finally {
       setIsLoading(false);

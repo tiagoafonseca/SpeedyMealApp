@@ -16,6 +16,7 @@ import RecipeCard from '../components/RecipeCard';
 import SearchBar from '../components/SearchBar';
 import { Colors, Radius } from '../constants/theme';
 import { useRecipes } from '../context/RecipeContext';
+import { categoriaNome } from '../data/translations';
 import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
@@ -51,8 +52,8 @@ export default function HomeScreen({ navigation }: Props) {
       >
         {/* Greeting */}
         <View style={styles.header}>
-          <Text style={styles.greetLine1}>What are you</Text>
-          <Text style={styles.greetLine2}>craving today?</Text>
+          <Text style={styles.greetLine1}>O que te apetece</Text>
+          <Text style={styles.greetLine2}>comer hoje?</Text>
         </View>
 
         {/* Search */}
@@ -76,7 +77,7 @@ export default function HomeScreen({ navigation }: Props) {
           {STATIC_CATEGORIES.map((cat) => (
             <CategoryChip
               key={cat}
-              label={cat}
+              label={cat === 'All' ? 'Todas' : categoriaNome(cat)}
               active={activeCategory === cat}
               onPress={() => selectCategory(cat)}
             />
@@ -86,7 +87,7 @@ export default function HomeScreen({ navigation }: Props) {
         {/* Popular */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>
-            {activeCategory === 'All' ? 'Popular this week' : activeCategory}
+            {activeCategory === 'All' ? 'Populares esta semana' : categoriaNome(activeCategory)}
           </Text>
         </View>
 
@@ -104,7 +105,7 @@ export default function HomeScreen({ navigation }: Props) {
                 id={item.idMeal}
                 title={item.strMeal}
                 thumb={item.strMealThumb}
-                category={item.strCategory}
+                category={item.strCategory && categoriaNome(item.strCategory)}
                 onPress={() =>
                   navigation.navigate('Detail', { id: item.idMeal, title: item.strMeal })
                 }

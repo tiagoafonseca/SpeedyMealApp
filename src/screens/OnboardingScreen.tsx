@@ -15,9 +15,9 @@ import { AuthStackParamList } from '../navigation/types';
 type Props = NativeStackScreenProps<AuthStackParamList, 'Onboarding'>;
 
 const PROPS = [
-  { title: 'Search', desc: 'Find recipes by ingredient or dish name' },
-  { title: 'Discover', desc: 'Get personalised meal suggestions' },
-  { title: 'Cook', desc: 'Step-by-step guides for every level' },
+  { title: 'Pesquisa', desc: 'Encontra receitas por ingrediente ou nome do prato' },
+  { title: 'Rápidas', desc: 'Receitas prontas em 20 minutos ou menos' },
+  { title: 'Meal prep', desc: 'Planeia a semana e gera a lista de compras' },
 ];
 
 export default function OnboardingScreen({ navigation }: Props) {
@@ -39,7 +39,7 @@ export default function OnboardingScreen({ navigation }: Props) {
       {/* Text content */}
       <View style={styles.content}>
         <Text style={styles.appName}>SpeedyMeal</Text>
-        <Text style={styles.tagline}>Never wonder what to eat again.</Text>
+        <Text style={styles.tagline}>Nunca mais fiques sem saber o que comer.</Text>
 
         <View style={styles.props}>
           {PROPS.map(({ title, desc }) => (
@@ -67,14 +67,14 @@ export default function OnboardingScreen({ navigation }: Props) {
           style={({ pressed }) => [styles.primaryBtn, pressed && { opacity: 0.85 }]}
           onPress={() => navigation.navigate('Auth', { mode: 'signup' })}
         >
-          <Text style={styles.primaryBtnTxt}>Get Started</Text>
+          <Text style={styles.primaryBtnTxt}>Começar</Text>
         </Pressable>
 
         <Pressable
           style={({ pressed }) => [styles.secondaryBtn, pressed && { opacity: 0.7 }]}
           onPress={() => navigation.navigate('Auth', { mode: 'login' })}
         >
-          <Text style={styles.secondaryBtnTxt}>I already have an account →</Text>
+          <Text style={styles.secondaryBtnTxt}>Já tenho conta →</Text>
         </Pressable>
       </View>
     </SafeAreaView>

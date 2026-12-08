@@ -18,7 +18,7 @@ interface Props {
 
 export default function SearchBar({
   value, onChangeText, onSubmit, onFocus,
-  placeholder = 'Search recipes or ingredients…',
+  placeholder = 'Pesquisa receitas ou ingredientes…',
   autoFocus = false,
 }: Props) {
   return (

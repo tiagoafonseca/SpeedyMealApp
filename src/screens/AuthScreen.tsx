@@ -61,10 +61,10 @@ export default function AuthScreen({ route, navigation }: Props) {
   }, [mode]);
 
   function validate(): string | null {
-    if (!email.trim()) return 'Email is required.';
-    if (!/\S+@\S+\.\S+/.test(email)) return 'Enter a valid email address.';
-    if (password.length < 6) return 'Password must be at least 6 characters.';
-    if (mode === 'signup' && password !== confirmPassword) return 'Passwords do not match.';
+    if (!email.trim()) return 'Indica o teu email.';
+    if (!/\S+@\S+\.\S+/.test(email)) return 'Indica um email válido.';
+    if (password.length < 6) return 'A password tem de ter pelo menos 6 caracteres.';
+    if (mode === 'signup' && password !== confirmPassword) return 'As passwords não coincidem.';
     return null;
   }
 
@@ -149,7 +149,7 @@ export default function AuthScreen({ route, navigation }: Props) {
                 onPress={() => setMode(m)}
               >
                 <Text style={[styles.tabTxt, mode === m && styles.tabTxtActive]}>
-                  {m === 'login' ? 'Log In' : 'Sign Up'}
+                  {m === 'login' ? 'Entrar' : 'Criar conta'}
                 </Text>
               </Pressable>
             ))}
@@ -166,7 +166,7 @@ export default function AuthScreen({ route, navigation }: Props) {
           <View style={styles.fields}>
             <Field
               label="Email"
-              placeholder="hello@example.com"
+              placeholder="ola@exemplo.pt"
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -176,7 +176,7 @@ export default function AuthScreen({ route, navigation }: Props) {
             <Field
               ref={passwordRef}
               label="Password"
-              placeholder="Min. 6 characters"
+              placeholder="Mín. 6 caracteres"
               value={password}
               onChangeText={setPassword}
               secureTextEntry
@@ -192,8 +192,8 @@ export default function AuthScreen({ route, navigation }: Props) {
             }}>
               <Field
                 ref={confirmRef}
-                label="Confirm Password"
-                placeholder="Repeat password"
+                label="Confirmar password"
+                placeholder="Repete a password"
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}
                 secureTextEntry
@@ -210,7 +210,7 @@ export default function AuthScreen({ route, navigation }: Props) {
               hitSlop={8}
               onPress={() => navigation.navigate('ForgotPassword')}
             >
-              <Text style={styles.forgotTxt}>Forgot password?</Text>
+              <Text style={styles.forgotTxt}>Esqueceste-te da password?</Text>
             </Pressable>
           )}
 
@@ -223,14 +223,14 @@ export default function AuthScreen({ route, navigation }: Props) {
             {loading ? (
               <ActivityIndicator color={Colors.white} />
             ) : (
-              <Text style={styles.submitTxt}>{mode === 'login' ? 'Log In' : 'Create Account'}</Text>
+              <Text style={styles.submitTxt}>{mode === 'login' ? 'Entrar' : 'Criar conta'}</Text>
             )}
           </Pressable>
 
           {/* Terms */}
           {mode === 'signup' && (
             <Text style={styles.terms}>
-              By continuing, you agree to our Terms & Privacy Policy.
+              Ao continuar, aceitas os Termos e a Política de Privacidade.
             </Text>
           )}
         </ScrollView>

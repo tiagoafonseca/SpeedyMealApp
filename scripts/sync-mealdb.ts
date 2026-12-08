@@ -125,11 +125,7 @@ async function main() {
 
   const hasKey = Boolean(process.env.ANTHROPIC_API_KEY);
   const translator = hasKey ? claudeTranslator(new Anthropic()) : englishOnly;
-  const temReceitas = async (area: string) => {
-    const body = await getJson(`filter.php?a=${encodeURIComponent(area)}`);
-    return Array.isArray(body?.meals) && body.meals.length > 0;
-  };
-  const { data, novos } = await syncMealDb(await readData(), api, translator, temReceitas);
+  const { data, novos } = await syncMealDb(await readData(), api, translator);
 
   const total = novos.ingredientes.length + novos.categorias.length + novos.areas.length;
   if (total === 0) {

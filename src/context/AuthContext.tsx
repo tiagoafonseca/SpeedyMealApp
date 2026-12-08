@@ -1,5 +1,6 @@
 import { Session, User } from '@supabase/supabase-js';
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { authMessage } from '../lib/authMessages';
 import { isEmailNotConfirmed } from '../lib/signupCode';
 import { supabase } from '../lib/supabase';
 
@@ -44,7 +45,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     password: string,
   ): Promise<{ error: string | null; needsConfirmation: boolean }> {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error: error?.message ?? null, needsConfirmation: isEmailNotConfirmed(error) };
+    return {
+      error: authMessage(error, 'Não foi possível entrar. Tenta de novo.'),
+      needsConfirmation: isEmailNotConfirmed(error),
+    };
   }
 
   async function signUp(
@@ -52,13 +56,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     password: string,
   ): Promise<{ error: string | null; needsConfirmation: boolean }> {
     const { data, error } = await supabase.auth.signUp({ email, password });
-    if (error) return { error: error.message, needsConfirmation: false };
+    if (error) {
+      return { error: authMessage(error, 'Não foi possível criar a conta. Tenta de novo.'), needsConfirmation: false };
+    }
 
     // Supabase silently fakes success for duplicate emails to prevent enumeration.
     // An empty identities array is the reliable signal that the email already exists.
     if (data.user && (data.user.identities?.length ?? 0) === 0) {
       return {
-        error: 'An account with this email already exists. Please log in instead.',
+        error: 'Já existe uma conta com este email. Entra em vez de criar uma nova.',
         needsConfirmation: false,
       };
     }
