@@ -1,0 +1,82 @@
+# Daily sync with TheMealDB (spec 5.9).
+# Adds new ingredients, categories and cuisines to src/data as drafts and opens a PR
+# for the author to review. Nothing reaches the app until that PR is merged.
+#
+# Setup (once):
+#   - Settings > Secrets and variables > Actions: secret ANTHROPIC_API_KEY (Claude drafts
+#     the PT-PT names; without it the new entries keep their English names).
+#   - Settings > Actions > General: tick "Allow GitHub Actions to create and approve pull requests".
+name: Sync TheMealDB
+
+on:
+  schedule:
+    - cron: '0 5 * * *' # every day at 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-mealdb
+  cancel-in-progress: false
+
+env:
+  BRANCH: sync/mealdb
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # A PR still under review keeps the author's corrections; regenerating the branch would erase them.
+      - name: Skip while a sync PR is open
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" != "0" ]; then echo "PR de sync ainda aberto: nada a fazer hoje."; fi
+
+      - uses: actions/checkout@v5
+        if: steps.open.outputs.count == '0'
+
+      - uses: actions/setup-node@v5
+        if: steps.open.outputs.count == '0'
+        with:
+          node-version: 24
+          cache: npm
+
+      - if: steps.open.outputs.count == '0'
+        run: npm ci
+
+      - name: Tests
+        if: steps.open.outputs.count == '0'
+        run: npm test
+
+      - name: Compare with TheMealDB
+        id: sync
+        if: steps.open.outputs.count == '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SYNC_PR_BODY: ${{ runner.temp }}/sync-mealdb-pr.md
+        run: |
+          npm run sync:mealdb
+          if [ -f "$SYNC_PR_BODY" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Check the data still passes the tests
+        if: steps.sync.outputs.changed == 'true'
+        run: npm test
+
+      - name: Open the review PR
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ${{ env.BRANCH }}
+          delete-branch: true
+          add-paths: src/data/*.json
+          commit-message: 'chore(data): novas entradas da TheMealDB para rever'
+          title: 'TheMealDB: novas entradas para rever'
+          body-path: ${{ runner.temp }}/sync-mealdb-pr.md
+          labels: mealdb-sync

@@ -7,7 +7,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test",
+    "sync:mealdb": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-mealdb.ts"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -27,8 +28,10 @@
     "react-native-url-polyfill": "^3.0.0"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "zod": "^4.6.7"
   },
   "private": true
 }

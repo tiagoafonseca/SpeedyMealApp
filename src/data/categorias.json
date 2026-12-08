@@ -1,0 +1,16 @@
+{
+  "Beef": ["Vaca", "Carne de vaca", "Bife"],
+  "Breakfast": ["Pequeno-almoço"],
+  "Chicken": ["Frango", "Galinha"],
+  "Dessert": ["Sobremesa", "Doce"],
+  "Goat": ["Cabra", "Cabrito"],
+  "Lamb": ["Borrego", "Cordeiro"],
+  "Miscellaneous": ["Diversos"],
+  "Pasta": ["Massa"],
+  "Pork": ["Porco", "Carne de porco"],
+  "Seafood": ["Peixe e marisco", "Marisco", "Peixe"],
+  "Side": ["Acompanhamento"],
+  "Starter": ["Entrada", "Petisco"],
+  "Vegan": ["Vegan", "Vegano"],
+  "Vegetarian": ["Vegetariano", "Vegetariana"]
+}

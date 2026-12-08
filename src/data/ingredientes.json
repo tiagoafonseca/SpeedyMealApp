@@ -1,0 +1,3970 @@
+{
+  "Chicken": {
+    "nome": "Frango",
+    "categoria": "talho"
+  },
+  "Salmon": {
+    "nome": "Salmão",
+    "categoria": "peixe"
+  },
+  "Beef": {
+    "nome": "Carne de vaca",
+    "categoria": "talho"
+  },
+  "Pork": {
+    "nome": "Carne de porco",
+    "categoria": "talho"
+  },
+  "Avocado": {
+    "nome": "Abacate",
+    "categoria": "frescos"
+  },
+  "Apple Cider Vinegar": {
+    "nome": "Vinagre de sidra",
+    "categoria": "mercearia"
+  },
+  "Asparagus": {
+    "nome": "Espargos",
+    "categoria": "frescos"
+  },
+  "Aubergine": {
+    "nome": "Beringela",
+    "categoria": "frescos"
+  },
+  "Baby Plum Tomatoes": {
+    "nome": "Tomate-chucha pequeno",
+    "categoria": "frescos"
+  },
+  "Bacon": {
+    "nome": "Bacon",
+    "categoria": "talho"
+  },
+  "Baking Powder": {
+    "nome": "Fermento em pó",
+    "categoria": "mercearia"
+  },
+  "Balsamic Vinegar": {
+    "nome": "Vinagre balsâmico",
+    "categoria": "mercearia"
+  },
+  "Basil": {
+    "nome": "Manjericão",
+    "categoria": "frescos"
+  },
+  "Basil Leaves": {
+    "nome": "Folhas de manjericão",
+    "categoria": "frescos"
+  },
+  "Basmati Rice": {
+    "nome": "Arroz basmati",
+    "categoria": "mercearia"
+  },
+  "Bay Leaf": {
+    "nome": "Louro",
+    "categoria": "mercearia"
+  },
+  "Bay Leaves": {
+    "nome": "Folhas de louro",
+    "categoria": "mercearia"
+  },
+  "Beef Brisket": {
+    "nome": "Peito de vaca",
+    "categoria": "talho"
+  },
+  "Beef Fillet": {
+    "nome": "Lombo de vaca",
+    "categoria": "talho"
+  },
+  "Beef Gravy": {
+    "nome": "Molho de carne",
+    "categoria": "mercearia"
+  },
+  "Beef Stock": {
+    "nome": "Caldo de carne",
+    "categoria": "mercearia"
+  },
+  "Bicarbonate Of Soda": {
+    "nome": "Bicarbonato de sódio",
+    "categoria": "mercearia"
+  },
+  "Biryani Masala": {
+    "nome": "Masala para biryani",
+    "categoria": "mercearia"
+  },
+  "Black Pepper": {
+    "nome": "Pimenta preta",
+    "categoria": "mercearia"
+  },
+  "Black Treacle": {
+    "nome": "Melaço escuro",
+    "categoria": "mercearia"
+  },
+  "Borlotti Beans": {
+    "nome": "Feijão borlotti",
+    "categoria": "mercearia"
+  },
+  "Bowtie Pasta": {
+    "nome": "Laços (massa)",
+    "categoria": "mercearia"
+  },
+  "Bramley Apples": {
+    "nome": "Maçãs Bramley",
+    "categoria": "frescos"
+  },
+  "Brandy": {
+    "nome": "Brandy",
+    "categoria": "mercearia"
+  },
+  "Bread": {
+    "nome": "Pão",
+    "categoria": "mercearia"
+  },
+  "Breadcrumbs": {
+    "nome": "Pão ralado",
+    "categoria": "mercearia"
+  },
+  "Broccoli": {
+    "nome": "Brócolos",
+    "categoria": "frescos"
+  },
+  "Brown Lentils": {
+    "nome": "Lentilhas castanhas",
+    "categoria": "mercearia"
+  },
+  "Brown Rice": {
+    "nome": "Arroz integral",
+    "categoria": "mercearia"
+  },
+  "Brown Sugar": {
+    "nome": "Açúcar mascavado",
+    "categoria": "mercearia"
+  },
+  "Butter": {
+    "nome": "Manteiga",
+    "categoria": "laticinios"
+  },
+  "Cacao": {
+    "nome": "Cacau",
+    "categoria": "mercearia"
+  },
+  "Cajun": {
+    "nome": "Tempero cajun",
+    "categoria": "mercearia"
+  },
+  "Canned Tomatoes": {
+    "nome": "Tomate em lata",
+    "categoria": "mercearia"
+  },
+  "Cannellini Beans": {
+    "nome": "Feijão cannellini",
+    "categoria": "mercearia"
+  },
+  "Cardamom": {
+    "nome": "Cardamomo",
+    "categoria": "mercearia"
+  },
+  "Carrots": {
+    "nome": "Cenouras",
+    "categoria": "frescos"
+  },
+  "Cashew Nuts": {
+    "nome": "Cajus",
+    "categoria": "mercearia"
+  },
+  "Cashews": {
+    "nome": "Cajus",
+    "categoria": "mercearia"
+  },
+  "Caster Sugar": {
+    "nome": "Açúcar fino",
+    "categoria": "mercearia"
+  },
+  "Cayenne Pepper": {
+    "nome": "Pimenta caiena",
+    "categoria": "mercearia"
+  },
+  "Celeriac": {
+    "nome": "Aipo-rábano",
+    "categoria": "frescos"
+  },
+  "Celery": {
+    "nome": "Aipo",
+    "categoria": "frescos"
+  },
+  "Celery Salt": {
+    "nome": "Sal de aipo",
+    "categoria": "mercearia"
+  },
+  "Challots": {
+    "nome": "Chalotas",
+    "categoria": "frescos"
+  },
+  "Charlotte Potatoes": {
+    "nome": "Batatas Charlotte",
+    "categoria": "frescos"
+  },
+  "Cheddar Cheese": {
+    "nome": "Queijo cheddar",
+    "categoria": "laticinios"
+  },
+  "Cheese": {
+    "nome": "Queijo",
+    "categoria": "laticinios"
+  },
+  "Cheese Curds": {
+    "nome": "Coalhada de queijo",
+    "categoria": "laticinios"
+  },
+  "Cherry Tomatoes": {
+    "nome": "Tomate cereja",
+    "categoria": "frescos"
+  },
+  "Chestnut Mushroom": {
+    "nome": "Cogumelos castanhos",
+    "categoria": "frescos"
+  },
+  "Chicken Breast": {
+    "nome": "Peito de frango",
+    "categoria": "talho"
+  },
+  "Chicken Breasts": {
+    "nome": "Peitos de frango",
+    "categoria": "talho"
+  },
+  "Chicken Legs": {
+    "nome": "Pernas de frango",
+    "categoria": "talho"
+  },
+  "Chicken Stock": {
+    "nome": "Caldo de galinha",
+    "categoria": "mercearia"
+  },
+  "Chicken Thighs": {
+    "nome": "Coxas de frango",
+    "categoria": "talho"
+  },
+  "Chickpeas": {
+    "nome": "Grão-de-bico",
+    "categoria": "mercearia"
+  },
+  "Chili Powder": {
+    "nome": "Malagueta em pó",
+    "categoria": "mercearia"
+  },
+  "Chilled Butter": {
+    "nome": "Manteiga fria",
+    "categoria": "laticinios"
+  },
+  "Chilli": {
+    "nome": "Malagueta",
+    "categoria": "frescos"
+  },
+  "Chilli Powder": {
+    "nome": "Malagueta em pó",
+    "categoria": "mercearia"
+  },
+  "Chinese Broccoli": {
+    "nome": "Brócolos chineses",
+    "categoria": "frescos"
+  },
+  "Chocolate Chips": {
+    "nome": "Pepitas de chocolate",
+    "categoria": "mercearia"
+  },
+  "Chopped Onion": {
+    "nome": "Cebola picada",
+    "categoria": "frescos"
+  },
+  "Chopped Parsley": {
+    "nome": "Salsa picada",
+    "categoria": "frescos"
+  },
+  "Chopped Tomatoes": {
+    "nome": "Tomate picado",
+    "categoria": "mercearia"
+  },
+  "Chorizo": {
+    "nome": "Chouriço",
+    "categoria": "talho"
+  },
+  "Christmas Pudding": {
+    "nome": "Pudim de Natal",
+    "categoria": "mercearia"
+  },
+  "Cilantro": {
+    "nome": "Coentros",
+    "categoria": "frescos"
+  },
+  "Cinnamon": {
+    "nome": "Canela",
+    "categoria": "mercearia"
+  },
+  "Cinnamon Stick": {
+    "nome": "Pau de canela",
+    "categoria": "mercearia"
+  },
+  "Cloves": {
+    "nome": "Cravinhos",
+    "categoria": "mercearia"
+  },
+  "Coco Sugar": {
+    "nome": "Açúcar de coco",
+    "categoria": "mercearia"
+  },
+  "Cocoa": {
+    "nome": "Cacau",
+    "categoria": "mercearia"
+  },
+  "Coconut Cream": {
+    "nome": "Creme de coco",
+    "categoria": "mercearia"
+  },
+  "Coconut Milk": {
+    "nome": "Leite de coco",
+    "categoria": "mercearia"
+  },
+  "Colby Jack Cheese": {
+    "nome": "Queijo Colby Jack",
+    "categoria": "laticinios"
+  },
+  "Cold Water": {
+    "nome": "Água fria",
+    "categoria": "outros"
+  },
+  "Condensed Milk": {
+    "nome": "Leite condensado",
+    "categoria": "mercearia"
+  },
+  "Coriander": {
+    "nome": "Coentros",
+    "categoria": "frescos"
+  },
+  "Coriander Leaves": {
+    "nome": "Folhas de coentros",
+    "categoria": "frescos"
+  },
+  "Coriander Seeds": {
+    "nome": "Sementes de coentros",
+    "categoria": "mercearia"
+  },
+  "Corn Tortillas": {
+    "nome": "Tortilhas de milho",
+    "categoria": "mercearia"
+  },
+  "Cornstarch": {
+    "nome": "Amido de milho",
+    "categoria": "mercearia"
+  },
+  "Cream": {
+    "nome": "Natas",
+    "categoria": "laticinios"
+  },
+  "Creme Fraiche": {
+    "nome": "Crème fraîche",
+    "categoria": "laticinios"
+  },
+  "Cubed Feta Cheese": {
+    "nome": "Queijo feta em cubos",
+    "categoria": "laticinios"
+  },
+  "Cucumber": {
+    "nome": "Pepino",
+    "categoria": "frescos"
+  },
+  "Cumin": {
+    "nome": "Cominhos",
+    "categoria": "mercearia"
+  },
+  "Cumin Seeds": {
+    "nome": "Sementes de cominhos",
+    "categoria": "mercearia"
+  },
+  "Curry Powder": {
+    "nome": "Caril em pó",
+    "categoria": "mercearia"
+  },
+  "Dark Brown Sugar": {
+    "nome": "Açúcar mascavado escuro",
+    "categoria": "mercearia"
+  },
+  "Dark Soft Brown Sugar": {
+    "nome": "Açúcar mascavado escuro",
+    "categoria": "mercearia"
+  },
+  "Dark Soy Sauce": {
+    "nome": "Molho de soja escuro",
+    "categoria": "mercearia"
+  },
+  "Demerara Sugar": {
+    "nome": "Açúcar demerara",
+    "categoria": "mercearia"
+  },
+  "Diced Tomatoes": {
+    "nome": "Tomate em cubos",
+    "categoria": "mercearia"
+  },
+  "Digestive Biscuits": {
+    "nome": "Bolachas digestivas",
+    "categoria": "mercearia"
+  },
+  "Dill": {
+    "nome": "Endro",
+    "categoria": "frescos"
+  },
+  "Doner Meat": {
+    "nome": "Carne de kebab",
+    "categoria": "talho"
+  },
+  "Double Cream": {
+    "nome": "Natas gordas",
+    "categoria": "laticinios"
+  },
+  "Dried Oregano": {
+    "nome": "Orégãos secos",
+    "categoria": "mercearia"
+  },
+  "Dry White Wine": {
+    "nome": "Vinho branco seco",
+    "categoria": "mercearia"
+  },
+  "Egg Plants": {
+    "nome": "Beringelas",
+    "categoria": "frescos"
+  },
+  "Egg Rolls": {
+    "nome": "Crepes chineses",
+    "categoria": "mercearia"
+  },
+  "Egg White": {
+    "nome": "Clara de ovo",
+    "categoria": "laticinios"
+  },
+  "Egg Yolks": {
+    "nome": "Gemas de ovo",
+    "categoria": "laticinios"
+  },
+  "Eggs": {
+    "nome": "Ovos",
+    "categoria": "laticinios"
+  },
+  "Enchilada Sauce": {
+    "nome": "Molho de enchilada",
+    "categoria": "mercearia"
+  },
+  "English Mustard": {
+    "nome": "Mostarda inglesa",
+    "categoria": "mercearia"
+  },
+  "Extra Virgin Olive Oil": {
+    "nome": "Azeite virgem extra",
+    "categoria": "mercearia"
+  },
+  "Fajita Seasoning": {
+    "nome": "Tempero para fajitas",
+    "categoria": "mercearia"
+  },
+  "Farfalle": {
+    "nome": "Farfalle",
+    "categoria": "mercearia"
+  },
+  "Fennel Bulb": {
+    "nome": "Bolbo de funcho",
+    "categoria": "frescos"
+  },
+  "Fennel Seeds": {
+    "nome": "Sementes de funcho",
+    "categoria": "mercearia"
+  },
+  "Fenugreek": {
+    "nome": "Feno-grego",
+    "categoria": "mercearia"
+  },
+  "Feta": {
+    "nome": "Queijo feta",
+    "categoria": "laticinios"
+  },
+  "Fish Sauce": {
+    "nome": "Molho de peixe",
+    "categoria": "mercearia"
+  },
+  "Flaked Almonds": {
+    "nome": "Amêndoa laminada",
+    "categoria": "mercearia"
+  },
+  "Flax Eggs": {
+    "nome": "Ovos de linhaça",
+    "categoria": "mercearia"
+  },
+  "Flour": {
+    "nome": "Farinha",
+    "categoria": "mercearia"
+  },
+  "Flour Tortilla": {
+    "nome": "Tortilha de trigo",
+    "categoria": "mercearia"
+  },
+  "Floury Potatoes": {
+    "nome": "Batatas farinhentas",
+    "categoria": "frescos"
+  },
+  "Free-range Egg, Beaten": {
+    "nome": "Ovo do campo batido",
+    "categoria": "laticinios"
+  },
+  "Free-range Eggs, Beaten": {
+    "nome": "Ovos do campo batidos",
+    "categoria": "laticinios"
+  },
+  "French Lentils": {
+    "nome": "Lentilhas verdes",
+    "categoria": "mercearia"
+  },
+  "Fresh Basil": {
+    "nome": "Manjericão fresco",
+    "categoria": "frescos"
+  },
+  "Fresh Thyme": {
+    "nome": "Tomilho fresco",
+    "categoria": "frescos"
+  },
+  "Freshly Chopped Parsley": {
+    "nome": "Salsa fresca picada",
+    "categoria": "frescos"
+  },
+  "Fries": {
+    "nome": "Batatas fritas",
+    "categoria": "outros"
+  },
+  "Full Fat Yogurt": {
+    "nome": "Iogurte gordo",
+    "categoria": "laticinios"
+  },
+  "Garam Masala": {
+    "nome": "Garam masala",
+    "categoria": "mercearia"
+  },
+  "Garlic": {
+    "nome": "Alho",
+    "categoria": "frescos"
+  },
+  "Garlic Clove": {
+    "nome": "Dente de alho",
+    "categoria": "frescos"
+  },
+  "Garlic Powder": {
+    "nome": "Alho em pó",
+    "categoria": "mercearia"
+  },
+  "Garlic Sauce": {
+    "nome": "Molho de alho",
+    "categoria": "mercearia"
+  },
+  "Ghee": {
+    "nome": "Ghee",
+    "categoria": "laticinios"
+  },
+  "Ginger": {
+    "nome": "Gengibre",
+    "categoria": "frescos"
+  },
+  "Ginger Cordial": {
+    "nome": "Xarope de gengibre",
+    "categoria": "mercearia"
+  },
+  "Ginger Garlic Paste": {
+    "nome": "Pasta de gengibre e alho",
+    "categoria": "mercearia"
+  },
+  "Ginger Paste": {
+    "nome": "Pasta de gengibre",
+    "categoria": "mercearia"
+  },
+  "Golden Syrup": {
+    "nome": "Xarope dourado",
+    "categoria": "mercearia"
+  },
+  "Gouda Cheese": {
+    "nome": "Queijo gouda",
+    "categoria": "laticinios"
+  },
+  "Granulated Sugar": {
+    "nome": "Açúcar granulado",
+    "categoria": "mercearia"
+  },
+  "Grape Tomatoes": {
+    "nome": "Tomate uva",
+    "categoria": "frescos"
+  },
+  "Greek Yogurt": {
+    "nome": "Iogurte grego",
+    "categoria": "laticinios"
+  },
+  "Green Beans": {
+    "nome": "Feijão-verde",
+    "categoria": "frescos"
+  },
+  "Green Chilli": {
+    "nome": "Malagueta verde",
+    "categoria": "frescos"
+  },
+  "Green Olives": {
+    "nome": "Azeitonas verdes",
+    "categoria": "mercearia"
+  },
+  "Green Red Lentils": {
+    "nome": "Lentilhas",
+    "categoria": "mercearia"
+  },
+  "Green Salsa": {
+    "nome": "Molho verde mexicano",
+    "categoria": "mercearia"
+  },
+  "Ground Almonds": {
+    "nome": "Amêndoa moída",
+    "categoria": "mercearia"
+  },
+  "Ground Cumin": {
+    "nome": "Cominhos moídos",
+    "categoria": "mercearia"
+  },
+  "Ground Ginger": {
+    "nome": "Gengibre em pó",
+    "categoria": "mercearia"
+  },
+  "Gruyère": {
+    "nome": "Queijo gruyère",
+    "categoria": "laticinios"
+  },
+  "Hard Taco Shells": {
+    "nome": "Tacos crocantes",
+    "categoria": "mercearia"
+  },
+  "Harissa Spice": {
+    "nome": "Harissa",
+    "categoria": "mercearia"
+  },
+  "Heavy Cream": {
+    "nome": "Natas gordas",
+    "categoria": "laticinios"
+  },
+  "Honey": {
+    "nome": "Mel",
+    "categoria": "mercearia"
+  },
+  "Horseradish": {
+    "nome": "Rábano picante",
+    "categoria": "mercearia"
+  },
+  "Hot Beef Stock": {
+    "nome": "Caldo de carne quente",
+    "categoria": "mercearia"
+  },
+  "Hotsauce": {
+    "nome": "Molho picante",
+    "categoria": "mercearia"
+  },
+  "Ice Cream": {
+    "nome": "Gelado",
+    "categoria": "outros"
+  },
+  "Italian Fennel Sausages": {
+    "nome": "Salsichas italianas com funcho",
+    "categoria": "talho"
+  },
+  "Italian Seasoning": {
+    "nome": "Ervas italianas",
+    "categoria": "mercearia"
+  },
+  "Jalapeno": {
+    "nome": "Jalapeño",
+    "categoria": "frescos"
+  },
+  "Jasmine Rice": {
+    "nome": "Arroz jasmim",
+    "categoria": "mercearia"
+  },
+  "Jerusalem Artichokes": {
+    "nome": "Tupinambos",
+    "categoria": "frescos"
+  },
+  "Kale": {
+    "nome": "Couve kale",
+    "categoria": "frescos"
+  },
+  "Khus Khus": {
+    "nome": "Sementes de papoila (khus khus)",
+    "categoria": "mercearia"
+  },
+  "King Prawns": {
+    "nome": "Gambas grandes",
+    "categoria": "peixe"
+  },
+  "Kosher Salt": {
+    "nome": "Sal grosso",
+    "categoria": "mercearia"
+  },
+  "Lamb": {
+    "nome": "Borrego",
+    "categoria": "talho"
+  },
+  "Lamb Loin Chops": {
+    "nome": "Costeletas de borrego",
+    "categoria": "talho"
+  },
+  "Lamb Mince": {
+    "nome": "Carne picada de borrego",
+    "categoria": "talho"
+  },
+  "Lasagne Sheets": {
+    "nome": "Folhas de lasanha",
+    "categoria": "mercearia"
+  },
+  "Lean Minced Beef": {
+    "nome": "Carne de vaca picada magra",
+    "categoria": "talho"
+  },
+  "Leek": {
+    "nome": "Alho-francês",
+    "categoria": "frescos"
+  },
+  "Lemon": {
+    "nome": "Limão",
+    "categoria": "frescos"
+  },
+  "Lemon Juice": {
+    "nome": "Sumo de limão",
+    "categoria": "frescos"
+  },
+  "Lemon Zest": {
+    "nome": "Raspa de limão",
+    "categoria": "frescos"
+  },
+  "Lemons": {
+    "nome": "Limões",
+    "categoria": "frescos"
+  },
+  "Lettuce": {
+    "nome": "Alface",
+    "categoria": "frescos"
+  },
+  "Lime": {
+    "nome": "Lima",
+    "categoria": "frescos"
+  },
+  "Little Gem Lettuce": {
+    "nome": "Alface Little Gem",
+    "categoria": "frescos"
+  },
+  "Macaroni": {
+    "nome": "Macarrão",
+    "categoria": "mercearia"
+  },
+  "Mackerel": {
+    "nome": "Cavala",
+    "categoria": "peixe"
+  },
+  "Madras Paste": {
+    "nome": "Pasta de caril Madras",
+    "categoria": "mercearia"
+  },
+  "Marjoram": {
+    "nome": "Manjerona",
+    "categoria": "frescos"
+  },
+  "Massaman Curry Paste": {
+    "nome": "Pasta de caril massaman",
+    "categoria": "mercearia"
+  },
+  "Medjool Dates": {
+    "nome": "Tâmaras Medjool",
+    "categoria": "mercearia"
+  },
+  "Meringue Nests": {
+    "nome": "Ninhos de merengue",
+    "categoria": "mercearia"
+  },
+  "Milk": {
+    "nome": "Leite",
+    "categoria": "laticinios"
+  },
+  "Minced Garlic": {
+    "nome": "Alho picado",
+    "categoria": "frescos"
+  },
+  "Miniature Marshmallows": {
+    "nome": "Mini marshmallows",
+    "categoria": "mercearia"
+  },
+  "Mint": {
+    "nome": "Hortelã",
+    "categoria": "frescos"
+  },
+  "Monterey Jack Cheese": {
+    "nome": "Queijo Monterey Jack",
+    "categoria": "laticinios"
+  },
+  "Mozzarella Balls": {
+    "nome": "Bolas de mozzarella",
+    "categoria": "laticinios"
+  },
+  "Muscovado Sugar": {
+    "nome": "Açúcar muscovado",
+    "categoria": "mercearia"
+  },
+  "Mushrooms": {
+    "nome": "Cogumelos",
+    "categoria": "frescos"
+  },
+  "Mustard": {
+    "nome": "Mostarda",
+    "categoria": "mercearia"
+  },
+  "Mustard Powder": {
+    "nome": "Mostarda em pó",
+    "categoria": "mercearia"
+  },
+  "Mustard Seeds": {
+    "nome": "Sementes de mostarda",
+    "categoria": "mercearia"
+  },
+  "Nutmeg": {
+    "nome": "Noz-moscada",
+    "categoria": "mercearia"
+  },
+  "Oil": {
+    "nome": "Óleo",
+    "categoria": "mercearia"
+  },
+  "Olive Oil": {
+    "nome": "Azeite",
+    "categoria": "mercearia"
+  },
+  "Onion Salt": {
+    "nome": "Sal de cebola",
+    "categoria": "mercearia"
+  },
+  "Onions": {
+    "nome": "Cebolas",
+    "categoria": "frescos"
+  },
+  "Orange": {
+    "nome": "Laranja",
+    "categoria": "frescos"
+  },
+  "Orange Zest": {
+    "nome": "Raspa de laranja",
+    "categoria": "frescos"
+  },
+  "Oregano": {
+    "nome": "Orégãos",
+    "categoria": "mercearia"
+  },
+  "Oyster Sauce": {
+    "nome": "Molho de ostra",
+    "categoria": "mercearia"
+  },
+  "Paprika": {
+    "nome": "Colorau",
+    "categoria": "mercearia"
+  },
+  "Parma Ham": {
+    "nome": "Presunto de Parma",
+    "categoria": "talho"
+  },
+  "Parmesan": {
+    "nome": "Parmesão",
+    "categoria": "laticinios"
+  },
+  "Parmesan Cheese": {
+    "nome": "Queijo parmesão",
+    "categoria": "laticinios"
+  },
+  "Parmigiano-reggiano": {
+    "nome": "Parmigiano-reggiano",
+    "categoria": "laticinios"
+  },
+  "Parsley": {
+    "nome": "Salsa",
+    "categoria": "frescos"
+  },
+  "Peanut Butter": {
+    "nome": "Manteiga de amendoim",
+    "categoria": "mercearia"
+  },
+  "Peanut Oil": {
+    "nome": "Óleo de amendoim",
+    "categoria": "mercearia"
+  },
+  "Peanuts": {
+    "nome": "Amendoins",
+    "categoria": "mercearia"
+  },
+  "Peas": {
+    "nome": "Ervilhas",
+    "categoria": "frescos"
+  },
+  "Pecorino": {
+    "nome": "Queijo pecorino",
+    "categoria": "laticinios"
+  },
+  "Penne Rigate": {
+    "nome": "Penne rigate",
+    "categoria": "mercearia"
+  },
+  "Pepper": {
+    "nome": "Pimenta",
+    "categoria": "mercearia"
+  },
+  "Pine Nuts": {
+    "nome": "Pinhões",
+    "categoria": "mercearia"
+  },
+  "Pitted Black Olives": {
+    "nome": "Azeitonas pretas sem caroço",
+    "categoria": "mercearia"
+  },
+  "Plain Chocolate": {
+    "nome": "Chocolate negro",
+    "categoria": "mercearia"
+  },
+  "Plain Flour": {
+    "nome": "Farinha sem fermento",
+    "categoria": "mercearia"
+  },
+  "Plum Tomatoes": {
+    "nome": "Tomate-chucha",
+    "categoria": "frescos"
+  },
+  "Potato Starch": {
+    "nome": "Fécula de batata",
+    "categoria": "mercearia"
+  },
+  "Potatoes": {
+    "nome": "Batatas",
+    "categoria": "frescos"
+  },
+  "Prawns": {
+    "nome": "Camarão",
+    "categoria": "peixe"
+  },
+  "Puff Pastry": {
+    "nome": "Massa folhada",
+    "categoria": "mercearia"
+  },
+  "Raspberry Jam": {
+    "nome": "Doce de framboesa",
+    "categoria": "mercearia"
+  },
+  "Raw King Prawns": {
+    "nome": "Gambas cruas",
+    "categoria": "peixe"
+  },
+  "Red Chilli Flakes": {
+    "nome": "Malagueta em flocos",
+    "categoria": "mercearia"
+  },
+  "Red Chilli": {
+    "nome": "Malagueta vermelha",
+    "categoria": "frescos"
+  },
+  "Red Chilli Powder": {
+    "nome": "Malagueta vermelha em pó",
+    "categoria": "mercearia"
+  },
+  "Red Onions": {
+    "nome": "Cebolas roxas",
+    "categoria": "frescos"
+  },
+  "Red Pepper": {
+    "nome": "Pimento vermelho",
+    "categoria": "frescos"
+  },
+  "Red Pepper Flakes": {
+    "nome": "Flocos de pimento vermelho",
+    "categoria": "mercearia"
+  },
+  "Red Wine": {
+    "nome": "Vinho tinto",
+    "categoria": "mercearia"
+  },
+  "Refried Beans": {
+    "nome": "Feijão refrito",
+    "categoria": "mercearia"
+  },
+  "Rice": {
+    "nome": "Arroz",
+    "categoria": "mercearia"
+  },
+  "Rice Noodles": {
+    "nome": "Noodles de arroz",
+    "categoria": "mercearia"
+  },
+  "Rice Stick Noodles": {
+    "nome": "Noodles de arroz finos",
+    "categoria": "mercearia"
+  },
+  "Rice Vermicelli": {
+    "nome": "Aletria de arroz",
+    "categoria": "mercearia"
+  },
+  "Rigatoni": {
+    "nome": "Rigatoni",
+    "categoria": "mercearia"
+  },
+  "Rocket": {
+    "nome": "Rúcula",
+    "categoria": "frescos"
+  },
+  "Rolled Oats": {
+    "nome": "Flocos de aveia",
+    "categoria": "mercearia"
+  },
+  "Saffron": {
+    "nome": "Açafrão",
+    "categoria": "mercearia"
+  },
+  "Sage": {
+    "nome": "Salva",
+    "categoria": "frescos"
+  },
+  "Sake": {
+    "nome": "Saqué",
+    "categoria": "mercearia"
+  },
+  "Salsa": {
+    "nome": "Molho salsa",
+    "categoria": "mercearia"
+  },
+  "Salt": {
+    "nome": "Sal",
+    "categoria": "mercearia"
+  },
+  "Salted Butter": {
+    "nome": "Manteiga com sal",
+    "categoria": "laticinios"
+  },
+  "Sausages": {
+    "nome": "Salsichas",
+    "categoria": "talho"
+  },
+  "Sea Salt": {
+    "nome": "Sal marinho",
+    "categoria": "mercearia"
+  },
+  "Self-raising Flour": {
+    "nome": "Farinha com fermento",
+    "categoria": "mercearia"
+  },
+  "Semi-skimmed Milk": {
+    "nome": "Leite meio-gordo",
+    "categoria": "laticinios"
+  },
+  "Sesame Seed": {
+    "nome": "Sementes de sésamo",
+    "categoria": "mercearia"
+  },
+  "Shallots": {
+    "nome": "Chalotas",
+    "categoria": "frescos"
+  },
+  "Shredded Mexican Cheese": {
+    "nome": "Queijo mexicano ralado",
+    "categoria": "laticinios"
+  },
+  "Shredded Monterey Jack Cheese": {
+    "nome": "Queijo Monterey Jack ralado",
+    "categoria": "laticinios"
+  },
+  "Small Potatoes": {
+    "nome": "Batatas pequenas",
+    "categoria": "frescos"
+  },
+  "Smoked Paprika": {
+    "nome": "Colorau fumado",
+    "categoria": "mercearia"
+  },
+  "Smoky Paprika": {
+    "nome": "Colorau fumado",
+    "categoria": "mercearia"
+  },
+  "Sour Cream": {
+    "nome": "Natas azedas",
+    "categoria": "laticinios"
+  },
+  "Soy Sauce": {
+    "nome": "Molho de soja",
+    "categoria": "mercearia"
+  },
+  "Soya Milk": {
+    "nome": "Bebida de soja",
+    "categoria": "laticinios"
+  },
+  "Spaghetti": {
+    "nome": "Esparguete",
+    "categoria": "mercearia"
+  },
+  "Spinach": {
+    "nome": "Espinafres",
+    "categoria": "frescos"
+  },
+  "Spring Onions": {
+    "nome": "Cebola nova",
+    "categoria": "frescos"
+  },
+  "Squash": {
+    "nome": "Abóbora",
+    "categoria": "frescos"
+  },
+  "Stir-fry Vegetables": {
+    "nome": "Legumes para saltear",
+    "categoria": "frescos"
+  },
+  "Strawberries": {
+    "nome": "Morangos",
+    "categoria": "frescos"
+  },
+  "Sugar": {
+    "nome": "Açúcar",
+    "categoria": "mercearia"
+  },
+  "Sultanas": {
+    "nome": "Sultanas",
+    "categoria": "mercearia"
+  },
+  "Sunflower Oil": {
+    "nome": "Óleo de girassol",
+    "categoria": "mercearia"
+  },
+  "Tamarind Ball": {
+    "nome": "Tamarindo em bloco",
+    "categoria": "mercearia"
+  },
+  "Tamarind Paste": {
+    "nome": "Pasta de tamarindo",
+    "categoria": "mercearia"
+  },
+  "Thai Fish Sauce": {
+    "nome": "Molho de peixe tailandês",
+    "categoria": "mercearia"
+  },
+  "Thai Green Curry Paste": {
+    "nome": "Pasta de caril verde tailandês",
+    "categoria": "mercearia"
+  },
+  "Thai Red Curry Paste": {
+    "nome": "Pasta de caril vermelho tailandês",
+    "categoria": "mercearia"
+  },
+  "Thyme": {
+    "nome": "Tomilho",
+    "categoria": "frescos"
+  },
+  "Tomato Ketchup": {
+    "nome": "Ketchup",
+    "categoria": "mercearia"
+  },
+  "Tomato Puree": {
+    "nome": "Concentrado de tomate",
+    "categoria": "mercearia"
+  },
+  "Tomatoes": {
+    "nome": "Tomates",
+    "categoria": "frescos"
+  },
+  "Toor Dal": {
+    "nome": "Lentilhas toor dal",
+    "categoria": "mercearia"
+  },
+  "Tuna": {
+    "nome": "Atum",
+    "categoria": "peixe"
+  },
+  "Turmeric": {
+    "nome": "Açafrão-da-índia",
+    "categoria": "mercearia"
+  },
+  "Turmeric Powder": {
+    "nome": "Açafrão-da-índia em pó",
+    "categoria": "mercearia"
+  },
+  "Turnips": {
+    "nome": "Nabos",
+    "categoria": "frescos"
+  },
+  "Vanilla": {
+    "nome": "Baunilha",
+    "categoria": "mercearia"
+  },
+  "Vanilla Extract": {
+    "nome": "Extrato de baunilha",
+    "categoria": "mercearia"
+  },
+  "Veal": {
+    "nome": "Vitela",
+    "categoria": "talho"
+  },
+  "Vegan Butter": {
+    "nome": "Manteiga vegetal",
+    "categoria": "laticinios"
+  },
+  "Vegetable Oil": {
+    "nome": "Óleo vegetal",
+    "categoria": "mercearia"
+  },
+  "Vegetable Stock": {
+    "nome": "Caldo de legumes",
+    "categoria": "mercearia"
+  },
+  "Vegetable Stock Cube": {
+    "nome": "Cubo de caldo de legumes",
+    "categoria": "mercearia"
+  },
+  "Vinaigrette Dressing": {
+    "nome": "Vinagrete",
+    "categoria": "mercearia"
+  },
+  "Vine Leaves": {
+    "nome": "Folhas de videira",
+    "categoria": "mercearia"
+  },
+  "Vinegar": {
+    "nome": "Vinagre",
+    "categoria": "mercearia"
+  },
+  "Water": {
+    "nome": "Água",
+    "categoria": "outros"
+  },
+  "White Chocolate Chips": {
+    "nome": "Pepitas de chocolate branco",
+    "categoria": "mercearia"
+  },
+  "White Fish": {
+    "nome": "Peixe branco",
+    "categoria": "peixe"
+  },
+  "White Fish Fillets": {
+    "nome": "Filetes de peixe branco",
+    "categoria": "peixe"
+  },
+  "White Vinegar": {
+    "nome": "Vinagre branco",
+    "categoria": "mercearia"
+  },
+  "White Wine": {
+    "nome": "Vinho branco",
+    "categoria": "mercearia"
+  },
+  "Whole Milk": {
+    "nome": "Leite gordo",
+    "categoria": "laticinios"
+  },
+  "Whole Wheat": {
+    "nome": "Trigo integral",
+    "categoria": "mercearia"
+  },
+  "Wholegrain Bread": {
+    "nome": "Pão integral",
+    "categoria": "mercearia"
+  },
+  "Worcestershire Sauce": {
+    "nome": "Molho inglês",
+    "categoria": "mercearia"
+  },
+  "Yogurt": {
+    "nome": "Iogurte",
+    "categoria": "laticinios"
+  },
+  "Zucchini": {
+    "nome": "Curgete",
+    "categoria": "frescos"
+  },
+  "Pretzels": {
+    "nome": "Pretzels",
+    "categoria": "mercearia"
+  },
+  "Cream Cheese": {
+    "nome": "Queijo creme",
+    "categoria": "laticinios"
+  },
+  "Icing Sugar": {
+    "nome": "Açúcar em pó",
+    "categoria": "mercearia"
+  },
+  "Toffee Popcorn": {
+    "nome": "Pipocas de caramelo",
+    "categoria": "mercearia"
+  },
+  "Caramel": {
+    "nome": "Caramelo",
+    "categoria": "mercearia"
+  },
+  "Caramel Sauce": {
+    "nome": "Molho de caramelo",
+    "categoria": "mercearia"
+  },
+  "Tagliatelle": {
+    "nome": "Tagliatelle",
+    "categoria": "mercearia"
+  },
+  "Fettuccine": {
+    "nome": "Fettuccine",
+    "categoria": "mercearia"
+  },
+  "Clotted Cream": {
+    "nome": "Natas espessas",
+    "categoria": "laticinios"
+  },
+  "Corn Flour": {
+    "nome": "Amido de milho",
+    "categoria": "mercearia"
+  },
+  "Mussels": {
+    "nome": "Mexilhões",
+    "categoria": "peixe"
+  },
+  "Fideo": {
+    "nome": "Aletria (fideo)",
+    "categoria": "mercearia"
+  },
+  "Monkfish": {
+    "nome": "Tamboril",
+    "categoria": "peixe"
+  },
+  "Vermicelli Pasta": {
+    "nome": "Aletria",
+    "categoria": "mercearia"
+  },
+  "Baby Squid": {
+    "nome": "Lulinhas",
+    "categoria": "peixe"
+  },
+  "Squid": {
+    "nome": "Lulas",
+    "categoria": "peixe"
+  },
+  "Fish Stock": {
+    "nome": "Caldo de peixe",
+    "categoria": "mercearia"
+  },
+  "Pilchards": {
+    "nome": "Sardinhas em lata",
+    "categoria": "peixe"
+  },
+  "Black Olives": {
+    "nome": "Azeitonas pretas",
+    "categoria": "mercearia"
+  },
+  "Onion": {
+    "nome": "Cebola",
+    "categoria": "frescos"
+  },
+  "Tomato": {
+    "nome": "Tomate",
+    "categoria": "frescos"
+  },
+  "Duck": {
+    "nome": "Pato",
+    "categoria": "talho"
+  },
+  "Duck Legs": {
+    "nome": "Pernas de pato",
+    "categoria": "talho"
+  },
+  "Chicken Stock Cube": {
+    "nome": "Cubo de caldo de galinha",
+    "categoria": "mercearia"
+  },
+  "Pappardelle Pasta": {
+    "nome": "Pappardelle",
+    "categoria": "mercearia"
+  },
+  "Paccheri Pasta": {
+    "nome": "Paccheri",
+    "categoria": "mercearia"
+  },
+  "Linguine Pasta": {
+    "nome": "Linguine",
+    "categoria": "mercearia"
+  },
+  "Sugar Snap Peas": {
+    "nome": "Ervilhas tortas",
+    "categoria": "frescos"
+  },
+  "Crusty Bread": {
+    "nome": "Pão estaladiço",
+    "categoria": "mercearia"
+  },
+  "Fromage Frais": {
+    "nome": "Queijo fresco batido",
+    "categoria": "laticinios"
+  },
+  "Clams": {
+    "nome": "Amêijoas",
+    "categoria": "peixe"
+  },
+  "Passata": {
+    "nome": "Passata de tomate",
+    "categoria": "mercearia"
+  },
+  "Rapeseed Oil": {
+    "nome": "Óleo de colza",
+    "categoria": "mercearia"
+  },
+  "Stilton Cheese": {
+    "nome": "Queijo Stilton",
+    "categoria": "laticinios"
+  },
+  "Lamb Leg": {
+    "nome": "Perna de borrego",
+    "categoria": "talho"
+  },
+  "Lamb Shoulder": {
+    "nome": "Pá de borrego",
+    "categoria": "talho"
+  },
+  "Apricot": {
+    "nome": "Alperce",
+    "categoria": "frescos"
+  },
+  "Butternut Squash": {
+    "nome": "Abóbora-manteiga",
+    "categoria": "frescos"
+  },
+  "Couscous": {
+    "nome": "Cuscuz",
+    "categoria": "mercearia"
+  },
+  "Minced Beef": {
+    "nome": "Carne de vaca picada",
+    "categoria": "talho"
+  },
+  "Turkey Mince": {
+    "nome": "Carne de peru picada",
+    "categoria": "talho"
+  },
+  "Barbeque Sauce": {
+    "nome": "Molho barbecue",
+    "categoria": "mercearia"
+  },
+  "Sweetcorn": {
+    "nome": "Milho doce",
+    "categoria": "mercearia"
+  },
+  "Goose Fat": {
+    "nome": "Gordura de ganso",
+    "categoria": "mercearia"
+  },
+  "Duck Fat": {
+    "nome": "Gordura de pato",
+    "categoria": "mercearia"
+  },
+  "Fennel": {
+    "nome": "Funcho",
+    "categoria": "frescos"
+  },
+  "Red Wine Vinegar": {
+    "nome": "Vinagre de vinho tinto",
+    "categoria": "mercearia"
+  },
+  "Haricot Beans": {
+    "nome": "Feijão branco",
+    "categoria": "mercearia"
+  },
+  "Rosemary": {
+    "nome": "Alecrim",
+    "categoria": "frescos"
+  },
+  "Butter Beans": {
+    "nome": "Feijão-manteiga",
+    "categoria": "mercearia"
+  },
+  "Pinto Beans": {
+    "nome": "Feijão pinto",
+    "categoria": "mercearia"
+  },
+  "Tomato Sauce": {
+    "nome": "Molho de tomate",
+    "categoria": "mercearia"
+  },
+  "Mascarpone": {
+    "nome": "Mascarpone",
+    "categoria": "laticinios"
+  },
+  "Mozzarella": {
+    "nome": "Mozzarella",
+    "categoria": "laticinios"
+  },
+  "Ricotta": {
+    "nome": "Ricota",
+    "categoria": "laticinios"
+  },
+  "Dried Apricots": {
+    "nome": "Alperces secos",
+    "categoria": "mercearia"
+  },
+  "Capers": {
+    "nome": "Alcaparras",
+    "categoria": "mercearia"
+  },
+  "Banana": {
+    "nome": "Banana",
+    "categoria": "frescos"
+  },
+  "Raspberries": {
+    "nome": "Framboesas",
+    "categoria": "frescos"
+  },
+  "Blueberries": {
+    "nome": "Mirtilos",
+    "categoria": "frescos"
+  },
+  "Walnuts": {
+    "nome": "Nozes",
+    "categoria": "mercearia"
+  },
+  "Pecan Nuts": {
+    "nome": "Nozes-pecã",
+    "categoria": "mercearia"
+  },
+  "Maple Syrup": {
+    "nome": "Xarope de ácer",
+    "categoria": "mercearia"
+  },
+  "Light Brown Soft Sugar": {
+    "nome": "Açúcar mascavado claro",
+    "categoria": "mercearia"
+  },
+  "Dark Brown Soft Sugar": {
+    "nome": "Açúcar mascavado escuro",
+    "categoria": "mercearia"
+  },
+  "Dark Chocolate Chips": {
+    "nome": "Pepitas de chocolate negro",
+    "categoria": "mercearia"
+  },
+  "Milk Chocolate": {
+    "nome": "Chocolate de leite",
+    "categoria": "mercearia"
+  },
+  "Dark Chocolate": {
+    "nome": "Chocolate negro",
+    "categoria": "mercearia"
+  },
+  "Pumpkin": {
+    "nome": "Abóbora",
+    "categoria": "frescos"
+  },
+  "Shortcrust Pastry": {
+    "nome": "Massa quebrada",
+    "categoria": "mercearia"
+  },
+  "Peanut Cookies": {
+    "nome": "Bolachas de amendoim",
+    "categoria": "mercearia"
+  },
+  "Gelatine Leafs": {
+    "nome": "Folhas de gelatina",
+    "categoria": "mercearia"
+  },
+  "Peanut Brittle": {
+    "nome": "Crocante de amendoim",
+    "categoria": "mercearia"
+  },
+  "Peaches": {
+    "nome": "Pêssegos",
+    "categoria": "frescos"
+  },
+  "Yellow Pepper": {
+    "nome": "Pimento amarelo",
+    "categoria": "frescos"
+  },
+  "Green Pepper": {
+    "nome": "Pimento verde",
+    "categoria": "frescos"
+  },
+  "Courgettes": {
+    "nome": "Curgetes",
+    "categoria": "frescos"
+  },
+  "Tinned Tomatos": {
+    "nome": "Tomate em lata",
+    "categoria": "mercearia"
+  },
+  "Chestnuts": {
+    "nome": "Castanhas",
+    "categoria": "frescos"
+  },
+  "Wild Mushrooms": {
+    "nome": "Cogumelos silvestres",
+    "categoria": "frescos"
+  },
+  "Truffle Oil": {
+    "nome": "Óleo de trufa",
+    "categoria": "mercearia"
+  },
+  "Paneer": {
+    "nome": "Queijo paneer",
+    "categoria": "laticinios"
+  },
+  "Naan Bread": {
+    "nome": "Pão naan",
+    "categoria": "mercearia"
+  },
+  "Lentils": {
+    "nome": "Lentilhas",
+    "categoria": "mercearia"
+  },
+  "Roasted Vegetables": {
+    "nome": "Legumes assados",
+    "categoria": "frescos"
+  },
+  "Kidney Beans": {
+    "nome": "Feijão encarnado",
+    "categoria": "mercearia"
+  },
+  "Mixed Grain": {
+    "nome": "Mistura de cereais",
+    "categoria": "mercearia"
+  },
+  "Tahini": {
+    "nome": "Tahini",
+    "categoria": "mercearia"
+  },
+  "Tortillas": {
+    "nome": "Tortilhas",
+    "categoria": "mercearia"
+  },
+  "Udon Noodles": {
+    "nome": "Noodles udon",
+    "categoria": "mercearia"
+  },
+  "Cabbage": {
+    "nome": "Couve",
+    "categoria": "frescos"
+  },
+  "Shiitake Mushrooms": {
+    "nome": "Cogumelos shiitake",
+    "categoria": "frescos"
+  },
+  "Mirin": {
+    "nome": "Mirin",
+    "categoria": "mercearia"
+  },
+  "Sesame Seed Oil": {
+    "nome": "Óleo de sésamo",
+    "categoria": "mercearia"
+  },
+  "Baguette": {
+    "nome": "Baguete",
+    "categoria": "mercearia"
+  },
+  "Vine Tomatoes": {
+    "nome": "Tomate em cacho",
+    "categoria": "frescos"
+  },
+  "Suet": {
+    "nome": "Sebo",
+    "categoria": "talho"
+  },
+  "Swede": {
+    "nome": "Rutabaga",
+    "categoria": "frescos"
+  },
+  "Ham": {
+    "nome": "Fiambre",
+    "categoria": "talho"
+  },
+  "Oysters": {
+    "nome": "Ostras",
+    "categoria": "peixe"
+  },
+  "Stout": {
+    "nome": "Cerveja preta",
+    "categoria": "mercearia"
+  },
+  "Lard": {
+    "nome": "Banha",
+    "categoria": "talho"
+  },
+  "Lamb Kidney": {
+    "nome": "Rim de borrego",
+    "categoria": "talho"
+  },
+  "Beef Kidney": {
+    "nome": "Rim de vaca",
+    "categoria": "talho"
+  },
+  "Haddock": {
+    "nome": "Arinca",
+    "categoria": "peixe"
+  },
+  "Smoked Haddock": {
+    "nome": "Arinca fumada",
+    "categoria": "peixe"
+  },
+  "Brussels Sprouts": {
+    "nome": "Couves-de-bruxelas",
+    "categoria": "frescos"
+  },
+  "Raisins": {
+    "nome": "Passas",
+    "categoria": "mercearia"
+  },
+  "Currants": {
+    "nome": "Corintos",
+    "categoria": "mercearia"
+  },
+  "Custard": {
+    "nome": "Creme inglês",
+    "categoria": "laticinios"
+  },
+  "Mixed Peel": {
+    "nome": "Casca de citrinos cristalizada",
+    "categoria": "mercearia"
+  },
+  "Redcurrants": {
+    "nome": "Groselhas vermelhas",
+    "categoria": "frescos"
+  },
+  "Blackberries": {
+    "nome": "Amoras",
+    "categoria": "frescos"
+  },
+  "Hazlenuts": {
+    "nome": "Avelãs",
+    "categoria": "mercearia"
+  },
+  "Braeburn Apples": {
+    "nome": "Maçãs Braeburn",
+    "categoria": "frescos"
+  },
+  "Red Food Colouring": {
+    "nome": "Corante alimentar vermelho",
+    "categoria": "mercearia"
+  },
+  "Pink Food Colouring": {
+    "nome": "Corante alimentar rosa",
+    "categoria": "mercearia"
+  },
+  "Blue Food Colouring": {
+    "nome": "Corante alimentar azul",
+    "categoria": "mercearia"
+  },
+  "Yellow Food Colouring": {
+    "nome": "Corante alimentar amarelo",
+    "categoria": "mercearia"
+  },
+  "Apricot Jam": {
+    "nome": "Doce de alperce",
+    "categoria": "mercearia"
+  },
+  "Marzipan": {
+    "nome": "Maçapão",
+    "categoria": "mercearia"
+  },
+  "Almonds": {
+    "nome": "Amêndoas",
+    "categoria": "mercearia"
+  },
+  "Black Pudding": {
+    "nome": "Morcela",
+    "categoria": "talho"
+  },
+  "Baked Beans": {
+    "nome": "Feijão em molho de tomate",
+    "categoria": "mercearia"
+  },
+  "White Flour": {
+    "nome": "Farinha branca",
+    "categoria": "mercearia"
+  },
+  "Yeast": {
+    "nome": "Fermento de padeiro",
+    "categoria": "mercearia"
+  },
+  "Fruit Mix": {
+    "nome": "Mistura de frutas",
+    "categoria": "frescos"
+  },
+  "Dried Fruit": {
+    "nome": "Fruta seca",
+    "categoria": "mercearia"
+  },
+  "Cherry": {
+    "nome": "Cereja",
+    "categoria": "frescos"
+  },
+  "Glace Cherry": {
+    "nome": "Cerejas cristalizadas",
+    "categoria": "mercearia"
+  },
+  "Treacle": {
+    "nome": "Melaço",
+    "categoria": "mercearia"
+  },
+  "Oatmeal": {
+    "nome": "Farinha de aveia",
+    "categoria": "mercearia"
+  },
+  "Oats": {
+    "nome": "Aveia",
+    "categoria": "mercearia"
+  },
+  "Egg": {
+    "nome": "Ovo",
+    "categoria": "laticinios"
+  },
+  "Beef Shin": {
+    "nome": "Chambão de vaca",
+    "categoria": "talho"
+  },
+  "Bouquet Garni": {
+    "nome": "Ramo de ervas aromáticas",
+    "categoria": "frescos"
+  },
+  "Single Cream": {
+    "nome": "Natas magras",
+    "categoria": "laticinios"
+  },
+  "Red Wine Jelly": {
+    "nome": "Geleia de vinho tinto",
+    "categoria": "mercearia"
+  },
+  "Apples": {
+    "nome": "Maçãs",
+    "categoria": "frescos"
+  },
+  "Goats Cheese": {
+    "nome": "Queijo de cabra",
+    "categoria": "laticinios"
+  },
+  "Prosciutto": {
+    "nome": "Presunto",
+    "categoria": "talho"
+  },
+  "Unsalted Butter": {
+    "nome": "Manteiga sem sal",
+    "categoria": "laticinios"
+  },
+  "Brie": {
+    "nome": "Queijo brie",
+    "categoria": "laticinios"
+  },
+  "Tarragon Leaves": {
+    "nome": "Estragão",
+    "categoria": "frescos"
+  },
+  "Chives": {
+    "nome": "Cebolinho",
+    "categoria": "frescos"
+  },
+  "Pears": {
+    "nome": "Peras",
+    "categoria": "frescos"
+  },
+  "White Chocolate": {
+    "nome": "Chocolate branco",
+    "categoria": "mercearia"
+  },
+  "Star Anise": {
+    "nome": "Anis-estrelado",
+    "categoria": "mercearia"
+  },
+  "Tiger Prawns": {
+    "nome": "Camarão-tigre",
+    "categoria": "peixe"
+  },
+  "Custard Powder": {
+    "nome": "Pó para creme inglês",
+    "categoria": "mercearia"
+  },
+  "Desiccated Coconut": {
+    "nome": "Coco ralado",
+    "categoria": "mercearia"
+  },
+  "Frozen Peas": {
+    "nome": "Ervilhas congeladas",
+    "categoria": "outros"
+  },
+  "Minced Pork": {
+    "nome": "Carne de porco picada",
+    "categoria": "talho"
+  },
+  "Creamed Corn": {
+    "nome": "Creme de milho",
+    "categoria": "mercearia"
+  },
+  "Sun-Dried Tomatoes": {
+    "nome": "Tomate seco",
+    "categoria": "mercearia"
+  },
+  "Dijon Mustard": {
+    "nome": "Mostarda de Dijon",
+    "categoria": "mercearia"
+  },
+  "Tabasco Sauce": {
+    "nome": "Molho Tabasco",
+    "categoria": "mercearia"
+  },
+  "Canola Oil": {
+    "nome": "Óleo de colza",
+    "categoria": "mercearia"
+  },
+  "Cod": {
+    "nome": "Bacalhau fresco",
+    "categoria": "peixe"
+  },
+  "Salt Cod": {
+    "nome": "Bacalhau",
+    "categoria": "peixe"
+  },
+  "Ackee": {
+    "nome": "Ackee",
+    "categoria": "frescos"
+  },
+  "Jerk": {
+    "nome": "Tempero jerk",
+    "categoria": "mercearia"
+  },
+  "Ground Beef": {
+    "nome": "Carne de vaca picada",
+    "categoria": "talho"
+  },
+  "Baby Aubergine": {
+    "nome": "Beringelas pequenas",
+    "categoria": "frescos"
+  },
+  "Paella Rice": {
+    "nome": "Arroz para paelha",
+    "categoria": "mercearia"
+  },
+  "Scotch Bonnet": {
+    "nome": "Malagueta scotch bonnet",
+    "categoria": "frescos"
+  },
+  "Oxtail": {
+    "nome": "Rabo de boi",
+    "categoria": "talho"
+  },
+  "Broad Beans": {
+    "nome": "Favas",
+    "categoria": "frescos"
+  },
+  "Red Snapper": {
+    "nome": "Pargo vermelho",
+    "categoria": "peixe"
+  },
+  "Malt Vinegar": {
+    "nome": "Vinagre de malte",
+    "categoria": "mercearia"
+  },
+  "Rice Vinegar": {
+    "nome": "Vinagre de arroz",
+    "categoria": "mercearia"
+  },
+  "Water Chestnut": {
+    "nome": "Castanha-de-água",
+    "categoria": "mercearia"
+  },
+  "Tofu": {
+    "nome": "Tofu",
+    "categoria": "mercearia"
+  },
+  "Doubanjiang": {
+    "nome": "Pasta doubanjiang",
+    "categoria": "mercearia"
+  },
+  "Fermented Black Beans": {
+    "nome": "Feijão preto fermentado",
+    "categoria": "mercearia"
+  },
+  "Scallions": {
+    "nome": "Cebola nova",
+    "categoria": "frescos"
+  },
+  "Sichuan Pepper": {
+    "nome": "Pimenta de Sichuan",
+    "categoria": "mercearia"
+  },
+  "Wonton Skin": {
+    "nome": "Massa para wonton",
+    "categoria": "mercearia"
+  },
+  "Starch": {
+    "nome": "Amido",
+    "categoria": "mercearia"
+  },
+  "Rice wine": {
+    "nome": "Vinho de arroz",
+    "categoria": "mercearia"
+  },
+  "Cooking wine": {
+    "nome": "Vinho de cozinha",
+    "categoria": "mercearia"
+  },
+  "Duck Sauce": {
+    "nome": "Molho de pato",
+    "categoria": "mercearia"
+  },
+  "Gochujang": {
+    "nome": "Gochujang",
+    "categoria": "mercearia"
+  },
+  "Bean Sprouts": {
+    "nome": "Rebentos de soja",
+    "categoria": "frescos"
+  },
+  "Noodles": {
+    "nome": "Noodles",
+    "categoria": "mercearia"
+  },
+  "Wood Ear Mushrooms": {
+    "nome": "Cogumelos orelha-de-judas",
+    "categoria": "mercearia"
+  },
+  "Dark Rum": {
+    "nome": "Rum escuro",
+    "categoria": "mercearia"
+  },
+  "Light Rum": {
+    "nome": "Rum branco",
+    "categoria": "mercearia"
+  },
+  "Rum": {
+    "nome": "Rum",
+    "categoria": "mercearia"
+  },
+  "English Muffins": {
+    "nome": "Muffins ingleses",
+    "categoria": "mercearia"
+  },
+  "Muffins": {
+    "nome": "Muffins",
+    "categoria": "mercearia"
+  },
+  "White Wine Vinegar": {
+    "nome": "Vinagre de vinho branco",
+    "categoria": "mercearia"
+  },
+  "Smoked Salmon": {
+    "nome": "Salmão fumado",
+    "categoria": "peixe"
+  },
+  "Mars Bar": {
+    "nome": "Barra Mars",
+    "categoria": "mercearia"
+  },
+  "Rice Krispies": {
+    "nome": "Cereais de arroz tufado",
+    "categoria": "mercearia"
+  },
+  "Ancho Chillies": {
+    "nome": "Malaguetas ancho",
+    "categoria": "mercearia"
+  },
+  "Almond Milk": {
+    "nome": "Bebida de amêndoa",
+    "categoria": "laticinios"
+  },
+  "Allspice": {
+    "nome": "Pimenta-da-jamaica",
+    "categoria": "mercearia"
+  },
+  "Almond Extract": {
+    "nome": "Extrato de amêndoa",
+    "categoria": "mercearia"
+  },
+  "Tripe": {
+    "nome": "Dobrada",
+    "categoria": "talho"
+  },
+  "Goat Meat": {
+    "nome": "Carne de cabra",
+    "categoria": "talho"
+  },
+  "Black Beans": {
+    "nome": "Feijão preto",
+    "categoria": "mercearia"
+  },
+  "Anchovy Fillet": {
+    "nome": "Filetes de anchova",
+    "categoria": "peixe"
+  },
+  "Ras el hanout": {
+    "nome": "Ras el hanout",
+    "categoria": "mercearia"
+  },
+  "Filo Pastry": {
+    "nome": "Massa filo",
+    "categoria": "mercearia"
+  },
+  "Orange Blossom Water": {
+    "nome": "Água de flor de laranjeira",
+    "categoria": "mercearia"
+  },
+  "Candied Peel": {
+    "nome": "Casca cristalizada",
+    "categoria": "mercearia"
+  },
+  "Grand Marnier": {
+    "nome": "Grand Marnier",
+    "categoria": "mercearia"
+  },
+  "Sherry": {
+    "nome": "Xerez",
+    "categoria": "mercearia"
+  },
+  "Rose water": {
+    "nome": "Água de rosas",
+    "categoria": "mercearia"
+  },
+  "Mixed Spice": {
+    "nome": "Mistura de especiarias",
+    "categoria": "mercearia"
+  },
+  "Mincemeat": {
+    "nome": "Recheio de frutos secos (mincemeat)",
+    "categoria": "mercearia"
+  },
+  "Sweet Potatoes": {
+    "nome": "Batata-doce",
+    "categoria": "frescos"
+  },
+  "Bread Rolls": {
+    "nome": "Pãezinhos",
+    "categoria": "mercearia"
+  },
+  "Bun": {
+    "nome": "Pão de hambúrguer",
+    "categoria": "mercearia"
+  },
+  "Potatoe Buns": {
+    "nome": "Pães de batata",
+    "categoria": "mercearia"
+  },
+  "Ground Pork": {
+    "nome": "Carne de porco picada",
+    "categoria": "talho"
+  },
+  "Pork Chops": {
+    "nome": "Costeletas de porco",
+    "categoria": "talho"
+  },
+  "Yukon Gold Potatoes": {
+    "nome": "Batatas Yukon Gold",
+    "categoria": "frescos"
+  },
+  "Yellow Onion": {
+    "nome": "Cebola amarela",
+    "categoria": "frescos"
+  },
+  "Beef Stock Concentrate": {
+    "nome": "Caldo de carne concentrado",
+    "categoria": "mercearia"
+  },
+  "Chicken Stock Concentrate": {
+    "nome": "Caldo de galinha concentrado",
+    "categoria": "mercearia"
+  },
+  "Persian Cucumber": {
+    "nome": "Pepino persa",
+    "categoria": "frescos"
+  },
+  "Mayonnaise": {
+    "nome": "Maionese",
+    "categoria": "mercearia"
+  },
+  "Sriracha": {
+    "nome": "Sriracha",
+    "categoria": "mercearia"
+  },
+  "Rhubarb": {
+    "nome": "Ruibarbo",
+    "categoria": "frescos"
+  },
+  "Pita Bread": {
+    "nome": "Pão pita",
+    "categoria": "mercearia"
+  },
+  "Bulgur Wheat": {
+    "nome": "Bulgur",
+    "categoria": "mercearia"
+  },
+  "Quinoa": {
+    "nome": "Quinoa",
+    "categoria": "mercearia"
+  },
+  "Dill Pickles": {
+    "nome": "Pickles de pepino",
+    "categoria": "mercearia"
+  },
+  "Sesame Seed Burger Buns": {
+    "nome": "Pães de hambúrguer com sésamo",
+    "categoria": "mercearia"
+  },
+  "Buns": {
+    "nome": "Pães de hambúrguer",
+    "categoria": "mercearia"
+  },
+  "Iceberg Lettuce": {
+    "nome": "Alface iceberg",
+    "categoria": "frescos"
+  },
+  "Gherkin Relish": {
+    "nome": "Relish de pepino",
+    "categoria": "mercearia"
+  },
+  "Cheese Slices": {
+    "nome": "Queijo em fatias",
+    "categoria": "laticinios"
+  },
+  "Shortening": {
+    "nome": "Gordura vegetal",
+    "categoria": "mercearia"
+  },
+  "Warm Water": {
+    "nome": "Água morna",
+    "categoria": "outros"
+  },
+  "Boiling Water": {
+    "nome": "Água a ferver",
+    "categoria": "outros"
+  },
+  "Pickle Juice": {
+    "nome": "Líquido de pickles",
+    "categoria": "mercearia"
+  },
+  "Powdered Sugar": {
+    "nome": "Açúcar em pó",
+    "categoria": "mercearia"
+  },
+  "Kielbasa": {
+    "nome": "Salsicha kielbasa",
+    "categoria": "talho"
+  },
+  "Polish Sausage": {
+    "nome": "Salsicha polaca",
+    "categoria": "talho"
+  },
+  "Sauerkraut": {
+    "nome": "Chucrute",
+    "categoria": "mercearia"
+  },
+  "Caraway Seed": {
+    "nome": "Sementes de alcaravia",
+    "categoria": "mercearia"
+  },
+  "Herring": {
+    "nome": "Arenque",
+    "categoria": "peixe"
+  },
+  "Jam": {
+    "nome": "Doce de fruta",
+    "categoria": "mercearia"
+  },
+  "Mulukhiyah": {
+    "nome": "Mulukhiyah",
+    "categoria": "frescos"
+  },
+  "Sushi Rice": {
+    "nome": "Arroz para sushi",
+    "categoria": "mercearia"
+  },
+  "Figs": {
+    "nome": "Figos",
+    "categoria": "frescos"
+  },
+  "Cider": {
+    "nome": "Sidra",
+    "categoria": "mercearia"
+  },
+  "Beetroot": {
+    "nome": "Beterraba",
+    "categoria": "frescos"
+  },
+  "Sardines": {
+    "nome": "Sardinhas",
+    "categoria": "peixe"
+  },
+  "Ciabatta": {
+    "nome": "Ciabatta",
+    "categoria": "mercearia"
+  },
+  "Buckwheat": {
+    "nome": "Trigo-sarraceno",
+    "categoria": "mercearia"
+  },
+  "Prunes": {
+    "nome": "Ameixas secas",
+    "categoria": "mercearia"
+  },
+  "Grape leaves": {
+    "nome": "Folhas de videira",
+    "categoria": "mercearia"
+  },
+  "Falafel": {
+    "nome": "Falafel",
+    "categoria": "mercearia"
+  },
+  "Green Cardamom Pods": {
+    "nome": "Cardamomo verde",
+    "categoria": "mercearia"
+  },
+  "Black Cardamom Pods": {
+    "nome": "Cardamomo preto",
+    "categoria": "mercearia"
+  },
+  "Corned Beef": {
+    "nome": "Carne de vaca enlatada",
+    "categoria": "mercearia"
+  },
+  "Nutella": {
+    "nome": "Nutella",
+    "categoria": "mercearia"
+  },
+  "Feather blade beef": {
+    "nome": "Pá de vaca",
+    "categoria": "talho"
+  },
+  "Mature Cheddar": {
+    "nome": "Queijo cheddar curado",
+    "categoria": "laticinios"
+  },
+  "Beef Stock Cubes": {
+    "nome": "Cubos de caldo de carne",
+    "categoria": "mercearia"
+  },
+  "Lean Minced Steak": {
+    "nome": "Carne de vaca picada magra",
+    "categoria": "talho"
+  },
+  "Cooked Beetroot": {
+    "nome": "Beterraba cozida",
+    "categoria": "frescos"
+  },
+  "Soured cream and chive dip": {
+    "nome": "Molho de natas azedas e cebolinho",
+    "categoria": "laticinios"
+  },
+  "Unwaxed Lemon": {
+    "nome": "Limão não encerado",
+    "categoria": "frescos"
+  },
+  "Cocoa Powder": {
+    "nome": "Cacau em pó",
+    "categoria": "mercearia"
+  },
+  "Can of chickpeas": {
+    "nome": "Lata de grão-de-bico",
+    "categoria": "mercearia"
+  },
+  "barramundi": {
+    "nome": "Barramundi",
+    "categoria": "peixe"
+  },
+  "Golden Caster Sugar": {
+    "nome": "Açúcar fino dourado",
+    "categoria": "mercearia"
+  },
+  "Baby New Potatoes": {
+    "nome": "Batatas novas pequenas",
+    "categoria": "frescos"
+  },
+  "Hot Chilli Powder": {
+    "nome": "Malagueta picante em pó",
+    "categoria": "mercearia"
+  },
+  "Chilli Flakes": {
+    "nome": "Malagueta em flocos",
+    "categoria": "mercearia"
+  },
+  "Streaky Bacon": {
+    "nome": "Bacon entremeado",
+    "categoria": "talho"
+  },
+  "Clear Honey": {
+    "nome": "Mel líquido",
+    "categoria": "mercearia"
+  },
+  "Jersey Royal Potatoes": {
+    "nome": "Batatas Jersey Royal",
+    "categoria": "frescos"
+  },
+  "Natural Yoghurt": {
+    "nome": "Iogurte natural",
+    "categoria": "laticinios"
+  },
+  "Appleton rum": {
+    "nome": "Rum Appleton",
+    "categoria": "mercearia"
+  },
+  "Chinese five spice powder": {
+    "nome": "Cinco especiarias chinesas",
+    "categoria": "mercearia"
+  },
+  "sweet chilli sauce": {
+    "nome": "Molho de malagueta doce",
+    "categoria": "mercearia"
+  },
+  "Ground Cinnamon": {
+    "nome": "Canela em pó",
+    "categoria": "mercearia"
+  },
+  "Chopped Chive": {
+    "nome": "Cebolinho picado",
+    "categoria": "frescos"
+  },
+  "Ready rolled shortcrust pastry": {
+    "nome": "Massa quebrada estendida",
+    "categoria": "mercearia"
+  },
+  "Chicken drumsticks": {
+    "nome": "Coxinhas de frango",
+    "categoria": "talho"
+  },
+  "Porridge oats": {
+    "nome": "Flocos de aveia",
+    "categoria": "mercearia"
+  },
+  "Sirloin Steak tips": {
+    "nome": "Pontas de vazia",
+    "categoria": "talho"
+  },
+  "White Cornmeal": {
+    "nome": "Farinha de milho branca",
+    "categoria": "mercearia"
+  },
+  "Cider Vinegar": {
+    "nome": "Vinagre de sidra",
+    "categoria": "mercearia"
+  },
+  "Strong White Flour": {
+    "nome": "Farinha de trigo para pão",
+    "categoria": "mercearia"
+  },
+  "Fast action yeast": {
+    "nome": "Fermento de padeiro rápido",
+    "categoria": "mercearia"
+  },
+  "Rye Bread": {
+    "nome": "Pão de centeio",
+    "categoria": "mercearia"
+  },
+  "västerbottensost cheese": {
+    "nome": "Queijo Västerbottensost",
+    "categoria": "laticinios"
+  },
+  "White Asparagus": {
+    "nome": "Espargos brancos",
+    "categoria": "frescos"
+  },
+  "Full fat sour cream": {
+    "nome": "Natas azedas gordas",
+    "categoria": "laticinios"
+  },
+  "Instant Yeast": {
+    "nome": "Fermento instantâneo",
+    "categoria": "mercearia"
+  },
+  "vanilla sugar": {
+    "nome": "Açúcar baunilhado",
+    "categoria": "mercearia"
+  },
+  "vanilla pod": {
+    "nome": "Vagem de baunilha",
+    "categoria": "mercearia"
+  },
+  "Shredded Coconut": {
+    "nome": "Coco ralado",
+    "categoria": "mercearia"
+  },
+  "Buttermilk": {
+    "nome": "Leitelho",
+    "categoria": "laticinios"
+  },
+  "Melted Butter": {
+    "nome": "Manteiga derretida",
+    "categoria": "laticinios"
+  },
+  "All purpose flour": {
+    "nome": "Farinha de trigo",
+    "categoria": "mercearia"
+  },
+  "Fish fillet": {
+    "nome": "Filete de peixe",
+    "categoria": "peixe"
+  },
+  "Shrimp": {
+    "nome": "Camarão",
+    "categoria": "peixe"
+  },
+  "White Cabbage": {
+    "nome": "Couve branca",
+    "categoria": "frescos"
+  },
+  "Whole black peppercorns": {
+    "nome": "Pimenta preta em grão",
+    "categoria": "mercearia"
+  },
+  "Red Potatoes": {
+    "nome": "Batatas vermelhas",
+    "categoria": "frescos"
+  },
+  "Bouillon Cubes": {
+    "nome": "Cubos de caldo",
+    "categoria": "mercearia"
+  },
+  "Pork knuckle": {
+    "nome": "Chispe",
+    "categoria": "talho"
+  },
+  "Whipping Cream": {
+    "nome": "Natas para bater",
+    "categoria": "laticinios"
+  },
+  "Almond Flour": {
+    "nome": "Farinha de amêndoa",
+    "categoria": "mercearia"
+  },
+  "Mixed Beef Cuts": {
+    "nome": "Carne de vaca variada",
+    "categoria": "talho"
+  },
+  "Morcilla": {
+    "nome": "Morcela",
+    "categoria": "talho"
+  },
+  "Beef Cutlet": {
+    "nome": "Costeleta de vaca",
+    "categoria": "talho"
+  },
+  "Chimichurri sauce": {
+    "nome": "Molho chimichurri",
+    "categoria": "mercearia"
+  },
+  "Dulce de leche": {
+    "nome": "Doce de leite",
+    "categoria": "mercearia"
+  },
+  "Chickpea Flour": {
+    "nome": "Farinha de grão-de-bico",
+    "categoria": "mercearia"
+  },
+  "Beef Flank Steak": {
+    "nome": "Fraldinha de vaca",
+    "categoria": "talho"
+  },
+  "sweet smoked paprika": {
+    "nome": "Colorau fumado doce",
+    "categoria": "mercearia"
+  },
+  "manchego": {
+    "nome": "Queijo manchego",
+    "categoria": "laticinios"
+  },
+  "Wild Garlic Leaves": {
+    "nome": "Folhas de alho selvagem",
+    "categoria": "frescos"
+  },
+  "jamón ibérico": {
+    "nome": "Presunto ibérico",
+    "categoria": "talho"
+  },
+  "Strong white bread flour": {
+    "nome": "Farinha de trigo para pão",
+    "categoria": "mercearia"
+  },
+  "Dried white corn": {
+    "nome": "Milho branco seco",
+    "categoria": "mercearia"
+  },
+  "Dried white beans": {
+    "nome": "Feijão branco seco",
+    "categoria": "mercearia"
+  },
+  "Seafood stock": {
+    "nome": "Caldo de marisco",
+    "categoria": "mercearia"
+  },
+  "Padron peppers": {
+    "nome": "Pimentos padrón",
+    "categoria": "frescos"
+  },
+  "Raw tiger prawns": {
+    "nome": "Camarão-tigre cru",
+    "categoria": "peixe"
+  },
+  "Dry sherry": {
+    "nome": "Xerez seco",
+    "categoria": "mercearia"
+  },
+  "Hake": {
+    "nome": "Pescada",
+    "categoria": "peixe"
+  },
+  "Sherry vinegar": {
+    "nome": "Vinagre de xerez",
+    "categoria": "mercearia"
+  },
+  "Roasted pepper": {
+    "nome": "Pimento assado",
+    "categoria": "mercearia"
+  },
+  "Pork belly slices": {
+    "nome": "Entremeada",
+    "categoria": "talho"
+  },
+  "Bacon lardon": {
+    "nome": "Bacon em cubos",
+    "categoria": "talho"
+  },
+  "Mixed peppers": {
+    "nome": "Pimentos variados",
+    "categoria": "frescos"
+  },
+  "Stale bread": {
+    "nome": "Pão duro",
+    "categoria": "mercearia"
+  },
+  "Dried cranberries": {
+    "nome": "Arandos secos",
+    "categoria": "mercearia"
+  },
+  "Sweet Sherry": {
+    "nome": "Xerez doce",
+    "categoria": "mercearia"
+  },
+  "Frozen Seafood mix": {
+    "nome": "Mistura de marisco congelado",
+    "categoria": "peixe"
+  },
+  "Savoy Cabbage": {
+    "nome": "Couve lombarda",
+    "categoria": "frescos"
+  },
+  "White bread": {
+    "nome": "Pão branco",
+    "categoria": "mercearia"
+  },
+  "Hot smoked paprika": {
+    "nome": "Colorau fumado picante",
+    "categoria": "mercearia"
+  },
+  "Garlic Bulb": {
+    "nome": "Cabeça de alho",
+    "categoria": "frescos"
+  },
+  "Shelled Hazelnuts": {
+    "nome": "Avelãs descascadas",
+    "categoria": "mercearia"
+  },
+  "Serrano Ham": {
+    "nome": "Presunto serrano",
+    "categoria": "talho"
+  },
+  "Beef tomatoes": {
+    "nome": "Tomate coração-de-boi",
+    "categoria": "frescos"
+  },
+  "Semolina": {
+    "nome": "Sêmola",
+    "categoria": "mercearia"
+  },
+  "Ground Poppy seeds": {
+    "nome": "Sementes de papoila moídas",
+    "categoria": "mercearia"
+  },
+  "Bryndza cheese": {
+    "nome": "Queijo bryndza",
+    "categoria": "laticinios"
+  },
+  "Panang Curry Paste": {
+    "nome": "Pasta de caril panang",
+    "categoria": "mercearia"
+  },
+  "makrut lime leaves": {
+    "nome": "Folhas de lima kaffir",
+    "categoria": "frescos"
+  },
+  "Dried Red Chillies": {
+    "nome": "Malaguetas vermelhas secas",
+    "categoria": "mercearia"
+  },
+  "Shrimp Paste": {
+    "nome": "Pasta de camarão",
+    "categoria": "mercearia"
+  },
+  "Galangal": {
+    "nome": "Galanga",
+    "categoria": "frescos"
+  },
+  "Lemongrass": {
+    "nome": "Erva-príncipe",
+    "categoria": "frescos"
+  },
+  "Ground Coriander": {
+    "nome": "Coentros em pó",
+    "categoria": "mercearia"
+  },
+  "Ground Nutmeg": {
+    "nome": "Noz-moscada moída",
+    "categoria": "mercearia"
+  },
+  "Flat Rice Noodles": {
+    "nome": "Noodles de arroz largos",
+    "categoria": "mercearia"
+  },
+  "Birds-eye Chillies": {
+    "nome": "Malaguetas olho-de-pássaro",
+    "categoria": "frescos"
+  },
+  "Sirloin steak": {
+    "nome": "Bife da vazia",
+    "categoria": "talho"
+  },
+  "Lemongrass Stalks": {
+    "nome": "Talos de erva-príncipe",
+    "categoria": "frescos"
+  },
+  "Oyster Mushrooms": {
+    "nome": "Cogumelos pleurotus",
+    "categoria": "frescos"
+  },
+  "Lime juice": {
+    "nome": "Sumo de lima",
+    "categoria": "frescos"
+  },
+  "Thai Chilli Jam": {
+    "nome": "Doce de malagueta tailandês",
+    "categoria": "mercearia"
+  },
+  "Pork Tenderloin": {
+    "nome": "Lombinho de porco",
+    "categoria": "talho"
+  },
+  "Chilli Sauce": {
+    "nome": "Molho de malagueta",
+    "categoria": "mercearia"
+  },
+  "Ground Nut Oil": {
+    "nome": "Óleo de amendoim",
+    "categoria": "mercearia"
+  },
+  "Runner Beans": {
+    "nome": "Feijão-verde largo",
+    "categoria": "frescos"
+  },
+  "Trout": {
+    "nome": "Truta",
+    "categoria": "peixe"
+  },
+  "Baby Pak Koi": {
+    "nome": "Pak choi bebé",
+    "categoria": "frescos"
+  },
+  "Vermicelli Rice Noodles": {
+    "nome": "Aletria de arroz",
+    "categoria": "mercearia"
+  },
+  "Raw Frozen Prawns": {
+    "nome": "Camarão cru congelado",
+    "categoria": "peixe"
+  },
+  "Galangal Paste": {
+    "nome": "Pasta de galanga",
+    "categoria": "mercearia"
+  },
+  "Lime Leaves": {
+    "nome": "Folhas de lima",
+    "categoria": "frescos"
+  },
+  "Egg Noodles": {
+    "nome": "Noodles de ovo",
+    "categoria": "mercearia"
+  },
+  "Chinese Leaf": {
+    "nome": "Couve chinesa",
+    "categoria": "frescos"
+  },
+  "Five Spice Powder": {
+    "nome": "Cinco especiarias",
+    "categoria": "mercearia"
+  },
+  "Brown Rice Noodle": {
+    "nome": "Noodles de arroz integral",
+    "categoria": "mercearia"
+  },
+  "Pak Choi": {
+    "nome": "Pak choi",
+    "categoria": "frescos"
+  },
+  "Bamboo Shoot": {
+    "nome": "Rebentos de bambu",
+    "categoria": "mercearia"
+  },
+  "Knafeh": {
+    "nome": "Massa kataifi",
+    "categoria": "mercearia"
+  },
+  "Arabic Rice": {
+    "nome": "Arroz árabe",
+    "categoria": "mercearia"
+  },
+  "Hail": {
+    "nome": "Cardamomo (hail)",
+    "categoria": "mercearia"
+  },
+  "Mixture Powder": {
+    "nome": "Mistura de especiarias em pó",
+    "categoria": "mercearia"
+  },
+  "Chuck Roast": {
+    "nome": "Acém de vaca",
+    "categoria": "talho"
+  },
+  "Ground Clove": {
+    "nome": "Cravinho em pó",
+    "categoria": "mercearia"
+  },
+  "Ground Cardomom": {
+    "nome": "Cardamomo em pó",
+    "categoria": "mercearia"
+  },
+  "Kabse Spice": {
+    "nome": "Especiarias kabsa",
+    "categoria": "mercearia"
+  },
+  "Garlic Granules": {
+    "nome": "Alho granulado",
+    "categoria": "mercearia"
+  },
+  "Toast": {
+    "nome": "Pão de forma",
+    "categoria": "mercearia"
+  },
+  "Unsalted Pistachio": {
+    "nome": "Pistácios sem sal",
+    "categoria": "mercearia"
+  },
+  "Oreo Cream Biscuits": {
+    "nome": "Bolachas Oreo",
+    "categoria": "mercearia"
+  },
+  "Sevaiiya": {
+    "nome": "Aletria (sevaiyan)",
+    "categoria": "mercearia"
+  },
+  "Malai": {
+    "nome": "Natas (malai)",
+    "categoria": "laticinios"
+  },
+  "Liquid Cheese": {
+    "nome": "Queijo líquido",
+    "categoria": "laticinios"
+  },
+  "Rice Paper Sheets": {
+    "nome": "Folhas de papel de arroz",
+    "categoria": "mercearia"
+  },
+  "Rainbow Trout": {
+    "nome": "Truta arco-íris",
+    "categoria": "peixe"
+  },
+  "Bok Choi": {
+    "nome": "Pak choi",
+    "categoria": "frescos"
+  },
+  "Fillet Of Steak": {
+    "nome": "Bife do lombo",
+    "categoria": "talho"
+  },
+  "Chinese Cabbage": {
+    "nome": "Couve chinesa",
+    "categoria": "frescos"
+  },
+  "Soda Water": {
+    "nome": "Água com gás",
+    "categoria": "outros"
+  },
+  "Purple Sprouting Broccoli": {
+    "nome": "Brócolos roxos",
+    "categoria": "frescos"
+  },
+  "Lamb Shanks": {
+    "nome": "Chambão de borrego",
+    "categoria": "talho"
+  },
+  "Lamb Stock": {
+    "nome": "Caldo de borrego",
+    "categoria": "mercearia"
+  },
+  "Radish": {
+    "nome": "Rabanete",
+    "categoria": "frescos"
+  },
+  "Szechuan Peppercorns": {
+    "nome": "Pimenta de Sichuan em grão",
+    "categoria": "mercearia"
+  },
+  "Pork Shoulder Steaks": {
+    "nome": "Bifes de pá de porco",
+    "categoria": "talho"
+  },
+  "Palm Sugar": {
+    "nome": "Açúcar de palma",
+    "categoria": "mercearia"
+  },
+  "Soya Bean": {
+    "nome": "Soja em grão",
+    "categoria": "mercearia"
+  },
+  "Marinated Tofu": {
+    "nome": "Tofu marinado",
+    "categoria": "mercearia"
+  },
+  "Hoisin Sauce": {
+    "nome": "Molho hoisin",
+    "categoria": "mercearia"
+  },
+  "Rice Flour Pancakes": {
+    "nome": "Crepes de farinha de arroz",
+    "categoria": "mercearia"
+  },
+  "White Bread Mix": {
+    "nome": "Preparado para pão branco",
+    "categoria": "mercearia"
+  },
+  "Roasted Peanut": {
+    "nome": "Amendoim torrado",
+    "categoria": "mercearia"
+  },
+  "Hot Smoked Flaked Salmon": {
+    "nome": "Salmão fumado em lascas",
+    "categoria": "peixe"
+  },
+  "Red Cabbage": {
+    "nome": "Couve roxa",
+    "categoria": "frescos"
+  },
+  "Sea Bass": {
+    "nome": "Robalo",
+    "categoria": "peixe"
+  },
+  "Sea Bass Fillets": {
+    "nome": "Filetes de robalo",
+    "categoria": "peixe"
+  },
+  "Petit Pois": {
+    "nome": "Ervilhas finas",
+    "categoria": "frescos"
+  },
+  "Chicken Liver": {
+    "nome": "Fígado de galinha",
+    "categoria": "talho"
+  },
+  "Turkey": {
+    "nome": "Peru",
+    "categoria": "talho"
+  },
+  "Raw Vegetables": {
+    "nome": "Legumes crus",
+    "categoria": "frescos"
+  },
+  "Vegan White Wine Vinegar": {
+    "nome": "Vinagre de vinho branco vegan",
+    "categoria": "mercearia"
+  },
+  "Hummus": {
+    "nome": "Húmus",
+    "categoria": "mercearia"
+  },
+  "Tempeh": {
+    "nome": "Tempeh",
+    "categoria": "mercearia"
+  },
+  "Romano Pepper": {
+    "nome": "Pimento romano",
+    "categoria": "frescos"
+  },
+  "Red Pepper Paste": {
+    "nome": "Pasta de pimento vermelho",
+    "categoria": "mercearia"
+  },
+  "Pomegranate Molasses": {
+    "nome": "Melaço de romã",
+    "categoria": "mercearia"
+  },
+  "Pul Biber": {
+    "nome": "Malagueta turca (pul biber)",
+    "categoria": "mercearia"
+  },
+  "Sumac": {
+    "nome": "Sumagre",
+    "categoria": "mercearia"
+  },
+  "Dried Mint": {
+    "nome": "Hortelã seca",
+    "categoria": "mercearia"
+  },
+  "Sweet Peppadew Peppers": {
+    "nome": "Pimentos peppadew",
+    "categoria": "mercearia"
+  },
+  "Chicken Wings": {
+    "nome": "Asas de frango",
+    "categoria": "talho"
+  },
+  "Pistachio": {
+    "nome": "Pistácio",
+    "categoria": "mercearia"
+  },
+  "Smoky Aïoli": {
+    "nome": "Aioli fumado",
+    "categoria": "mercearia"
+  },
+  "Tahini Paste": {
+    "nome": "Pasta de tahini",
+    "categoria": "mercearia"
+  },
+  "Seasoning": {
+    "nome": "Tempero",
+    "categoria": "mercearia"
+  },
+  "Stoned Dates": {
+    "nome": "Tâmaras sem caroço",
+    "categoria": "mercearia"
+  },
+  "Strong Wholemeal Flour": {
+    "nome": "Farinha integral para pão",
+    "categoria": "mercearia"
+  },
+  "Turkish Delight": {
+    "nome": "Delícias turcas",
+    "categoria": "mercearia"
+  },
+  "Vanilla Custard": {
+    "nome": "Creme de baunilha",
+    "categoria": "laticinios"
+  },
+  "Vanilla Bean Paste": {
+    "nome": "Pasta de baunilha",
+    "categoria": "mercearia"
+  },
+  "Ground Pistachios": {
+    "nome": "Pistácios moídos",
+    "categoria": "mercearia"
+  },
+  "New Potatoes": {
+    "nome": "Batatas novas",
+    "categoria": "frescos"
+  },
+  "Semolina Flour": {
+    "nome": "Farinha de sêmola",
+    "categoria": "mercearia"
+  },
+  "Freekeh": {
+    "nome": "Freekeh",
+    "categoria": "mercearia"
+  },
+  "Emmentaler Cheese": {
+    "nome": "Queijo emmental",
+    "categoria": "laticinios"
+  },
+  "Phyllo Dough": {
+    "nome": "Massa filo",
+    "categoria": "mercearia"
+  },
+  "Plum Jam": {
+    "nome": "Doce de ameixa",
+    "categoria": "mercearia"
+  },
+  "Pistachio Paste": {
+    "nome": "Pasta de pistácio",
+    "categoria": "mercearia"
+  },
+  "Unwaxed Lime": {
+    "nome": "Lima não encerada",
+    "categoria": "frescos"
+  },
+  "Polish Kabanos": {
+    "nome": "Kabanos polacos",
+    "categoria": "talho"
+  },
+  "Hispi (sweetheart) Cabbage": {
+    "nome": "Couve bicuda",
+    "categoria": "frescos"
+  },
+  "Baby Lettuce Leaves": {
+    "nome": "Folhas de alface baby",
+    "categoria": "frescos"
+  },
+  "Pomegranate": {
+    "nome": "Romã",
+    "categoria": "frescos"
+  },
+  "Almond Essence": {
+    "nome": "Essência de amêndoa",
+    "categoria": "mercearia"
+  },
+  "German Sausages": {
+    "nome": "Salsichas alemãs",
+    "categoria": "talho"
+  },
+  "Juniper Berries": {
+    "nome": "Bagas de zimbro",
+    "categoria": "mercearia"
+  },
+  "Allspice Berries": {
+    "nome": "Pimenta-da-jamaica em grão",
+    "categoria": "mercearia"
+  },
+  "Peppercorns": {
+    "nome": "Pimenta em grão",
+    "categoria": "mercearia"
+  },
+  "White Sauerkraut": {
+    "nome": "Chucrute branco",
+    "categoria": "mercearia"
+  },
+  "Pork Shoulder": {
+    "nome": "Pá de porco",
+    "categoria": "talho"
+  },
+  "Cabbage Leaves": {
+    "nome": "Folhas de couve",
+    "categoria": "frescos"
+  },
+  "Cooked Chestnut": {
+    "nome": "Castanhas cozidas",
+    "categoria": "mercearia"
+  },
+  "Cranberry": {
+    "nome": "Arando",
+    "categoria": "frescos"
+  },
+  "Pork Back Ribs": {
+    "nome": "Entrecosto de porco",
+    "categoria": "talho"
+  },
+  "Rye": {
+    "nome": "Centeio",
+    "categoria": "mercearia"
+  },
+  "Poppy Seeds": {
+    "nome": "Sementes de papoila",
+    "categoria": "mercearia"
+  },
+  "Wholegrain Mustard": {
+    "nome": "Mostarda em grão",
+    "categoria": "mercearia"
+  },
+  "Kabanos Sausages": {
+    "nome": "Salsichas kabanos",
+    "categoria": "talho"
+  },
+  "Frozen Mixed Berries": {
+    "nome": "Frutos vermelhos congelados",
+    "categoria": "outros"
+  },
+  "Blackcurrant Jam": {
+    "nome": "Doce de groselha preta",
+    "categoria": "mercearia"
+  },
+  "Egg Wash": {
+    "nome": "Ovo batido para pincelar",
+    "categoria": "laticinios"
+  },
+  "Molasses": {
+    "nome": "Melaço",
+    "categoria": "mercearia"
+  },
+  "Bread Flour": {
+    "nome": "Farinha para pão",
+    "categoria": "mercearia"
+  },
+  "Unsweetened Cocoa": {
+    "nome": "Cacau sem açúcar",
+    "categoria": "mercearia"
+  },
+  "Coconut Flakes": {
+    "nome": "Lascas de coco",
+    "categoria": "mercearia"
+  },
+  "Peach Juice": {
+    "nome": "Sumo de pêssego",
+    "categoria": "mercearia"
+  },
+  "Cornmeal": {
+    "nome": "Farinha de milho",
+    "categoria": "mercearia"
+  },
+  "Hind Shank": {
+    "nome": "Chambão traseiro",
+    "categoria": "talho"
+  },
+  "Sweet Red Peppers": {
+    "nome": "Pimentos vermelhos doces",
+    "categoria": "frescos"
+  },
+  "Cassaba": {
+    "nome": "Mandioca (cassaba)",
+    "categoria": "frescos"
+  },
+  "Yautia": {
+    "nome": "Inhame yautia",
+    "categoria": "frescos"
+  },
+  "White Yam": {
+    "nome": "Inhame branco",
+    "categoria": "frescos"
+  },
+  "Papelon": {
+    "nome": "Açúcar de cana (papelón)",
+    "categoria": "mercearia"
+  },
+  "Skirty Steak": {
+    "nome": "Diafragma de vaca",
+    "categoria": "talho"
+  },
+  "White Masarepa": {
+    "nome": "Farinha de milho branca pré-cozida",
+    "categoria": "mercearia"
+  },
+  "Casabe": {
+    "nome": "Pão de mandioca (casabe)",
+    "categoria": "mercearia"
+  },
+  "Turkey Ham": {
+    "nome": "Fiambre de peru",
+    "categoria": "talho"
+  },
+  "Ground Oats": {
+    "nome": "Aveia moída",
+    "categoria": "mercearia"
+  },
+  "Sugar Syrup": {
+    "nome": "Xarope de açúcar",
+    "categoria": "mercearia"
+  },
+  "Pre-fried Tequeños": {
+    "nome": "Tequeños pré-fritos",
+    "categoria": "outros"
+  },
+  "Avacado Hass Pulp": {
+    "nome": "Polpa de abacate Hass",
+    "categoria": "frescos"
+  },
+  "Sazon": {
+    "nome": "Tempero sazón",
+    "categoria": "mercearia"
+  },
+  "Yellow Masarepa": {
+    "nome": "Farinha de milho amarela pré-cozida",
+    "categoria": "mercearia"
+  },
+  "Unflavoured Gelatin": {
+    "nome": "Gelatina sem sabor",
+    "categoria": "mercearia"
+  },
+  "Passion Fruit Pulp": {
+    "nome": "Polpa de maracujá",
+    "categoria": "outros"
+  },
+  "Corn Arepa Filled With Mozarella Cheese": {
+    "nome": "Arepa de milho com mozzarella",
+    "categoria": "outros"
+  },
+  "Fried Ripe Bananas": {
+    "nome": "Banana-pão madura frita",
+    "categoria": "outros"
+  },
+  "Pico De Gallo Sauce": {
+    "nome": "Pico de gallo",
+    "categoria": "mercearia"
+  },
+  "Shredded Meat": {
+    "nome": "Carne desfiada",
+    "categoria": "talho"
+  },
+  "Yellow Split Peas": {
+    "nome": "Ervilhas amarelas partidas",
+    "categoria": "mercearia"
+  },
+  "Dried White Navy Beans": {
+    "nome": "Feijão branco miúdo seco",
+    "categoria": "mercearia"
+  },
+  "Vegetable Shortening": {
+    "nome": "Gordura vegetal",
+    "categoria": "mercearia"
+  },
+  "Saskatoon Berries": {
+    "nome": "Bagas de Saskatoon",
+    "categoria": "frescos"
+  },
+  "Pitted Dates": {
+    "nome": "Tâmaras sem caroço",
+    "categoria": "mercearia"
+  },
+  "Graham Cracker Crumbs": {
+    "nome": "Migalhas de bolacha graham",
+    "categoria": "mercearia"
+  },
+  "Cream Of Tartar": {
+    "nome": "Cremor tártaro",
+    "categoria": "mercearia"
+  },
+  "Dried Leaves Of Summer Savoury": {
+    "nome": "Segurelha seca",
+    "categoria": "mercearia"
+  },
+  "Russet Potato": {
+    "nome": "Batata russet",
+    "categoria": "frescos"
+  },
+  "All-purpose Seasoning": {
+    "nome": "Tempero universal",
+    "categoria": "mercearia"
+  },
+  "Grape Nut Cereal": {
+    "nome": "Cereais Grape-Nuts",
+    "categoria": "mercearia"
+  },
+  "Beer": {
+    "nome": "Cerveja",
+    "categoria": "mercearia"
+  },
+  "Caramelized Sugar Sauce": {
+    "nome": "Caramelo líquido",
+    "categoria": "mercearia"
+  },
+  "Dried Cherries": {
+    "nome": "Cerejas secas",
+    "categoria": "mercearia"
+  },
+  "Ground Annatto": {
+    "nome": "Urucum em pó",
+    "categoria": "mercearia"
+  },
+  "Shrimp Stock": {
+    "nome": "Caldo de camarão",
+    "categoria": "mercearia"
+  },
+  "Snapper Fish": {
+    "nome": "Pargo",
+    "categoria": "peixe"
+  },
+  "Fish Seasoning": {
+    "nome": "Tempero para peixe",
+    "categoria": "mercearia"
+  },
+  "Penne Pasta": {
+    "nome": "Penne",
+    "categoria": "mercearia"
+  },
+  "Jamaican Curry Powder": {
+    "nome": "Caril jamaicano em pó",
+    "categoria": "mercearia"
+  },
+  "Turkey Neck": {
+    "nome": "Pescoço de peru",
+    "categoria": "talho"
+  },
+  "Smoked Turkey Neck": {
+    "nome": "Pescoço de peru fumado",
+    "categoria": "talho"
+  },
+  "Ground Allspice": {
+    "nome": "Pimenta-da-jamaica moída",
+    "categoria": "mercearia"
+  },
+  "Tamarind Pulp": {
+    "nome": "Polpa de tamarindo",
+    "categoria": "mercearia"
+  },
+  "Callaloo": {
+    "nome": "Callaloo (folhas de amaranto)",
+    "categoria": "frescos"
+  },
+  "Jumbo Shrimp": {
+    "nome": "Camarão grande",
+    "categoria": "peixe"
+  },
+  "Unsweetened Coconut Milk": {
+    "nome": "Leite de coco sem açúcar",
+    "categoria": "mercearia"
+  },
+  "Fine Yellow Cornmeal": {
+    "nome": "Farinha de milho amarela fina",
+    "categoria": "mercearia"
+  },
+  "Sweetened Condensed Milk": {
+    "nome": "Leite condensado",
+    "categoria": "mercearia"
+  },
+  "Orange Juice": {
+    "nome": "Sumo de laranja",
+    "categoria": "mercearia"
+  },
+  "High Heat Cooking Oil": {
+    "nome": "Óleo para altas temperaturas",
+    "categoria": "mercearia"
+  },
+  "Seasoned Rice Vinegar": {
+    "nome": "Vinagre de arroz temperado",
+    "categoria": "mercearia"
+  },
+  "Napa Cabbage": {
+    "nome": "Couve chinesa",
+    "categoria": "frescos"
+  },
+  "Cilantro Leaves": {
+    "nome": "Folhas de coentros",
+    "categoria": "frescos"
+  },
+  "Silken Tofu": {
+    "nome": "Tofu sedoso",
+    "categoria": "mercearia"
+  },
+  "Chinese Sesame Sauce": {
+    "nome": "Pasta de sésamo chinesa",
+    "categoria": "mercearia"
+  },
+  "Unsalted Beef Stock": {
+    "nome": "Caldo de carne sem sal",
+    "categoria": "mercearia"
+  },
+  "Shaoxing Wine": {
+    "nome": "Vinho de Shaoxing",
+    "categoria": "mercearia"
+  },
+  "Mung Bean Sprouts": {
+    "nome": "Rebentos de feijão-mungo",
+    "categoria": "frescos"
+  },
+  "Chinese Long Beans": {
+    "nome": "Feijão-espargo",
+    "categoria": "frescos"
+  },
+  "Dried Chillies": {
+    "nome": "Malaguetas secas",
+    "categoria": "mercearia"
+  },
+  "Chicken Bouillon Powder": {
+    "nome": "Caldo de galinha em pó",
+    "categoria": "mercearia"
+  },
+  "Egg Roll Wrappers": {
+    "nome": "Folhas para crepes chineses",
+    "categoria": "mercearia"
+  },
+  "Plum Sauce": {
+    "nome": "Molho de ameixa",
+    "categoria": "mercearia"
+  },
+  "Chilli Bean Paste": {
+    "nome": "Pasta de feijão picante",
+    "categoria": "mercearia"
+  },
+  "Snow Peas": {
+    "nome": "Ervilhas de quebrar",
+    "categoria": "frescos"
+  },
+  "Pineapple Chunks": {
+    "nome": "Ananás em pedaços",
+    "categoria": "mercearia"
+  },
+  "Pineapple Juice": {
+    "nome": "Sumo de ananás",
+    "categoria": "mercearia"
+  },
+  "Dried Shrimp": {
+    "nome": "Camarão seco",
+    "categoria": "peixe"
+  },
+  "Buckwheat Flour": {
+    "nome": "Farinha de trigo-sarraceno",
+    "categoria": "mercearia"
+  },
+  "Split Peas": {
+    "nome": "Ervilhas partidas",
+    "categoria": "mercearia"
+  },
+  "Ground Sugar": {
+    "nome": "Açúcar em pó",
+    "categoria": "mercearia"
+  },
+  "Speculaas Spice Mix": {
+    "nome": "Especiarias speculaas",
+    "categoria": "mercearia"
+  },
+  "Almond Paste": {
+    "nome": "Pasta de amêndoa",
+    "categoria": "mercearia"
+  },
+  "Dutch Stroop": {
+    "nome": "Xarope holandês (stroop)",
+    "categoria": "mercearia"
+  },
+  "Coconut Oil": {
+    "nome": "Óleo de coco",
+    "categoria": "mercearia"
+  },
+  "Vegetable Millk": {
+    "nome": "Bebida vegetal",
+    "categoria": "laticinios"
+  },
+  "Dessert Rice": {
+    "nome": "Arroz para doces",
+    "categoria": "mercearia"
+  },
+  "Nougatine": {
+    "nome": "Nogado",
+    "categoria": "mercearia"
+  },
+  "Ground Turmeric": {
+    "nome": "Açafrão-da-índia moído",
+    "categoria": "mercearia"
+  },
+  "Ground Walnuts": {
+    "nome": "Nozes moídas",
+    "categoria": "mercearia"
+  },
+  "Light Raisins": {
+    "nome": "Passas claras",
+    "categoria": "mercearia"
+  },
+  "Mung Beans": {
+    "nome": "Feijão-mungo",
+    "categoria": "mercearia"
+  },
+  "Dried Dill": {
+    "nome": "Endro seco",
+    "categoria": "mercearia"
+  },
+  "Strained Yoghurt": {
+    "nome": "Iogurte coado",
+    "categoria": "laticinios"
+  },
+  "Pickled Grape Leaves": {
+    "nome": "Folhas de videira em conserva",
+    "categoria": "mercearia"
+  },
+  "Morning Glory": {
+    "nome": "Espinafre-de-água",
+    "categoria": "frescos"
+  },
+  "Tempura Flour": {
+    "nome": "Farinha para tempura",
+    "categoria": "mercearia"
+  },
+  "Rice Flour": {
+    "nome": "Farinha de arroz",
+    "categoria": "mercearia"
+  },
+  "Wheat Flour": {
+    "nome": "Farinha de trigo",
+    "categoria": "mercearia"
+  },
+  "Kampot Pepper": {
+    "nome": "Pimenta de Kampot",
+    "categoria": "mercearia"
+  },
+  "Beef Tenderloin": {
+    "nome": "Lombo de vaca",
+    "categoria": "talho"
+  },
+  "Sticky Rice Flour": {
+    "nome": "Farinha de arroz glutinoso",
+    "categoria": "mercearia"
+  },
+  "Pandan Leaves": {
+    "nome": "Folhas de pandan",
+    "categoria": "frescos"
+  },
+  "Taro": {
+    "nome": "Taro",
+    "categoria": "frescos"
+  },
+  "Longan": {
+    "nome": "Longan",
+    "categoria": "frescos"
+  },
+  "Coconut": {
+    "nome": "Coco",
+    "categoria": "frescos"
+  },
+  "Pickled Scallion Heads": {
+    "nome": "Cebolinhas em conserva",
+    "categoria": "mercearia"
+  },
+  "Pickled Scallion Head Brine": {
+    "nome": "Salmoura de cebolinhas em conserva",
+    "categoria": "mercearia"
+  },
+  "Kaffir Lime": {
+    "nome": "Lima kaffir",
+    "categoria": "frescos"
+  },
+  "Kaffir Lime Leaves": {
+    "nome": "Folhas de lima kaffir",
+    "categoria": "frescos"
+  },
+  "Plantain": {
+    "nome": "Banana-pão",
+    "categoria": "frescos"
+  },
+  "Tapioca": {
+    "nome": "Tapioca",
+    "categoria": "mercearia"
+  },
+  "Sour Pork Sausage": {
+    "nome": "Salsicha de porco fermentada",
+    "categoria": "talho"
+  },
+  "Pickled Garlics": {
+    "nome": "Alho em conserva",
+    "categoria": "mercearia"
+  },
+  "Hot Mint": {
+    "nome": "Hortelã vietnamita",
+    "categoria": "frescos"
+  },
+  "Vegetables": {
+    "nome": "Legumes",
+    "categoria": "frescos"
+  },
+  "Unsalted Peanuts": {
+    "nome": "Amendoins sem sal",
+    "categoria": "mercearia"
+  },
+  "Corn On The Cob": {
+    "nome": "Maçaroca de milho",
+    "categoria": "frescos"
+  },
+  "Grapefruit": {
+    "nome": "Toranja",
+    "categoria": "frescos"
+  },
+  "Mango": {
+    "nome": "Manga",
+    "categoria": "frescos"
+  },
+  "Ground Mahleb": {
+    "nome": "Mahleb moído",
+    "categoria": "mercearia"
+  },
+  "Tobasco Sauce": {
+    "nome": "Molho Tabasco",
+    "categoria": "mercearia"
+  },
+  "Smoked Ham": {
+    "nome": "Fiambre fumado",
+    "categoria": "talho"
+  },
+  "Parsnips": {
+    "nome": "Pastinaga",
+    "categoria": "frescos"
+  },
+  "Lamb Fat": {
+    "nome": "Gordura de borrego",
+    "categoria": "talho"
+  },
+  "Grits": {
+    "nome": "Sêmola de milho",
+    "categoria": "mercearia"
+  },
+  "Shatkora": {
+    "nome": "Shatkora (citrino)",
+    "categoria": "frescos"
+  },
+  "Beef Shoulder": {
+    "nome": "Pá de vaca",
+    "categoria": "talho"
+  },
+  "Panch Poran": {
+    "nome": "Panch phoron",
+    "categoria": "mercearia"
+  },
+  "Daikon Radish": {
+    "nome": "Rabanete daikon",
+    "categoria": "frescos"
+  },
+  "Date Molasses": {
+    "nome": "Melaço de tâmara",
+    "categoria": "mercearia"
+  },
+  "Breadfruit": {
+    "nome": "Fruta-pão",
+    "categoria": "frescos"
+  },
+  "Ground Mustard": {
+    "nome": "Mostarda em pó",
+    "categoria": "mercearia"
+  },
+  "Banana Leaves": {
+    "nome": "Folhas de bananeira",
+    "categoria": "frescos"
+  },
+  "Pigs Trotters": {
+    "nome": "Pés de porco",
+    "categoria": "talho"
+  },
+  "Red Pepper Sauce": {
+    "nome": "Molho de pimento vermelho",
+    "categoria": "mercearia"
+  },
+  "Evaporated Milk": {
+    "nome": "Leite evaporado",
+    "categoria": "mercearia"
+  },
+  "Ground Onion": {
+    "nome": "Cebola em pó",
+    "categoria": "mercearia"
+  },
+  "Sirop De Liège": {
+    "nome": "Xarope de Liège",
+    "categoria": "mercearia"
+  },
+  "Frogs Legs": {
+    "nome": "Pernas de rã",
+    "categoria": "talho"
+  },
+  "Pork Cheeks": {
+    "nome": "Bochechas de porco",
+    "categoria": "talho"
+  },
+  "Pumpkin Puree": {
+    "nome": "Puré de abóbora",
+    "categoria": "mercearia"
+  },
+  "Black Eyed Peas": {
+    "nome": "Feijão-frade",
+    "categoria": "mercearia"
+  },
+  "Palm Hearts": {
+    "nome": "Palmitos",
+    "categoria": "mercearia"
+  },
+  "Summer Savoury": {
+    "nome": "Segurelha",
+    "categoria": "frescos"
+  },
+  "Cottage Cheese": {
+    "nome": "Queijo cottage",
+    "categoria": "laticinios"
+  },
+  "Red Curry Paste": {
+    "nome": "Pasta de caril vermelho",
+    "categoria": "mercearia"
+  },
+  "Prahok": {
+    "nome": "Pasta de peixe (prahok)",
+    "categoria": "mercearia"
+  },
+  "Glutinous Rice": {
+    "nome": "Arroz glutinoso",
+    "categoria": "mercearia"
+  },
+  "Mung Bean Paste": {
+    "nome": "Pasta de feijão-mungo",
+    "categoria": "mercearia"
+  },
+  "Conchs": {
+    "nome": "Búzios",
+    "categoria": "peixe"
+  },
+  "Beets": {
+    "nome": "Beterrabas",
+    "categoria": "frescos"
+  },
+  "Cassava": {
+    "nome": "Mandioca",
+    "categoria": "frescos"
+  },
+  "Crab Meay": {
+    "nome": "Carne de caranguejo",
+    "categoria": "peixe"
+  },
+  "Lobster": {
+    "nome": "Lavagante",
+    "categoria": "peixe"
+  },
+  "Palm Butter": {
+    "nome": "Manteiga de palma",
+    "categoria": "mercearia"
+  },
+  "Zapallo Squash": {
+    "nome": "Abóbora zapallo",
+    "categoria": "frescos"
+  },
+  "Panquehue Cheese": {
+    "nome": "Queijo panquehue",
+    "categoria": "laticinios"
+  },
+  "Swiss Cheese": {
+    "nome": "Queijo suíço",
+    "categoria": "laticinios"
+  },
+  "Great Northern Beans": {
+    "nome": "Feijão branco graúdo",
+    "categoria": "mercearia"
+  },
+  "Lima Beans": {
+    "nome": "Feijão-de-lima",
+    "categoria": "mercearia"
+  },
+  "Banana Pepper": {
+    "nome": "Pimento banana",
+    "categoria": "frescos"
+  },
+  "Farmers Cheese": {
+    "nome": "Queijo fresco de quinta",
+    "categoria": "laticinios"
+  },
+  "Habanero Pepper": {
+    "nome": "Malagueta habanero",
+    "categoria": "frescos"
+  },
+  "Sazon Goya With Azafran": {
+    "nome": "Tempero Sazón Goya com açafrão",
+    "categoria": "mercearia"
+  },
+  "Achiote Seeds": {
+    "nome": "Sementes de urucum",
+    "categoria": "mercearia"
+  },
+  "Queso Fresco": {
+    "nome": "Queijo fresco",
+    "categoria": "laticinios"
+  },
+  "Alinos Sauce": {
+    "nome": "Molho aliños",
+    "categoria": "mercearia"
+  },
+  "Raw Yucca": {
+    "nome": "Mandioca crua",
+    "categoria": "frescos"
+  },
+  "Flank Steak": {
+    "nome": "Fraldinha",
+    "categoria": "talho"
+  },
+  "Achiote Paste": {
+    "nome": "Pasta de urucum",
+    "categoria": "mercearia"
+  },
+  "Salsa Lizano": {
+    "nome": "Molho Lizano",
+    "categoria": "mercearia"
+  },
+  "Maria Cookies": {
+    "nome": "Bolachas Maria",
+    "categoria": "mercearia"
+  },
+  "Cafe La Llave": {
+    "nome": "Café La Llave",
+    "categoria": "mercearia"
+  },
+  "Pimento Stuffed Olives": {
+    "nome": "Azeitonas recheadas com pimento",
+    "categoria": "mercearia"
+  },
+  "Ground Black Pepper": {
+    "nome": "Pimenta preta moída",
+    "categoria": "mercearia"
+  },
+  "Cuban Bread": {
+    "nome": "Pão cubano",
+    "categoria": "mercearia"
+  },
+  "Deli Ham": {
+    "nome": "Fiambre",
+    "categoria": "talho"
+  },
+  "Yuca": {
+    "nome": "Mandioca",
+    "categoria": "frescos"
+  },
+  "Cooking Apples": {
+    "nome": "Maçãs para cozinhar",
+    "categoria": "frescos"
+  },
+  "Vanilla Powder": {
+    "nome": "Baunilha em pó",
+    "categoria": "mercearia"
+  },
+  "Coarse Salt": {
+    "nome": "Sal grosso",
+    "categoria": "mercearia"
+  },
+  "Rye Grain": {
+    "nome": "Grão de centeio",
+    "categoria": "mercearia"
+  },
+  "Dark Beer": {
+    "nome": "Cerveja preta",
+    "categoria": "mercearia"
+  },
+  "Seeds": {
+    "nome": "Sementes",
+    "categoria": "mercearia"
+  },
+  "Rye Flour": {
+    "nome": "Farinha de centeio",
+    "categoria": "mercearia"
+  },
+  "Dried Sorrel": {
+    "nome": "Flor de hibisco seca",
+    "categoria": "mercearia"
+  },
+  "Sorrel Jam": {
+    "nome": "Doce de hibisco",
+    "categoria": "mercearia"
+  },
+  "Codfish Bulljaw": {
+    "nome": "Bacalhau desfiado (bulljaw)",
+    "categoria": "peixe"
+  },
+  "Farine": {
+    "nome": "Farinha de mandioca",
+    "categoria": "mercearia"
+  },
+  "Cassava Flour": {
+    "nome": "Farinha de mandioca",
+    "categoria": "mercearia"
+  },
+  "Ice Cubes": {
+    "nome": "Cubos de gelo",
+    "categoria": "outros"
+  },
+  "Cocoy Banana": {
+    "nome": "Banana verde (cocoy)",
+    "categoria": "frescos"
+  },
+  "Green Papaya": {
+    "nome": "Papaia verde",
+    "categoria": "frescos"
+  },
+  "Sweet Quark": {
+    "nome": "Quark doce",
+    "categoria": "laticinios"
+  },
+  "Sour Milk": {
+    "nome": "Leite azedo",
+    "categoria": "laticinios"
+  },
+  "Canned Beans": {
+    "nome": "Feijão em lata",
+    "categoria": "mercearia"
+  },
+  "Gingerbread Spice": {
+    "nome": "Especiarias de gengibre",
+    "categoria": "mercearia"
+  },
+  "Ground Chicken": {
+    "nome": "Carne de frango picada",
+    "categoria": "talho"
+  }
+}

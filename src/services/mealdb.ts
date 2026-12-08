@@ -69,3 +69,15 @@ export function getIngredients(meal: Meal): { ingredient: string; measure: strin
   }
   return result;
 }
+
+/** TheMealDB writes multi-word ingredients with underscores (`Chicken_Breast`). */
+export async function getMealsByIngredient(ingredient: string): Promise<MealSummary[]> {
+  const name = ingredient.trim().split(/\s+/).map(encodeURIComponent).join('_');
+  const data = await get<{ meals: MealSummary[] | null }>(`/filter.php?i=${name}`);
+  return data.meals ?? [];
+}
+
+export async function getMealsByArea(area: string): Promise<MealSummary[]> {
+  const data = await get<{ meals: MealSummary[] | null }>(`/filter.php?a=${encodeURIComponent(area)}`);
+  return data.meals ?? [];
+}

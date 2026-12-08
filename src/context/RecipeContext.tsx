@@ -1,13 +1,22 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
+import { getSearchVocabulary } from '../data/searchVocabulary';
+import { parseQuery, runSearch } from '../lib/ptSearch';
+import { createSearchApi } from '../lib/searchApi';
 import {
   Category,
   Meal,
   MealSummary,
   getCategories,
+  getMealsByArea,
   getMealsByCategory,
+  getMealsByIngredient,
   getRandomMeal,
   searchMeals,
 } from '../services/mealdb';
+
+// Portuguese search (spec 5.2): each term becomes TheMealDB requests by name,
+// ingredient, category or cuisine; recipes matching more terms come first.
+const searchApi = createSearchApi({ searchMeals, getMealsByIngredient, getMealsByCategory, getMealsByArea });
 
 interface RecipeState {
   query: string;
@@ -51,7 +60,7 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
 
   const search = useCallback(async (q: string) => {
     await withLoading(async () => {
-      const meals = await searchMeals(q);
+      const meals = await runSearch(parseQuery(q, getSearchVocabulary()), searchApi);
       setResults(meals);
     });
   }, [withLoading]);
