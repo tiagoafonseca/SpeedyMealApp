@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Radius } from '../constants/theme';
+import { resendLoginCode, verifyLoginCode } from '../lib/loginCode';
 import { CODE_LENGTH, resendSignupCode, sanitizeCode, verifySignupCode } from '../lib/signupCode';
 import { supabase } from '../lib/supabase';
 import { AuthStackParamList } from '../navigation/types';
@@ -23,7 +24,7 @@ type Props = NativeStackScreenProps<AuthStackParamList, 'VerifyCode'>;
 const RESEND_WAIT_SECONDS = 60;
 
 export default function VerifyCodeScreen({ route, navigation }: Props) {
-  const { email, sendOnOpen } = route.params;
+  const { email, sendOnOpen, mode } = route.params;
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +46,7 @@ export default function VerifyCodeScreen({ route, navigation }: Props) {
     setError(null);
     setInfo(null);
     setWait(RESEND_WAIT_SECONDS);
-    const err = await resendSignupCode(supabase.auth, email);
+    const err = await (mode === 'login' ? resendLoginCode : resendSignupCode)(supabase.auth, email);
     if (err) setError(err);
     else setInfo('Enviámos-te um novo código.');
   }
@@ -55,7 +56,7 @@ export default function VerifyCodeScreen({ route, navigation }: Props) {
     setError(null);
     setInfo(null);
     setLoading(true);
-    const err = await verifySignupCode(supabase.auth, email, value);
+    const err = await (mode === 'login' ? verifyLoginCode : verifySignupCode)(supabase.auth, email, value);
     // On success AuthContext gets the session and the navigator replaces this screen.
     if (err) {
       setError(err);
@@ -82,7 +83,7 @@ export default function VerifyCodeScreen({ route, navigation }: Props) {
 
         <Text style={styles.title}>Introduz o código</Text>
         <Text style={styles.subtitle}>
-          Enviámos um código de {CODE_LENGTH} dígitos para <Text style={styles.email}>{email}</Text>
+          Enviámos um código de {CODE_LENGTH} dígitos para <Text style={styles.email}>{email}</Text>. É válido durante 10 minutos.
         </Text>
 
         {error ? (

@@ -7,7 +7,8 @@ export type AuthStackParamList = {
   Onboarding: undefined;
   Auth: { mode: 'login' | 'signup' };
   ForgotPassword: undefined;
-  VerifyCode: { email: string; sendOnOpen?: boolean };
+  /** `login`: second step of signing in; otherwise it confirms a new account. */
+  VerifyCode: { email: string; sendOnOpen?: boolean; mode?: 'login' };
 };
 
 // Profile has no tab: it opens from the icon in the Home header (spec 5.2).

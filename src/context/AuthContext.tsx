@@ -1,8 +1,8 @@
 import { Session, User } from '@supabase/supabase-js';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { authMessage } from '../lib/authMessages';
-import { isEmailNotConfirmed } from '../lib/signupCode';
-import { supabase } from '../lib/supabase';
+import { requestLoginCode } from '../lib/loginCode';
+import { createPasswordCheck, supabase } from '../lib/supabase';
 
 interface AuthState {
   user: User | null;
@@ -44,11 +44,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     email: string,
     password: string,
   ): Promise<{ error: string | null; needsConfirmation: boolean }> {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return {
-      error: authMessage(error, 'Não foi possível entrar. Tenta de novo.'),
-      needsConfirmation: isEmailNotConfirmed(error),
-    };
+    // Only emails the code: the session starts when it is verified (spec 5.8).
+    return requestLoginCode(createPasswordCheck().auth, supabase.auth, email, password);
   }
 
   async function signUp(

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { requestLoginCode, verifyLoginCode } from '../src/lib/loginCode.ts';
+import { requestLoginCode, resendLoginCode, verifyLoginCode } from '../src/lib/loginCode.ts';
 
 // Stands in for supabase.auth: records each call; `errors` sets one method's error.
 function fakeAuth(errors = {}) {
@@ -18,43 +18,62 @@ function fakeAuth(errors = {}) {
   };
 }
 
-test('requestLoginCode checks the password, drops that session, then emails a code', async () => {
-  const auth = fakeAuth();
+// The password is checked by `password`, a client that stores nothing; `app` is the app's client.
+const request = (password, app, secret = 'segredo123') => requestLoginCode(password, app, 'ana@example.com', secret);
+const names = (auth) => auth.calls.map(([name]) => name);
 
-  const error = await requestLoginCode(auth, 'ana@example.com', 'segredo123');
+test('requestLoginCode checks the password apart from the app, then emails a code', async () => {
+  const password = fakeAuth();
+  const app = fakeAuth();
 
-  assert.equal(error, null);
-  assert.deepEqual(auth.calls, [
+  assert.deepEqual(await request(password, app), { error: null, needsConfirmation: false });
+
+  assert.deepEqual(password.calls, [
     ['signInWithPassword', { email: 'ana@example.com', password: 'segredo123' }],
     ['signOut', { scope: 'local' }],
-    ['signInWithOtp', { email: 'ana@example.com', options: { shouldCreateUser: false } }],
   ]);
+  assert.deepEqual(app.calls, [['signInWithOtp', { email: 'ana@example.com', options: { shouldCreateUser: false } }]]);
 });
 
 test('requestLoginCode stops at a wrong password', async () => {
-  const auth = fakeAuth({ signInWithPassword: { code: 'invalid_credentials', message: 'Invalid login credentials' } });
+  const password = fakeAuth({ signInWithPassword: { code: 'invalid_credentials', message: 'Invalid login credentials' } });
+  const app = fakeAuth();
 
-  const error = await requestLoginCode(auth, 'ana@example.com', 'errada');
+  assert.deepEqual(await request(password, app, 'errada'), {
+    error: 'Email ou password incorretos.',
+    needsConfirmation: false,
+  });
+  assert.deepEqual(names(password), ['signInWithPassword']);
+  assert.deepEqual(app.calls, []);
+});
 
-  assert.equal(error, 'Email ou password incorretos.');
-  assert.deepEqual(auth.calls.map(([name]) => name), ['signInWithPassword']);
+test('requestLoginCode reports an account that still has to be confirmed', async () => {
+  const password = fakeAuth({ signInWithPassword: { code: 'email_not_confirmed', message: 'Email not confirmed' } });
+  const app = fakeAuth();
+
+  assert.equal((await request(password, app)).needsConfirmation, true);
+  assert.deepEqual(app.calls, []);
 });
 
 test('requestLoginCode sends no code when the password session cannot be dropped', async () => {
-  const auth = fakeAuth({ signOut: { message: 'network error' } });
+  const password = fakeAuth({ signOut: { message: 'network error' } });
+  const app = fakeAuth();
 
-  const error = await requestLoginCode(auth, 'ana@example.com', 'segredo123');
-
-  assert.notEqual(error, null);
-  assert.deepEqual(auth.calls.map(([name]) => name), ['signInWithPassword', 'signOut']);
+  assert.notEqual((await request(password, app)).error, null);
+  assert.deepEqual(app.calls, []);
 });
 
 test('requestLoginCode explains the email rate limit', async () => {
-  const auth = fakeAuth({ signInWithOtp: { code: 'over_email_send_rate_limit', message: 'rate limit' } });
+  const app = fakeAuth({ signInWithOtp: { code: 'over_email_send_rate_limit', message: 'rate limit' } });
 
-  const error = await requestLoginCode(auth, 'ana@example.com', 'segredo123');
+  assert.equal((await request(fakeAuth(), app)).error, 'Demasiados emails. Espera um minuto e tenta de novo.');
+});
 
-  assert.equal(error, 'Demasiados emails. Espera um minuto e tenta de novo.');
+test('resendLoginCode emails a new code without creating accounts', async () => {
+  const app = fakeAuth();
+
+  assert.equal(await resendLoginCode(app, 'ana@example.com'), null);
+  assert.deepEqual(app.calls, [['signInWithOtp', { email: 'ana@example.com', options: { shouldCreateUser: false } }]]);
 });
 
 test('verifyLoginCode verifies the code as an email login', async () => {

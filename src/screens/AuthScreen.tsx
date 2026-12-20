@@ -81,8 +81,9 @@ export default function AuthScreen({ route, navigation }: Props) {
         navigation.navigate('VerifyCode', { email: email.trim(), sendOnOpen: true });
       } else if (err) {
         setError(err);
+      } else {
+        navigation.navigate('VerifyCode', { email: email.trim(), mode: 'login' });
       }
-      // On success AuthContext updates session → navigator switches to AppStack automatically
     } else {
       const { error: err, needsConfirmation } = await signUp(email.trim(), password);
       if (err) {
