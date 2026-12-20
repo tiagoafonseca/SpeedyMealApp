@@ -1,207 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reset Password – SpeedyMeal</title>
+  <meta name="theme-color" content="#E8572A" />
+  <title>Nova password | SpeedyMeal</title>
+  <meta name="description" content="Define uma nova password para a tua conta SpeedyMeal." />
+  <link rel="icon" type="image/png" href="./favicon.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Hallmark · redesign: full · shape: app screen · genre: editorial · theme: brand (logo and app) · nav: none · footer: none · hero: brand panel beside the form · job: sign up · signature: the whisk that turns into an arrow */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a one-form page has little to argue; the brand panel carries the tone */
+/* Hallmark · dismissed 40 · the brand panel holds only large text (24px and 19px, bold), which needs 3:1; the accent is the app orange, by request */
+:root {
+  --color-accent: #E8572A;
+  --color-accent-ink: #FFFDF7;
+  --color-cream: #FFF9EA;
+  --color-field: #FFFDF7;
+  --color-ink: #2B1A12;
+  --color-muted: #7A675C;
+  --color-line: #EBDCC3;
+  --color-error-ink: #8F1D12;
+  --color-error-bg: #FBE4DC;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --radius-field: 14px;
+  --radius-button: 16px;
+}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: #FAFAFA;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      color: #1A1A1A;
-    }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+input { caret-color: var(--color-accent); }
 
-    .card {
-      background: #FFFFFF;
-      border-radius: 24px;
-      padding: 40px 32px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
-    }
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
 
-    /* Logo */
-    .logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 32px;
-      gap: 12px;
-    }
-    .logo-wrap img {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-    }
-    .logo-wrap span {
-      font-size: 20px;
-      font-weight: 700;
-      color: #1A1A1A;
-    }
+.brand {
+  background: var(--color-accent);
+  color: var(--color-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+.brand img { width: 72px; height: auto; }
+.brand-name { font-size: 24px; font-weight: 700; }
+.brand-line { display: none; }
 
-    /* Headings */
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      color: #1A1A1A;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #8A8A8A;
-      line-height: 1.5;
-      margin-bottom: 28px;
-    }
+main {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg);
+}
 
-    /* Fields */
-    .field { margin-bottom: 16px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: #8A8A8A;
-      margin-bottom: 6px;
-    }
-    .field input {
-      width: 100%;
-      background: #F8F8F8;
-      border: 1.5px solid #EBEBEB;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 15px;
-      color: #1A1A1A;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .field input:focus { border-color: #E8572A; }
+h1, h2 {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--space-sm);
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.subtitle, .state p { font-size: 16px; line-height: 1.6; color: var(--color-muted); }
+.subtitle { margin-bottom: var(--space-xl); }
 
-    /* Button */
-    button {
-      width: 100%;
-      background: #E8572A;
-      color: #FFFFFF;
-      border: none;
-      border-radius: 16px;
-      padding: 16px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: opacity 0.2s;
-    }
-    button:hover { opacity: 0.88; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
+.field { margin-bottom: var(--space-md); }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: var(--space-xs); }
+.field input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-ink);
+  background: var(--color-field);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-field);
+  padding: var(--space-md);
+}
+.field input::placeholder { color: var(--color-muted); }
+.field input:hover { border-color: var(--color-accent); }
+.field input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 
-    /* Banners */
-    .banner {
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-    .banner.error { background: #FEE2E2; color: #DC2626; }
-    .banner.info  { background: #DCFCE7; color: #16A34A; }
-    .banner { display: none; }
-    .banner.visible { display: block; }
+button {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  border: 0;
+  border-radius: var(--radius-button);
+  padding: var(--space-md);
+  margin-top: var(--space-xs);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+button:hover { opacity: 0.9; }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Success state */
-    .success-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-    .success-wrap.visible { display: flex; }
-    .success-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 36px;
-      background: #FDE8DC;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-    .success-wrap h2 { font-size: 22px; font-weight: 700; }
-    .success-wrap p { font-size: 14px; color: #8A8A8A; line-height: 1.6; }
+.banner {
+  display: none;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: var(--radius-field);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.banner.visible { display: block; }
+.banner.error { background: var(--color-error-bg); color: var(--color-error-ink); }
 
-    /* Expired state */
-    .expired-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-    .expired-wrap.visible { display: flex; }
-    .expired-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 36px;
-      background: #FEE2E2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-    .expired-wrap h2 { font-size: 22px; font-weight: 700; }
-    .expired-wrap p { font-size: 14px; color: #8A8A8A; line-height: 1.6; }
+.state { display: none; }
+.state.visible { display: block; }
+
+@media (min-width: 860px) {
+  body { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .brand { flex-direction: column; gap: var(--space-lg); padding: var(--space-2xl); text-align: center; }
+  .brand img { width: min(320px, 70%); }
+  .brand-name { font-size: 48px; font-weight: 800; }
+  .brand-line { display: block; font-size: 19px; font-weight: 700; line-height: 1.5; max-width: 28ch; }
+  main { align-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active { transform: none; }
+}
   </style>
 </head>
 <body>
-  <div class="card">
+  <header class="brand">
+    <img src="./logo-mark.png" alt="" width="320" height="260" />
+    <p class="brand-name">SpeedyMeal</p>
+    <p class="brand-line">Nunca mais fiques sem saber o que comer.</p>
+  </header>
 
-    <div class="logo-wrap">
-      <img src="./wand-icon.png" alt="SpeedyMeal" />
-      <span>SpeedyMeal</span>
-    </div>
-
+  <main>
     <!-- Expired state -->
-    <div class="expired-wrap" id="expiredState">
-      <div class="expired-icon">⚠️</div>
-      <h2>Link expired</h2>
-      <p>This reset link is no longer valid.<br/>Please request a new one from the app.</p>
+    <div class="state" id="expiredState">
+      <h2>Link expirado</h2>
+      <p>Este link de recuperação já não é válido. Pede um novo na app.</p>
     </div>
 
     <!-- Form state -->
     <div id="formState">
-      <h1>New password</h1>
-      <p class="subtitle">Enter your new password below. Make it at least 6 characters.</p>
+      <h1>Nova password</h1>
+      <p class="subtitle">Escolhe uma com pelo menos 6 caracteres.</p>
 
-      <div class="banner error" id="errorBanner"></div>
+      <div class="banner error" id="errorBanner" role="alert"></div>
 
       <div class="field">
-        <label>New Password</label>
-        <input type="password" id="password" placeholder="Min. 6 characters" />
+        <label for="password">Nova password</label>
+        <input type="password" id="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
       </div>
       <div class="field">
-        <label>Confirm Password</label>
-        <input type="password" id="confirmPassword" placeholder="Repeat new password" />
+        <label for="confirmPassword">Confirmar password</label>
+        <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Repete a nova password" />
       </div>
 
-      <button id="submitBtn" onclick="handleSubmit()">Update Password</button>
+      <button id="submitBtn" type="button" onclick="handleSubmit()">Guardar password</button>
     </div>
 
     <!-- Success state -->
-    <div class="success-wrap" id="successState">
-      <div class="success-icon">✓</div>
-      <h2>Password updated!</h2>
-      <p>Your password has been changed successfully.<br/>Go back to the SpeedyMeal app and log in.</p>
+    <div class="state" id="successState" role="status">
+      <h2>Password atualizada</h2>
+      <p>Já podes voltar à app SpeedyMeal e iniciar sessão.</p>
     </div>
-
-  </div>
+  </main>
 
   <script>
     const SUPABASE_URL  = 'https://umzguideuxcypcnimypx.supabase.co';
@@ -226,7 +207,7 @@
     } else {
       const btn = document.getElementById('submitBtn');
       btn.disabled    = true;
-      btn.textContent = 'Loading…';
+      btn.textContent = 'A carregar…';
       client.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
         .then(({ error }) => {
           if (error) {
@@ -235,7 +216,7 @@
           } else {
             sessionReady = true;
             btn.disabled    = false;
-            btn.textContent = 'Update Password';
+            btn.textContent = 'Guardar password';
           }
         });
     }
@@ -250,26 +231,32 @@
       document.getElementById('errorBanner').classList.remove('visible');
     }
 
+    function mensagemDeErro(error) {
+      if (error.code === 'same_password') return 'A nova password tem de ser diferente da atual.';
+      if (error.code === 'weak_password') return 'Essa password é demasiado fraca. Escolhe outra.';
+      return 'Não foi possível guardar a password. Pede um novo link na app e tenta outra vez.';
+    }
+
     async function handleSubmit() {
       if (!sessionReady) return;
       hideError();
       const password        = document.getElementById('password').value;
       const confirmPassword = document.getElementById('confirmPassword').value;
 
-      if (!password) { showError('Please enter a new password.'); return; }
-      if (password.length < 6) { showError('Password must be at least 6 characters.'); return; }
-      if (password !== confirmPassword) { showError('Passwords do not match.'); return; }
+      if (!password) { showError('Escreve uma nova password.'); return; }
+      if (password.length < 6) { showError('A password tem de ter pelo menos 6 caracteres.'); return; }
+      if (password !== confirmPassword) { showError('As passwords não coincidem.'); return; }
 
       const btn = document.getElementById('submitBtn');
       btn.disabled    = true;
-      btn.textContent = 'Updating…';
+      btn.textContent = 'A guardar…';
 
       const { error } = await client.auth.updateUser({ password });
 
       if (error) {
-        showError(error.message);
+        showError(mensagemDeErro(error));
         btn.disabled    = false;
-        btn.textContent = 'Update Password';
+        btn.textContent = 'Guardar password';
       } else {
         document.getElementById('formState').style.display  = 'none';
         document.getElementById('successState').classList.add('visible');
