@@ -271,6 +271,11 @@ conversão**, e é mostrada em PT-PT.
   "2 chávenas", "1 libra", "3 dentes"); medidas de cozinha com frações
   ("½ chávena", "1 ½ chávenas"); `g` e `ml` em números inteiros; `kg`, `l`,
   `oz` e `lb` com vírgula decimal ("1,5 kg").
+- Ao escalar, as medidas de cozinha (chávenas, colheres, dentes, contagens…)
+  arredondam à fração mais próxima (¼, ⅓, ½, ⅔, ¾ ou número inteiro), e o
+  singular/plural segue o valor arredondado ("1,1 colher" → "1 colher de sopa").
+  Uma quantidade pequena nunca chega a zero: o mínimo é ⅛ ("⅛ colher de chá").
+- O seletor de porções vai de 1 a 20 e começa nas porções-base da receita.
 - A comparação de nomes de ingredientes ignora maiúsculas/minúsculas e
   espaços, e tolera plural simples (ex.: `egg`/`eggs`).
 
@@ -534,7 +539,18 @@ o autor aceitar.
 - A pesquisa da tab Rápidas usa a mesma pesquisa em português sobre toda a API e
   fica só com as receitas da lista Rápidas, pela ordem da pesquisa. Filtros:
   "Até 10 min", "Até 15 min", dificuldade e as tags que a lista usa.
-- Até à fase 5, a tab Meal Prep mostra um ecrã "Em breve".
+- Escolher uma receita no seletor do Meal Prep planeia-a logo com as
+  porções-base; as porções mudam-se depois, tocando na ranhura.
+- Antes de pesquisar, o seletor sugere os favoritos e as receitas curadas.
+- "Adicionar ao plano" (Detalhe) oferece os próximos 14 dias e sugere a primeira
+  refeição livre que ainda não passou.
+- Uma receita aberta a partir do plano abre com as porções planeadas.
+- A lista de compras cobre a semana inteira, incluindo os dias já passados. Se
+  faltar rede para uma das receitas, mostra erro em vez de uma lista incompleta.
+- Um item marcado continua marcado se o plano mudar e a quantidade aumentar (a
+  marca é por semana e ingrediente, 5.1).
+- O botão Surpreende-me também se esconde no seletor de receitas e na lista de
+  compras.
 - Em desenvolvimento, `EXPO_PUBLIC_MOSTRAR_RASCUNHOS=1` (em `.env.local`) mostra
   também as receitas com `revisto: false`, para testar os ecrãs antes da revisão.
   Não tem efeito em builds de produção (`__DEV__`).

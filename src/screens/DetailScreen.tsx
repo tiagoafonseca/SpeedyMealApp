@@ -11,11 +11,14 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AddToPlanSheet from '../components/AddToPlanSheet';
+import PorcoesStepper from '../components/PorcoesStepper';
+import PrimaryButton from '../components/PrimaryButton';
 import { Colors, Radius } from '../constants/theme';
 import { useFavourites } from '../context/FavouritesContext';
 import { getRecipeMeta } from '../data/curatedRecipes';
 import { categoriaNome, cozinhaNome, ingredientInfo } from '../data/translations';
-import { translateMeasure } from '../lib/quantities';
+import { measureLines, porcoesLabel } from '../lib/porcoes';
 import { conservacaoText, dificuldadeLabel, formatTempo, tagLabel } from '../lib/recipeLabels';
 import { Meal, getIngredients, getMealById } from '../services/mealdb';
 import { HomeStackParamList } from '../navigation/types';
@@ -40,16 +43,26 @@ function parseSteps(instructions: string): string[] {
 }
 
 export default function DetailScreen({ route, navigation }: Props) {
-  const { id } = route.params;
+  const { id, porcoes: porcoesPlaneadas } = route.params;
   const [meal, setMeal] = useState<Meal | null>(null);
   const [loading, setLoading] = useState(true);
   const { isFavourite, toggleFavourite } = useFavourites();
+  const meta = getRecipeMeta(id);
+  // Only recipes with meta have base servings to scale from (spec 5.3).
+  // Opened from the plan, it starts with the planned servings.
+  const porcoesIniciais = meta ? porcoesPlaneadas ?? meta.porcoesBase : null;
+  const [porcoes, setPorcoes] = useState<number | null>(porcoesIniciais);
+  const [adding, setAdding] = useState(false);
 
   useEffect(() => {
+    // The same screen can be reused for another recipe (the 🎲 button): start again.
+    setLoading(true);
+    setPorcoes(porcoesIniciais);
     getMealById(id)
       .then(setMeal)
+      .catch(() => setMeal(null))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, porcoesIniciais]);
 
   if (loading) {
     return (
@@ -62,14 +75,18 @@ export default function DetailScreen({ route, navigation }: Props) {
   if (!meal) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorText}>Receita não encontrada.</Text>
+        <Text style={styles.errorText}>Não foi possível abrir a receita.</Text>
+        <Text style={styles.errorHint}>Verifica a ligação e tenta de novo.</Text>
+        <Pressable onPress={() => navigation.goBack()} style={styles.errorBtn} hitSlop={8}>
+          <Text style={styles.errorBtnTxt}>Voltar</Text>
+        </Pressable>
       </View>
     );
   }
 
   const saved = isFavourite(meal.idMeal);
-  const meta = getRecipeMeta(meal.idMeal);
   const ingredients = getIngredients(meal);
+  const measures = measureLines(ingredients, porcoes, meta?.porcoesBase ?? null);
   const steps = parseSteps(meal.strInstructions);
 
   return (
@@ -115,20 +132,26 @@ export default function DetailScreen({ route, navigation }: Props) {
           </View>
         ) : null}
 
+        <View style={styles.addToPlan}>
+          <PrimaryButton label="Adicionar ao plano" onPress={() => setAdding(true)} />
+        </View>
+
         <View style={styles.divider} />
 
         {/* Ingredients, in PT-PT (spec 5.4); measures keep their unit (5.3) */}
         <Text style={styles.sectionTitle}>Ingredientes</Text>
-        {meta ? (
-          <Text style={styles.sectionNote}>
-            Quantidades para {meta.porcoesBase} {meta.porcoesBase === 1 ? 'porção' : 'porções'}
-          </Text>
+        {meta && porcoes !== null ? (
+          <ServingsStepper
+            porcoes={porcoes}
+            porcoesBase={meta.porcoesBase}
+            onChange={setPorcoes}
+          />
         ) : null}
-        {ingredients.map(({ ingredient, measure }, i) => (
+        {ingredients.map(({ ingredient }, i) => (
           <View key={i} style={styles.ingredientRow}>
             <View style={styles.dot} />
             <Text style={styles.ingredientText}>
-              {measure ? <Text style={styles.measure}>{translateMeasure(measure)} </Text> : null}
+              {measures[i] ? <Text style={styles.measure}>{measures[i]} </Text> : null}
               {ingredientInfo(ingredient).nome}
             </Text>
           </View>
@@ -173,6 +196,38 @@ export default function DetailScreen({ route, navigation }: Props) {
           <Text style={styles.ctaTxt}>Voltar às receitas</Text>
         </Pressable>
       </ScrollView>
+
+      <AddToPlanSheet
+        visible={adding}
+        recipe={{ idMeal: meal.idMeal, nome: meal.strMeal, imagem: meal.strMealThumb }}
+        porcoes={porcoes}
+        onClose={() => setAdding(false)}
+      />
+    </View>
+  );
+}
+
+// Servings selector (spec 5.2): rescales the quantities in their written unit.
+function ServingsStepper({
+  porcoes,
+  porcoesBase,
+  onChange,
+}: {
+  porcoes: number;
+  porcoesBase: number;
+  onChange: (porcoes: number) => void;
+}) {
+  return (
+    <View style={styles.stepperWrap}>
+      <View style={styles.stepperRow}>
+        <Text style={styles.stepperLabel}>Quantidades para</Text>
+        <PorcoesStepper porcoes={porcoes} onChange={onChange} />
+      </View>
+      {porcoes !== porcoesBase ? (
+        <Text style={styles.sectionNote}>
+          A receita original é para {porcoesLabel(porcoesBase)}. Medidas como "q.b." ou "Pitada" não mudam.
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -188,7 +243,13 @@ function MetaChip({ label, strong }: { label: string; strong?: boolean }) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.white },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.bg },
-  errorText: { fontSize: 16, color: Colors.t2 },
+  errorText: { fontSize: 16, fontWeight: '600', color: Colors.t1 },
+  errorHint: { fontSize: 13, color: Colors.t2, marginTop: 6 },
+  errorBtn: {
+    marginTop: 20, paddingHorizontal: 24, paddingVertical: 12,
+    borderRadius: Radius.lg, backgroundColor: Colors.accent,
+  },
+  errorBtnTxt: { fontSize: 14, fontWeight: '600', color: Colors.white },
 
   hero: { position: 'absolute', top: 0, left: 0, right: 0, height: 310 },
   heroOverlay: {
@@ -221,8 +282,13 @@ const styles = StyleSheet.create({
   metaChipStrong: { backgroundColor: Colors.accent },
   metaChipTxtStrong: { color: Colors.white, fontWeight: '600' },
   tagRow: { marginTop: 8 },
+  addToPlan: { marginTop: 20 },
 
-  sectionNote: { fontSize: 12, color: Colors.t2, marginTop: -8, marginBottom: 14 },
+  sectionNote: { fontSize: 12, color: Colors.t2, marginTop: 8, lineHeight: 17 },
+
+  stepperWrap: { marginTop: -4, marginBottom: 18 },
+  stepperRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  stepperLabel: { fontSize: 13, color: Colors.t2 },
 
   storageBox: { backgroundColor: '#F5F5F5', borderRadius: Radius.lg, padding: 14, gap: 6 },
   storageText: { fontSize: 14, color: Colors.t1 },

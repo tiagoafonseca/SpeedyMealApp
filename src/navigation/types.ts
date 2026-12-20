@@ -1,3 +1,8 @@
+import type { Refeicao } from '../lib/plan';
+
+/** `porcoes`: servings to open with, when the recipe comes from the plan. */
+export type DetailParams = { id: string; title: string; porcoes?: number };
+
 export type AuthStackParamList = {
   Onboarding: undefined;
   Auth: { mode: 'login' | 'signup' };
@@ -9,22 +14,27 @@ export type AuthStackParamList = {
 export type HomeStackParamList = {
   Home: undefined;
   Results: { query: string };
-  Detail: { id: string; title: string };
+  Detail: DetailParams;
   Profile: undefined;
 };
 
 export type RapidasStackParamList = {
   Rapidas: undefined;
-  Detail: { id: string; title: string };
+  Detail: DetailParams;
 };
 
 export type MealPrepStackParamList = {
   MealPrep: undefined;
+  /** Chooses the recipe of one slot of the plan. */
+  PickRecipe: { data: string; refeicao: Refeicao };
+  /** `semana` is the Monday of the week. */
+  ShoppingList: { semana: string };
+  Detail: DetailParams;
 };
 
 export type FavouritesStackParamList = {
   Favourites: undefined;
-  Detail: { id: string; title: string };
+  Detail: DetailParams;
 };
 
 export type TabParamList = {

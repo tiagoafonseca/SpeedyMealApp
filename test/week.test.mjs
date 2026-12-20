@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isEditable, localDate, weekDays, weekStart } from '../src/lib/week.ts';
+import { dayLabel, isEditable, localDate, weekDays, weekLabel, weekStart } from '../src/lib/week.ts';
 
 // A zone far from UTC, so a local-vs-UTC mix-up changes the day.
 process.env.TZ = 'Asia/Tokyo';
@@ -33,4 +33,15 @@ test('isEditable allows today and future days, not past ones', () => {
   assert.equal(isEditable('2026-12-05', '2026-12-06'), false);
   assert.equal(isEditable('2026-12-06', '2026-12-06'), true);
   assert.equal(isEditable('2027-01-02', '2026-12-06'), true);
+});
+
+test('dayLabel names the day in PT-PT', () => {
+  assert.equal(dayLabel('2026-12-21'), 'Segunda, 21 dez');
+  assert.equal(dayLabel('2026-12-27'), 'Domingo, 27 dez');
+  assert.equal(dayLabel('2027-03-02'), 'Terça, 2 mar');
+});
+
+test('weekLabel writes the month once, or both when the week crosses months', () => {
+  assert.equal(weekLabel('2026-12-21'), '21 – 27 dez');
+  assert.equal(weekLabel('2026-12-28'), '28 dez – 3 jan');
 });

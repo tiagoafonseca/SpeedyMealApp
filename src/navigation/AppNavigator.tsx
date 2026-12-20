@@ -22,9 +22,11 @@ import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import HomeScreen from '../screens/HomeScreen';
 import MealPrepScreen from '../screens/MealPrepScreen';
 import OnboardingScreen from '../screens/OnboardingScreen';
+import PickRecipeScreen from '../screens/PickRecipeScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import RapidasScreen from '../screens/RapidasScreen';
 import ResultsScreen from '../screens/ResultsScreen';
+import ShoppingListScreen from '../screens/ShoppingListScreen';
 import VerifyCodeScreen from '../screens/VerifyCodeScreen';
 import {
   AuthStackParamList,
@@ -94,6 +96,13 @@ function MealPrepNavigator() {
   return (
     <MealPrepStack.Navigator screenOptions={{ headerShown: false }}>
       <MealPrepStack.Screen name="MealPrep" component={MealPrepScreen} />
+      <MealPrepStack.Screen name="PickRecipe" component={PickRecipeScreen} />
+      <MealPrepStack.Screen name="ShoppingList" component={ShoppingListScreen} />
+      <MealPrepStack.Screen
+        name="Detail"
+        component={DetailScreen}
+        options={{ animation: 'slide_from_right' }}
+      />
     </MealPrepStack.Navigator>
   );
 }
@@ -255,6 +264,9 @@ const fabStyles = StyleSheet.create({
   icon: { fontSize: 22 },
 });
 
+// Screens where a random recipe would get in the way.
+const NO_FAB = ['Detail', 'Profile', 'PickRecipe', 'ShoppingList'];
+
 // ── Root ───────────────────────────────────────────────────────────────────────
 export default function RootNavigator() {
   const { session, isLoading } = useAuth();
@@ -269,7 +281,7 @@ export default function RootNavigator() {
     );
   }
 
-  const showFAB = session && currentRoute !== 'Detail' && currentRoute !== 'Profile';
+  const showFAB = session && !NO_FAB.includes(currentRoute ?? '');
 
   return (
     <View style={{ flex: 1 }}>

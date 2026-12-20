@@ -1,5 +1,5 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -12,15 +12,16 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryChip from '../components/CategoryChip';
+import EmptyState from '../components/EmptyState';
 import RecipeCard from '../components/RecipeCard';
 import SearchBar from '../components/SearchBar';
-import { Colors, Radius } from '../constants/theme';
+import { Colors } from '../constants/theme';
+import { useRecipeSearch } from '../context/useRecipeSearch';
 import { curatedRecipes } from '../data/curatedRecipes';
 import { availableTags, rapidasView, speedyList } from '../lib/rapidas';
 import { dificuldadeLabel, tagLabel } from '../lib/recipeLabels';
 import type { Dificuldade } from '../lib/recipeMeta';
 import { RapidasStackParamList } from '../navigation/types';
-import { searchRecipes } from '../services/search';
 
 type Props = NativeStackScreenProps<RapidasStackParamList, 'Rapidas'>;
 
@@ -35,53 +36,17 @@ function toggle<T>(list: T[], item: T): T[] {
 }
 
 export default function RapidasScreen({ navigation }: Props) {
-  const [query, setQuery] = useState('');
-  // Ids the API search found, in ranked order; null when there is no search.
-  const [matchIds, setMatchIds] = useState<string[] | null>(null);
-  const [searching, setSearching] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // Searches the whole API and keeps the recipes of this list.
+  const { query, found, searching, error, submit, changeText } = useRecipeSearch();
   const [tempoMax, setTempoMax] = useState<number | undefined>();
   const [dificuldade, setDificuldade] = useState<Dificuldade[]>([]);
   const [tags, setTags] = useState<string[]>([]);
-  const searchId = useRef(0);
 
   const recipes = useMemo(
-    () => rapidasView(LIST, { tempoMax, dificuldade, tags }, matchIds),
-    [tempoMax, dificuldade, tags, matchIds],
+    () => rapidasView(LIST, { tempoMax, dificuldade, tags }, found?.map((m) => m.idMeal) ?? null),
+    [tempoMax, dificuldade, tags, found],
   );
   const hasFilters = tempoMax !== undefined || dificuldade.length > 0 || tags.length > 0;
-
-  // The search runs over the whole API (it understands Portuguese) and keeps the
-  // recipes of this list; the newest search wins if several overlap.
-  async function handleSearch() {
-    const q = query.trim();
-    const id = ++searchId.current;
-    setError(null);
-    if (!q) {
-      setMatchIds(null);
-      return;
-    }
-    setSearching(true);
-    try {
-      const found = await searchRecipes(q);
-      if (id === searchId.current) setMatchIds(found.map((m) => m.idMeal));
-    } catch {
-      if (id === searchId.current) setError('Não foi possível pesquisar. Verifica a ligação e tenta de novo.');
-    } finally {
-      if (id === searchId.current) setSearching(false);
-    }
-  }
-
-  function handleChangeText(text: string) {
-    setQuery(text);
-    // Clearing the field shows the whole list again.
-    if (!text.trim()) {
-      searchId.current++;
-      setMatchIds(null);
-      setSearching(false);
-      setError(null);
-    }
-  }
 
   function clearFilters() {
     setTempoMax(undefined);
@@ -99,8 +64,8 @@ export default function RapidasScreen({ navigation }: Props) {
       <View style={styles.section}>
         <SearchBar
           value={query}
-          onChangeText={handleChangeText}
-          onSubmit={handleSearch}
+          onChangeText={changeText}
+          onSubmit={submit}
           placeholder="Pesquisa nas rápidas…"
         />
       </View>
@@ -212,15 +177,6 @@ export default function RapidasScreen({ navigation }: Props) {
   );
 }
 
-function EmptyState({ title, text }: { title: string; text: string }) {
-  return (
-    <View style={styles.empty}>
-      <Text style={styles.emptyTitle}>{title}</Text>
-      <Text style={styles.emptyText}>{text}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.bg },
   list: { paddingHorizontal: 24, paddingBottom: 40 },
@@ -239,13 +195,4 @@ const styles = StyleSheet.create({
   count: { fontSize: 13, color: Colors.t2 },
   clear: { fontSize: 13, fontWeight: '600', color: Colors.accent },
   row: { justifyContent: 'space-between' },
-  empty: {
-    alignItems: 'center',
-    paddingVertical: 40,
-    paddingHorizontal: 16,
-    backgroundColor: Colors.white,
-    borderRadius: Radius.lg,
-  },
-  emptyTitle: { fontSize: 16, fontWeight: '600', color: Colors.t1, marginBottom: 6, textAlign: 'center' },
-  emptyText: { fontSize: 13, color: Colors.t2, textAlign: 'center' },
 });

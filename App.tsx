@@ -2,6 +2,7 @@ import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/context/AuthContext';
 import { FavouritesProvider } from './src/context/FavouritesContext';
+import { MealPrepProvider } from './src/context/MealPrepContext';
 import { RecipeProvider } from './src/context/RecipeContext';
 import AppNavigator from './src/navigation/AppNavigator';
 
@@ -10,9 +11,11 @@ export default function App() {
     <SafeAreaProvider>
       <AuthProvider>
         <FavouritesProvider>
-          <RecipeProvider>
-            <AppNavigator />
-          </RecipeProvider>
+          <MealPrepProvider>
+            <RecipeProvider>
+              <AppNavigator />
+            </RecipeProvider>
+          </MealPrepProvider>
         </FavouritesProvider>
       </AuthProvider>
     </SafeAreaProvider>

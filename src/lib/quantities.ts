@@ -93,13 +93,28 @@ function decimal(value: number, decimals: number): string {
   return String(Math.round(value * factor) / factor).replace('.', ',');
 }
 
-const FRACTION_GLYPHS: [number, string][] = [[1 / 4, '¼'], [1 / 3, '⅓'], [1 / 2, '½'], [2 / 3, '⅔'], [3 / 4, '¾']];
+const FRACTION_GLYPHS: [number, string][] = [
+  [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [1 / 2, '½'], [2 / 3, '⅔'], [3 / 4, '¾'],
+];
+
+// Fractional parts a kitchen amount is rounded to (⅛ only as the smallest amount).
+const KITCHEN_STEPS = [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1];
+
+// Scaled amounts like 0,06 or 1,13 cups are rounded to the nearest kitchen
+// fraction; a small amount never rounds down to nothing.
+function kitchenRound(value: number): number {
+  const whole = Math.floor(value);
+  const frac = value - whole;
+  const step = KITCHEN_STEPS.reduce((best, s) => (Math.abs(frac - s) < Math.abs(frac - best) ? s : best));
+  const rounded = whole + step;
+  return rounded === 0 && value > 0 ? 1 / 8 : rounded;
+}
 
 // Kitchen amounts read better as "1 ½" than "1,5".
 function kitchenNumber(value: number): string {
-  const whole = Math.floor(value);
+  const whole = Math.floor(value + 1e-9);
   const glyph = FRACTION_GLYPHS.find(([f]) => Math.abs(value - whole - f) < 0.01)?.[1];
-  if (!glyph) return decimal(value, 2);
+  if (!glyph) return String(whole);
   return whole === 0 ? glyph : `${whole} ${glyph}`;
 }
 
@@ -107,11 +122,15 @@ const METRIC: Unit[] = ['g', 'kg', 'ml', 'l', 'oz', 'lb'];
 
 export function formatQuantity({ qty, unit }: Quantity): string {
   let number: string;
+  let amount = qty;
   if (unit === 'g' || unit === 'ml') number = decimal(qty, 0);
   else if (METRIC.includes(unit)) number = decimal(qty, 2);
-  else number = kitchenNumber(qty);
+  else {
+    amount = kitchenRound(qty);
+    number = kitchenNumber(amount);
+  }
   const [singular, plural] = UNIT_NAMES[unit];
-  const name = qty > 1 ? plural : singular;
+  const name = amount > 1 ? plural : singular;
   return name ? `${number} ${name}` : number;
 }
 

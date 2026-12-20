@@ -83,13 +83,36 @@ test('formatQuantity writes kitchen fractions as fractions and the rest with a d
     [{ qty: 1.5, unit: 'cup' }, '1 ½ chávenas'],
     [{ qty: 0.25, unit: 'tsp' }, '¼ colher de chá'],
     [{ qty: 2 / 3, unit: 'un' }, '⅔'],
-    [{ qty: 0.4, unit: 'cup' }, '0,4 chávena'],
-    [{ qty: 0.1 + 0.2, unit: 'un' }, '0,3'],
     [{ qty: 1.25, unit: 'kg' }, '1,25 kg'],
   ];
   for (const [quantity, want] of cases) {
     assert.equal(formatQuantity(quantity), want, JSON.stringify(quantity));
   }
+});
+
+// Scaling gives amounts like 0,06 or 1,13 cups; a kitchen measure is read in fractions.
+test('formatQuantity rounds kitchen measures to the nearest kitchen fraction', () => {
+  const cases = [
+    [{ qty: 0.4, unit: 'cup' }, '⅓ chávena'],
+    [{ qty: 0.1 + 0.2, unit: 'un' }, '⅓'],
+    [{ qty: 0.42, unit: 'tsp' }, '½ colher de chá'],
+    [{ qty: 0.83, unit: 'cup' }, '¾ chávena'],
+    [{ qty: 1.17, unit: 'cup' }, '1 ¼ chávenas'],
+    [{ qty: 2.97, unit: 'clove' }, '3 dentes'],
+  ];
+  for (const [quantity, want] of cases) {
+    assert.equal(formatQuantity(quantity), want, JSON.stringify(quantity));
+  }
+});
+
+test('formatQuantity picks singular or plural from the rounded amount', () => {
+  assert.equal(formatQuantity({ qty: 1.1, unit: 'tbsp' }), '1 colher de sopa');
+  assert.equal(formatQuantity({ qty: 0.97, unit: 'cup' }), '1 chávena');
+});
+
+test('formatQuantity never rounds a small kitchen amount down to nothing', () => {
+  assert.equal(formatQuantity({ qty: 0.06, unit: 'tsp' }), '⅛ colher de chá');
+  assert.equal(formatQuantity({ qty: 0.1, unit: 'cup' }), '⅛ chávena');
 });
 
 test('translateMeasure translates known measures and leaves unknown text as written', () => {

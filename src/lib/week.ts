@@ -38,3 +38,27 @@ export function localDate(now: Date): string {
 export function isEditable(date: string, today: string): boolean {
   return date >= today;
 }
+
+// Written out instead of using Intl, whose PT-PT names differ between phones.
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+function dayMonth(date: string): { dia: number; mes: string } {
+  const d = toUtc(date);
+  return { dia: d.getUTCDate(), mes: MESES[d.getUTCMonth()] };
+}
+
+/** "Segunda, 21 dez" */
+export function dayLabel(date: string): string {
+  const { dia, mes } = dayMonth(date);
+  return `${DIAS[toUtc(date).getUTCDay()]}, ${dia} ${mes}`;
+}
+
+/** "21 – 27 dez", or "28 dez – 3 jan" when the week crosses months. */
+export function weekLabel(monday: string): string {
+  const from = dayMonth(monday);
+  const to = dayMonth(addDays(monday, 6));
+  return from.mes === to.mes
+    ? `${from.dia} – ${to.dia} ${to.mes}`
+    : `${from.dia} ${from.mes} – ${to.dia} ${to.mes}`;
+}
