@@ -5,12 +5,13 @@ import type { MealSummary } from '../services/mealdb';
 /**
  * Search field over the whole API (it understands Portuguese), for screens that
  * list something else until the user searches. The newest search wins.
+ * With `initialQuery` it starts as searching: the screen calls `submit` on mount.
  */
-export function useRecipeSearch() {
-  const [query, setQuery] = useState('');
+export function useRecipeSearch(initialQuery = '') {
+  const [query, setQuery] = useState(initialQuery);
   /** What the search found, in ranked order; null when there is no search. */
   const [found, setFound] = useState<MealSummary[] | null>(null);
-  const [searching, setSearching] = useState(false);
+  const [searching, setSearching] = useState(initialQuery.trim() !== '');
   const [error, setError] = useState<string | null>(null);
   const searchId = useRef(0);
 

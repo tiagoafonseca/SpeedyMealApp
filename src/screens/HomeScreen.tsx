@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -33,8 +33,8 @@ const STATIC_CATEGORIES = ['All', 'Beef', 'Chicken', 'Seafood', 'Vegetarian', 'P
 const SPEEDY_FEED = speedyFeed(curatedRecipes);
 
 export default function HomeScreen({ navigation }: Props) {
-  const { query, setQuery, results, selectCategory, activeCategory, isLoading, speedy, setSpeedy } =
-    useRecipes();
+  const { results, selectCategory, activeCategory, isLoading, speedy, setSpeedy } = useRecipes();
+  const [query, setQuery] = useState('');
 
   // Load a diverse mix on mount
   useEffect(() => {
@@ -86,9 +86,6 @@ export default function HomeScreen({ navigation }: Props) {
             value={query}
             onChangeText={setQuery}
             onSubmit={handleSearch}
-            onFocus={() => {
-              if (query.trim()) navigation.navigate('Results', { query: query.trim() });
-            }}
           />
         </View>
 
@@ -122,7 +119,8 @@ export default function HomeScreen({ navigation }: Props) {
               key={cat}
               label={cat === 'All' ? 'Todas' : categoriaNome(cat)}
               active={activeCategory === cat}
-              onPress={() => selectCategory(cat)}
+              // Tapping the selected category clears it, back to "Todas".
+              onPress={() => selectCategory(activeCategory === cat ? 'All' : cat)}
             />
           ))}
         </ScrollView>

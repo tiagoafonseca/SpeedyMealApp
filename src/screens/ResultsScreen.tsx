@@ -10,11 +10,13 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import EmptyState from '../components/EmptyState';
 import RecipeCard from '../components/RecipeCard';
 import SearchBar from '../components/SearchBar';
 import SpeedyChip from '../components/SpeedyChip';
-import { Colors, Radius } from '../constants/theme';
+import { Colors } from '../constants/theme';
 import { useRecipes } from '../context/RecipeContext';
+import { useRecipeSearch } from '../context/useRecipeSearch';
 import { curatedRecipes } from '../data/curatedRecipes';
 import { categoriaNome } from '../data/translations';
 import { filterRecipes } from '../lib/recipeMeta';
@@ -23,23 +25,19 @@ import { RootStackParamList } from '../navigation/types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Results'>;
 
 export default function ResultsScreen({ route, navigation }: Props) {
-  const { query: routeQuery } = route.params;
-  const { query, setQuery, results: allResults, search, isLoading, speedy, setSpeedy } = useRecipes();
+  const { speedy, setSpeedy } = useRecipes();
+  // Its own search, so the Home feed is still there when the user goes back.
+  const { query, found, searching, error, submit, changeText } = useRecipeSearch(route.params.query);
+  const allResults = found ?? [];
   // Speedy: the API results that are curated and take 20 minutes or less (spec 5.2).
   const results = useMemo(
     () => (speedy ? filterRecipes(allResults, curatedRecipes, { speedy: true }) : allResults),
-    [allResults, speedy],
+    [found, speedy],
   );
 
   useEffect(() => {
-    setQuery(routeQuery);
-    search(routeQuery);
-  }, [routeQuery]);
-
-  function handleSearch() {
-    if (!query.trim()) return;
-    search(query.trim());
-  }
+    submit();
+  }, []);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -53,8 +51,8 @@ export default function ResultsScreen({ route, navigation }: Props) {
         <View style={styles.searchWrap}>
           <SearchBar
             value={query}
-            onChangeText={setQuery}
-            onSubmit={handleSearch}
+            onChangeText={changeText}
+            onSubmit={submit}
             autoFocus={false}
           />
         </View>
@@ -63,15 +61,23 @@ export default function ResultsScreen({ route, navigation }: Props) {
       {/* Speedy + count */}
       <View style={styles.filterRow}>
         <SpeedyChip active={speedy} onPress={() => setSpeedy(!speedy)} />
-        {!isLoading && (
+        {!searching && found !== null && (
           <Text style={styles.count}>
             {results.length} {results.length === 1 ? 'receita encontrada' : 'receitas encontradas'}
           </Text>
         )}
       </View>
 
-      {isLoading ? (
+      {searching ? (
         <ActivityIndicator color={Colors.accent} style={{ marginTop: 40 }} />
+      ) : error ? (
+        <View style={styles.list}>
+          <EmptyState title="Algo correu mal" text={error} action={{ label: 'Tentar de novo', onPress: submit }} />
+        </View>
+      ) : found === null ? (
+        <View style={styles.list}>
+          <EmptyState title="Pesquisa uma receita" text="Por exemplo: frango, massa ou caril de legumes." />
+        </View>
       ) : results.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>Nenhuma receita encontrada</Text>

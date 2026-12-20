@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 import {
   Category,
   Meal,
@@ -7,10 +7,8 @@ import {
   getMealsByCategory,
   getRandomMeal,
 } from '../services/mealdb';
-import { searchRecipes } from '../services/search';
 
 interface RecipeState {
-  query: string;
   results: MealSummary[];
   categories: Category[];
   activeCategory: string;
@@ -21,25 +19,23 @@ interface RecipeState {
 }
 
 interface RecipeActions {
-  search: (q: string) => Promise<void>;
-  setQuery: (q: string) => void;
   selectCategory: (cat: string) => Promise<void>;
   fetchCategories: () => Promise<void>;
   surprise: () => Promise<Meal | null>;
-  clearResults: () => void;
   setSpeedy: (on: boolean) => void;
 }
 
 const RecipeContext = createContext<(RecipeState & RecipeActions) | null>(null);
 
 export function RecipeProvider({ children }: { children: React.ReactNode }) {
-  const [query, setQuery] = useState('');
   const [results, setResults] = useState<MealSummary[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [activeCategory, setActiveCategory] = useState('All');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [speedy, setSpeedy] = useState(false);
+
+  const loadId = useRef(0);
 
   const withLoading = useCallback(async (fn: () => Promise<void>) => {
     setIsLoading(true);
@@ -53,14 +49,10 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const search = useCallback(async (q: string) => {
-    await withLoading(async () => {
-      setResults(await searchRecipes(q));
-    });
-  }, [withLoading]);
-
   const selectCategory = useCallback(async (cat: string) => {
     setActiveCategory(cat);
+    // Quick taps overlap: a late answer for an older category is dropped.
+    const id = ++loadId.current;
     if (cat === 'All') {
       await withLoading(async () => {
         const diverseCategories = ['Beef', 'Chicken', 'Seafood', 'Vegetarian', 'Pasta', 'Dessert'];
@@ -75,13 +67,13 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
             if (item) interleaved.push({ ...item, strCategory: diverseCategories[j] });
           }
         }
-        setResults(interleaved);
+        if (id === loadId.current) setResults(interleaved);
       });
       return;
     }
     await withLoading(async () => {
       const meals = await getMealsByCategory(cat);
-      setResults(meals.map((m) => ({ ...m, strCategory: cat })));
+      if (id === loadId.current) setResults(meals.map((m) => ({ ...m, strCategory: cat })));
     });
   }, [withLoading]);
 
@@ -105,17 +97,12 @@ export function RecipeProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const clearResults = useCallback(() => {
-    setResults([]);
-    setQuery('');
-  }, []);
-
   return (
     <RecipeContext.Provider
       value={{
-        query, results, categories, activeCategory,
+        results, categories, activeCategory,
         isLoading, error, speedy,
-        search, setQuery, selectCategory, fetchCategories, surprise, clearResults, setSpeedy,
+        selectCategory, fetchCategories, surprise, setSpeedy,
       }}
     >
       {children}

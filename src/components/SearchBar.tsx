@@ -11,13 +11,12 @@ interface Props {
   value: string;
   onChangeText: (t: string) => void;
   onSubmit: () => void;
-  onFocus?: () => void;
   placeholder?: string;
   autoFocus?: boolean;
 }
 
 export default function SearchBar({
-  value, onChangeText, onSubmit, onFocus,
+  value, onChangeText, onSubmit,
   placeholder = 'Pesquisa receitas ou ingredientes…',
   autoFocus = false,
 }: Props) {
@@ -28,7 +27,6 @@ export default function SearchBar({
         value={value}
         onChangeText={onChangeText}
         onSubmitEditing={onSubmit}
-        onFocus={onFocus}
         placeholder={placeholder}
         placeholderTextColor={Colors.t3}
         returnKeyType="search"
